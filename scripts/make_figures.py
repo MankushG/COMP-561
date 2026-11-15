@@ -110,8 +110,9 @@ def fig23():
         ax.set_title(f"{int(L)} bp", loc="left")
         ax.set_xlabel("substitution rate μ")
     axes[0].set_ylabel("top-1 accuracy (held-out)")
-    axes[0].legend(fontsize=7.5, loc="lower left")
-    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=8)
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(FIG / "fig2_heldout_accuracy.png", dpi=200)
     plt.close(fig)
     mc = np.array([conf[s:e].mean() for s, e in zip(qs["start"], qs["end"])])
@@ -145,11 +146,12 @@ def fig23():
     y = np.arange(len(A))[::-1]
     mean = [v.mean() for v in vals]
     ci = [wilson_ci(v.sum(), len(v)) for v in vals]
-    ax.barh(y, mean, 0.62, color=[C[0]] + ["#86b6ef"] * 4 + ["#b9b8b2"])
-    ax.errorbar(mean, y, xerr=[[m - c[0] for m, c in zip(mean, ci)], [c[1] - m for m, c in zip(mean, ci)]], fmt="none", ecolor=INK, elinewidth=1, capsize=2)
+    ax.errorbar(mean, y, xerr=[[m - c[0] for m, c in zip(mean, ci)], [c[1] - m for m, c in zip(mean, ci)]], fmt="none", ecolor=MUTED, elinewidth=1.5, capsize=3)
+    ax.scatter(mean, y, s=60, color=[C[0]] + ["#5598e7"] * 4 + ["#8a897f"], zorder=3, edgecolor=SURF, linewidth=1)
     for yy, m_, c_ in zip(y, mean, ci):
-        ax.annotate(f"{m_:.3f}", (c_[1], yy), textcoords="offset points", xytext=(5, -3), fontsize=8, color=INK)
+        ax.annotate(f"{m_:.3f}", (c_[1], yy), textcoords="offset points", xytext=(7, -3), fontsize=8, color=INK)
     ax.set_yticks(y)
+    ax.set_ylim(-0.6, len(A) - 0.4)
     ax.set_yticklabels([lab for _, lab in A])
     ax.set_xlim(min(mean) - 0.02, max(mean) + 0.012)
     ax.set_xlabel("top-1 accuracy (held-out, 12,800 queries; 95% CI)")
