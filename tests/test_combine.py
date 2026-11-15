@@ -43,3 +43,22 @@ def test_learned_significance_scores_top_hit_with_model():
     out = LearnedSignificance(base, mdl).search(q)
     assert len(out) == 1 and np.isclose(out["score"][0], 2.0 * hits["score"][0] + 1.0) and out[0]["gstart"] == 7000
     assert len(LearnedSignificance(base, mdl).search(np.zeros(3, dtype=np.uint8))) == 0
+
+
+def test_null_features_and_adjustment():
+    from probalign.combine import null_features, NullAdjusted
+    seq, conf = genome.load_genome()
+    seq, conf = seq[:30000], conf[:30000]
+    S = model.pssm_marginal(seq, conf, 0.1)
+    Sbar, Svar = S.mean(0).astype(float), S.var(0).astype(float)
+    q = seq[7000:7050].copy()
+    f = null_features(q, Sbar, Svar)
+    mu0 = np.mean([S[i:i + 50][np.arange(50), q].sum() for i in range(0, 29000, 97)])
+    assert len(f) == 8 and abs(f[2] * 50 - mu0) < 6.0  # analytic mean ~ empirical mean over loci
+    assert null_features(np.zeros(20, dtype=np.uint8), Sbar, Svar)[4] == 0.0 and null_features(np.zeros(20, dtype=np.uint8), Sbar, Svar)[6] == 1.0
+    base = Searcher(S, build_index(seq, conf, 7, g=1), min_score=12.0, rescore="glocal")
+    coefs = np.zeros((2, 8))
+    coefs[:, 0] = 3.0
+    na = NullAdjusted(base, Sbar, Svar, coefs, np.array([30.0, 100.0]))
+    hb, ha = base.search(q), na.search(q)
+    assert np.isclose(ha["score"][0], hb["score"][0] - 3.0) and ha[0]["gstart"] == 7000 and na.predict(q) == 3.0

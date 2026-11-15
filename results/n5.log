@@ -1,0 +1,6 @@
+v3                 [dev] sens@1%FPR (10,000-query null) = 0.9203
+v3                 [devval] sens@1%FPR (10,000-query null) = 0.9230
+v3 + null-adjust   [dev] sens@1%FPR (10,000-query null) = 0.9255
+v3 + null-adjust   [devval] sens@1%FPR (10,000-query null) = 0.9348
+   paired null-adjust vs v3, common large null [dev]: 14 / 4  p=0.0309  (delta +0.0052)
+   paired null-adjust vs v3, common large null [devval]: 62 / 5  p=1.42e-13  (delta +0.0118)

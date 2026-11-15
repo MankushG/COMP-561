@@ -79,3 +79,52 @@ class LearnedSignificance:
         out = hits[:1].copy()
         out["score"] = x @ self.model["w"][:-1] + self.model["w"][-1]
         return out
+
+
+def null_features(q, Sbar, Svar):
+    """Features that predict a query's chance-maximum score from its composition.
+    Sbar/Svar: per-base mean and variance of the PSSM column scores over the genome (length-4 arrays).
+    mu0/sd0 are the exact mean and sd of the query's ungapped score at a uniformly random locus."""
+    m = len(q)
+    cnt = np.bincount(q, minlength=4).astype(np.float64)
+    mu0 = float(cnt @ Sbar)
+    sd0 = float(np.sqrt(cnt @ Svar))
+    p = cnt / m
+    ent = float(-(p[p > 0] * np.log2(p[p > 0])).sum())
+    run = 1
+    best = 1
+    for a, b in zip(q[:-1], q[1:]):
+        run = run + 1 if a == b else 1
+        best = max(best, run)
+    di = np.bincount(q[:-1].astype(np.int64) * 4 + q[1:], minlength=16) / max(1, m - 1)
+    dent = float(-(di[di > 0] * np.log2(di[di > 0])).sum())
+    return np.array([1.0, np.log(m), mu0 / m, sd0 / np.sqrt(m), ent, dent, best / m, (cnt[1] + cnt[2]) / m])
+
+
+def null_features2(q, Sbar, Svar):
+    """null_features plus base fractions and squared terms (richer predictor)."""
+    f = null_features(q, Sbar, Svar)
+    m = len(q)
+    p = np.bincount(q, minlength=4)[:3] / m
+    return np.concatenate([f, p, f[2:7] ** 2, [f[2] * f[3], f[4] * f[6]]])
+
+
+class NullAdjusted:
+    """Subtract a per-query prediction of the chance-maximum score (a linear model per length bin fitted on null
+    queries) from the best hit's score, so that the threshold adapts to the query's composition."""
+
+    def __init__(self, base, Sbar, Svar, coefs, bins, feats=null_features):
+        self.base, self.Sbar, self.Svar, self.coefs, self.bins, self.feats = base, Sbar, Svar, coefs, bins, feats
+
+    def predict(self, q):
+        k = int(np.argmin(np.abs(np.log(self.bins) - np.log(len(q)))))
+        return float(self.feats(q, self.Sbar, self.Svar) @ self.coefs[k])
+
+    def search(self, q):
+        h = self.base.search(q)
+        if len(h) == 0:
+            return h
+        h = h.copy()
+        h["score"][0] -= self.predict(q)
+        h["score"][1:] = -1e9  # only the best hit is on the adjusted scale
+        return h
