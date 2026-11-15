@@ -3,7 +3,7 @@ import numpy as np
 from numba import njit
 from .genome import revcomp
 from .evaluate import HIT_DTYPE
-from .sw import sw_align, dedupe
+from .sw import sw_align, dedupe, glocal_window
 from .index import lookup
 
 
@@ -94,10 +94,11 @@ class Searcher:
     For strand -1 hits, qstart/qend refer to the reverse-complemented query."""
 
     def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
-                 band=None, max_gapped=100, stats=None):
+                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10):
         self.S, self.index = S, index
         self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
         self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
+        self.rescore, self.rescore_top = rescore, rescore_top
         self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
         self._touched = np.zeros(1 << 16, dtype=np.int64)
         self._out = np.zeros((1 << 14, 4), dtype=np.float64)
@@ -143,4 +144,27 @@ class Searcher:
         hits = dedupe(np.array(hits, dtype=HIT_DTYPE))
         if self.stats is not None and len(hits):
             hits["evalue"] = self.stats.evalue(hits["score"], len(q))
+        info["local_scores"] = hits["score"].copy()
+        if self.rescore == "glocal" and len(hits):
+            hits = self._rescore_glocal(q, hits, info)
         return (hits, info) if return_info else hits
+
+    def _rescore_glocal(self, q, hits, info):
+        """Re-rank the best `rescore_top` hits by a query-global alignment score (the whole query must
+        align; genome-local). `score` becomes the glocal score; `evalue` stays that of the LOCAL score
+        (the fitted statistics are for local scores). Hits beyond rescore_top are dropped."""
+        L, m = self.S.shape[0], len(q)
+        hits = hits[: self.rescore_top].copy()
+        rc = None
+        for h in hits:
+            if h["strand"] == 1:
+                qq = q
+            else:
+                rc = revcomp(q) if rc is None else rc
+                qq = rc
+            pad = m - (h["qend"] - h["qstart"]) + 8
+            a, b = max(0, h["gstart"] - pad), min(L, h["gend"] + pad)
+            h["score"] = glocal_window(self.S[a:b], qq, self.go, self.ge)
+        order = np.argsort(-hits["score"], kind="stable")
+        info["local_scores"] = info["local_scores"][: self.rescore_top][order]
+        return hits[order]

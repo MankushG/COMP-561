@@ -1,0 +1,24 @@
+ablation on 1920 dev queries (paired vs full v2: full-only / variant-only, p)
+v2 full: adapt-k7 seeds + marginal scores + glocal rerank      top1=0.9443 [0.933,0.954]    0/  0 p=1   27.5 ms/q
+  - glocal rerank (= v1 pBLAST-sensitive)                      top1=0.9328 [0.921,0.943]   24/  2 p=1.05e-05   26.9 ms/q
+  - marginal scores (ML scores, still glocal)                  top1=0.9370 [0.925,0.947]   24/  5 p=0.000546   28.5 ms/q
+  - adaptive wildcard (plain ML 7-mers)                        top1=0.9328 [0.921,0.943]   29/  7 p=0.000313   29.1 ms/q
+  - short seeds (fam-w9 spaced family, 14x fewer seed hits)    top1=0.9177 [0.905,0.929]   61/ 10 p=4.64e-10   21.8 ms/q
+  - all three (ML 7-mers, ML scores, local) = control          top1=0.9194 [0.906,0.931]   58/  5 p=1.66e-12   27.8 ms/q
+top1 by origin-confidence quartile (lowest..highest):
+v2 full: adapt-k7 seeds + marginal scores + glocal rerank      0.902  0.969  0.952  0.954
+  - glocal rerank (= v1 pBLAST-sensitive)                      0.881  0.967  0.948  0.936
+  - marginal scores (ML scores, still glocal)                  0.875  0.963  0.956  0.954
+  - adaptive wildcard (plain ML 7-mers)                        0.863  0.958  0.952  0.959
+  - short seeds (fam-w9 spaced family, 14x fewer seed hits)    0.867  0.956  0.939  0.909
+  - all three (ML 7-mers, ML scores, local) = control          0.832  0.951  0.948  0.946
+by cell (length x mu), full v2 minus v1:
+   30: mu=0: 0.983 (+0.008)  mu=0.05: 0.917 (+0.008)  mu=0.1: 0.833 (+0.025)  mu=0.2: 0.617 (+0.100)
+   50: mu=0: 0.992 (+0.000)  mu=0.05: 0.975 (+0.000)  mu=0.1: 0.975 (+0.017)  mu=0.2: 0.825 (+0.025)
+  100: mu=0: 1.000 (+0.000)  mu=0.05: 1.000 (+0.000)  mu=0.1: 1.000 (+0.000)  mu=0.2: 0.992 (+0.000)
+  200: mu=0: 1.000 (+0.000)  mu=0.05: 1.000 (+0.000)  mu=0.1: 1.000 (+0.000)  mu=0.2: 1.000 (+0.000)
+stress test: chimeric queries (random non-homologous flank on one end; truth = homologous part)
+  non-homologous fraction 0.00: v2 (glocal) 0.9600   v1 (local) 0.9483   v2-only/v1-only 7/0 p=0.0156
+  non-homologous fraction 0.15: v2 (glocal) 0.9600   v1 (local) 0.9517   v2-only/v1-only 6/1 p=0.125
+  non-homologous fraction 0.30: v2 (glocal) 0.9517   v1 (local) 0.9483   v2-only/v1-only 8/6 p=0.791
+  non-homologous fraction 0.50: v2 (glocal) 0.9083   v1 (local) 0.9450   v2-only/v1-only 3/25 p=2.74e-05

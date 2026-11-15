@@ -197,3 +197,23 @@ def test_search_random_queries_give_no_strong_hits(small):
     rng = np.random.default_rng(2)
     assert sum(len(se.search(rng.integers(0, 4, 80).astype(np.uint8))) for _ in range(50)) == 0
     assert len(se.search(np.zeros(5, dtype=np.uint8))) == 0  # shorter than the seed
+
+
+def test_glocal_rescoring_reorders_but_keeps_local_evalues(small):
+    seq, conf, S = small
+    from probalign.stats import KAStats
+    st = KAStats(0.6, 0.03, 2 * len(seq), 17.0)
+    ix = build_index(seq, conf, 7, g=1)
+    base = Searcher(S, ix, min_score=12.0, stats=st)
+    glo = Searcher(S, ix, min_score=12.0, stats=st, rescore="glocal", rescore_top=5)
+    q = seq[5000:5060].copy()
+    q[3] = (q[3] + 1) % 4
+    hb = base.search(q)
+    hg, info = glo.search(q, return_info=True)
+    assert len(hg) == min(5, len(hb)) and (np.diff(hg["score"]) <= 1e-9).all()
+    assert (hg[0]["gstart"], hg[0]["gend"]) == (hb[0]["gstart"], hb[0]["gend"])  # true locus still first
+    assert hg[0]["evalue"] == hb[0]["evalue"]  # E-value from the local score
+    assert hg[0]["score"] <= hb[0]["score"] + 1e-3  # glocal <= local
+    assert np.isclose(info["local_scores"][0], hb[0]["score"])
+    if len(hg) > 1:  # partial chance hits are pushed down
+        assert hg[1]["score"] < hb[1]["score"]
