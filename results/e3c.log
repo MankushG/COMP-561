@@ -1,0 +1,31 @@
+adaptive k=7 g=1                           expansion= 1.00 recall=0.9708 (len30: 0.917, mu.2: 0.921) random hits/100mer=  6933.1
+adaptive k=7 g=2                           expansion= 1.00 recall=0.9708 (len30: 0.923, mu.2: 0.921) random hits/100mer=  6881.8
+adaptive k=8 g=1                           expansion= 1.00 recall=0.9411 (len30: 0.854, mu.2: 0.848) random hits/100mer=  1724.7
+adaptive k=8 g=2                           expansion= 1.00 recall=0.9464 (len30: 0.860, mu.2: 0.867) random hits/100mer=  1704.1
+adaptive k=9 g=1                           expansion= 1.00 recall=0.9073 (len30: 0.783, mu.2: 0.765) random hits/100mer=   429.6
+adaptive k=9 g=2                           expansion= 1.00 recall=0.9187 (len30: 0.808, mu.2: 0.783) random hits/100mer=   423.1
+adaptive+words k=9 g=2 tau=0.02            expansion= 3.20 recall=0.9365 (len30: 0.835, mu.2: 0.825) random hits/100mer=  1327.0
+spaced-family w=11 F=1                     expansion= 1.00 recall=0.8474 (len30: 0.635, mu.2: 0.644) random hits/100mer=    24.2
+spaced-family w=11 F=2                     expansion= 1.00 recall=0.8646 (len30: 0.669, mu.2: 0.658) random hits/100mer=    24.7
+spaced-family w=11 F=4                     expansion= 1.00 recall=0.8625 (len30: 0.662, mu.2: 0.662) random hits/100mer=    24.7
+spaced-family w=11 F=4 gain=1.0            expansion= 1.00 recall=0.8635 (len30: 0.671, mu.2: 0.665) random hits/100mer=    24.7
+spaced-family w=11 F=8                     expansion= 1.00 recall=0.8661 (len30: 0.673, mu.2: 0.667) random hits/100mer=    25.1
+spaced-family w=11 F=16                    expansion= 1.00 recall=0.8635 (len30: 0.671, mu.2: 0.654) random hits/100mer=    25.1
+spaced-family w=11 F=16 gain=1.0           expansion= 1.00 recall=0.8656 (len30: 0.677, mu.2: 0.660) random hits/100mer=    24.9
+spaced-family w=11 F=8 + words tau=0.02    expansion= 4.03 recall=0.8948 (len30: 0.717, mu.2: 0.731) random hits/100mer=    97.4
+spaced-family w=12 F=1                     expansion= 1.00 recall=0.8021 (len30: 0.571, mu.2: 0.540) random hits/100mer=     6.0
+spaced-family w=12 F=2                     expansion= 1.00 recall=0.8167 (len30: 0.596, mu.2: 0.552) random hits/100mer=     6.1
+spaced-family w=12 F=4                     expansion= 1.00 recall=0.8255 (len30: 0.617, mu.2: 0.575) random hits/100mer=     6.1
+spaced-family w=12 F=4 gain=1.0            expansion= 1.00 recall=0.8297 (len30: 0.610, mu.2: 0.592) random hits/100mer=     6.1
+spaced-family w=12 F=8                     expansion= 1.00 recall=0.8307 (len30: 0.627, mu.2: 0.569) random hits/100mer=     6.2
+spaced-family w=12 F=16                    expansion= 1.00 recall=0.8297 (len30: 0.629, mu.2: 0.575) random hits/100mer=     6.1
+spaced-family w=12 F=16 gain=1.0           expansion= 1.00 recall=0.8365 (len30: 0.625, mu.2: 0.608) random hits/100mer=     6.3
+spaced-family w=12 F=8 + words tau=0.02    expansion= 4.21 recall=0.8672 (len30: 0.677, mu.2: 0.648) random hits/100mer=    25.9
+spaced-family w=9 F=1                      expansion= 1.00 recall=0.9078 (len30: 0.760, mu.2: 0.769) random hits/100mer=   417.6
+spaced-family w=9 F=2                      expansion= 1.00 recall=0.9193 (len30: 0.777, mu.2: 0.796) random hits/100mer=   410.0
+spaced-family w=9 F=4                      expansion= 1.00 recall=0.9203 (len30: 0.783, mu.2: 0.794) random hits/100mer=   410.5
+spaced-family w=9 F=4 gain=1.0             expansion= 1.00 recall=0.9203 (len30: 0.783, mu.2: 0.798) random hits/100mer=   408.9
+spaced-family w=9 F=8                      expansion= 1.00 recall=0.9328 (len30: 0.817, mu.2: 0.829) random hits/100mer=   412.8
+spaced-family w=9 F=16                     expansion= 1.00 recall=0.9276 (len30: 0.792, mu.2: 0.821) random hits/100mer=   409.5
+spaced-family w=9 F=16 gain=1.0            expansion= 1.00 recall=0.9234 (len30: 0.785, mu.2: 0.812) random hits/100mer=   408.1
+spaced-family w=9 F=8 + words tau=0.02     expansion= 3.69 recall=0.9458 (len30: 0.846, mu.2: 0.852) random hits/100mer=  1498.9

@@ -4,29 +4,36 @@ from numba import njit
 from .genome import revcomp
 from .evaluate import HIT_DTYPE
 from .sw import sw_align, dedupe
+from .index import lookup
 
 
 @njit(cache=True)
-def find_hsps(S, q, offs, pos, pattern, xdrop, t_ungapped, diag_end, touched, out):
-    """Seed lookup + ungapped X-drop extension along diagonals.
+def find_hsps(S, q, shapes, spans, prefixes, ukeys, starts, pos, xdrop, t_ungapped, diag_end, touched, out):
+    """Seed lookup (all shapes) + ungapped X-drop extension along diagonals.
     out[n] = (score, diag (= genome - query), qstart, qend). Returns (n_out, n_seed_hits, n_extensions).
     diag_end (int32[L + m + 1], all zero on entry and on exit) suppresses seeds inside an HSP
     already extended on the same diagonal."""
     L = S.shape[0]
     m = len(q)
-    k = len(pattern)
-    span = pattern[-1] + 1
+    F, k = shapes.shape
     n_out = 0
     n_hits = 0
     n_ext = 0
     n_touched = 0
     cap = out.shape[0]
     tcap = len(touched)
-    for j in range(m - span + 1):
+    for j in range(m):
+      for f in range(F):
+        span = spans[f]
+        if j + span > m:
+            continue
         key = 0
         for t in range(k):
-            key = key * 4 + q[j + pattern[t]]
-        for e in range(offs[key], offs[key + 1]):
+            key = key * 4 + q[j + shapes[f, t]]
+        u = lookup(ukeys, prefixes[f] | key)
+        if u < 0:
+            continue
+        for e in range(starts[u], starts[u + 1]):
             i = pos[e]
             n_hits += 1
             d = i - j + m
@@ -108,7 +115,7 @@ class Searcher:
             return []
         if len(self._diag) < L + m + 1:
             self._diag = np.zeros(L + m + 1, dtype=np.int32)
-        n, nh, ne = find_hsps(S, q, ix.offs, ix.pos, ix.pattern, self.xdrop, self.t_ungapped,
+        n, nh, ne = find_hsps(S, q, ix.shapes, ix.spans, ix.prefixes, ix.ukeys, ix.starts, ix.pos, self.xdrop, self.t_ungapped,
                               self._diag, self._touched, self._out)
         info["seed_hits"] += nh
         info["extensions"] += ne
