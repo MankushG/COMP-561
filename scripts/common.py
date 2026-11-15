@@ -19,6 +19,10 @@ def load():
 @lru_cache(maxsize=8)
 def get_pssm(scheme, mu_s):
     seq, conf = load()
+    if scheme.startswith("evo:"):  # e.g. "evo:kappa=4,cpg=6"  (Kimura model, optional CpG factor)
+        from probalign import submodel
+        kw = dict(x.split("=") for x in scheme[4:].split(","))
+        return submodel.pssm_evo(seq, conf, submodel.k2p_matrix(mu_s, float(kw.get("kappa", 1.0))), float(kw.get("cpg", 1.0)))
     return model.build_pssm(scheme, seq, conf, mu_s)
 
 

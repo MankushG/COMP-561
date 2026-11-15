@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 results/blastdb/
 .DS_Store
+.graphenv/
