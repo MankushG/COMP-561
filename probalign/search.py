@@ -94,12 +94,13 @@ class Searcher:
     For strand -1 hits, qstart/qend refer to the reverse-complemented query."""
 
     def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
-                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0):
+                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0, rescore_go=None):
         self.S, self.index = S, index
         self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
         self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
         self.rescore, self.rescore_top = rescore, rescore_top
         self.margin_w, self.margin_cap = margin_w, margin_cap
+        self.rescore_go = go if rescore_go is None else rescore_go  # gap-open cost used by the glocal re-ranking
         self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
         self._touched = np.zeros(1 << 16, dtype=np.int64)
         self._out = np.zeros((1 << 14, 4), dtype=np.float64)
@@ -170,7 +171,7 @@ class Searcher:
                 qq = rc
             pad = m - (h["qend"] - h["qstart"]) + 8
             a, b = max(0, h["gstart"] - pad), min(L, h["gend"] + pad)
-            h["score"] = glocal_window(self.S[a:b], qq, self.go, self.ge)
+            h["score"] = glocal_window(self.S[a:b], qq, self.rescore_go, self.ge)
         order = np.argsort(-hits["score"], kind="stable")
         info["local_scores"] = info["local_scores"][: self.rescore_top][order]
         return hits[order]

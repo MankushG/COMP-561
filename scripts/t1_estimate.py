@@ -8,8 +8,11 @@ from probalign.submodel import TS
 from common import load, make_searcher, SEEDINGS, RES
 from loop_common import qset, psearcher
 
+import sys
+from common import dev, dev_subset, subset
+WHICH = sys.argv[1] if len(sys.argv) > 1 else "train2"
 seq, conf = load()
-tr = qset("train2")
+tr = qset("train2") if WHICH == "train2" else subset(dev(), np.setdiff1d(dev_subset(100, seed=1), dev_subset(60)))
 z = np.load(RES / "loop" / "v3_glocal+margin__null.npz")
 Ls, th = z["Ls"], z["th"]
 se = make_searcher("marginal", 0.1, evalue=100.0, rescore="glocal", margin_w=0.5, **SEEDINGS["adapt-k7"])
@@ -38,5 +41,5 @@ kappa = 2 * ts0 / tv0
 tsr0 = ts0 / cnt[0].sum()
 tsr1 = ts1 / cnt[1].sum()
 est = dict(queries_used=used, kappa=float(kappa), cpg_factor=float(tsr1 / tsr0), mu_noncpg=float((ts0 + tv0) / cnt[0].sum()), counts=cnt.tolist())
-print(est, "(simulator truth: kappa=4, cpg=6)")
-(RES / "t1_estimate.json").write_text(json.dumps(est))
+print(est, "(truth: kappa=4, cpg=6 for train2; kappa=1, cpg=1 for the old simulator)")
+(RES / ("t1_estimate.json" if WHICH == "train2" else "t1_estimate_oldsim.json")).write_text(json.dumps(est))

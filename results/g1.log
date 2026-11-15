@@ -1,0 +1,23 @@
+GraphAligner tau=0.8                         [dev   ] sens@1%FPR=0.5037 [0.4814,0.5261]  raw top1=0.7095  54.6 ms/q  thr={30: 26.06, 50: 36.24, 100: 57.84, 200: 99.44}
+GraphAligner tau=0.8                         [devval] sens@1%FPR=0.5171 [0.5030,0.5312]  raw top1=0.7156  52.3 ms/q  thr={30: 26.06, 50: 36.24, 100: 57.84, 200: 99.44}
+   {'30bp': [0.482, 0.083, 0.067, 0.0], '50bp': [0.863, 0.6, 0.225, 0.008], '100bp': [0.961, 0.946, 0.7, 0.042], '200bp': [1.0, 0.992, 0.975, 0.117]}
+GraphAligner linear (no bubbles)             [dev   ] sens@1%FPR=0.8254 [0.8078,0.8418]  raw top1=0.8829  19.4 ms/q  thr={30: 16.18, 50: 18.12, 100: 19.14, 200: 19.18}
+GraphAligner linear (no bubbles)             [devval] sens@1%FPR=0.8261 [0.8151,0.8366]  raw top1=0.8857  17.7 ms/q  thr={30: 16.18, 50: 18.12, 100: 19.14, 200: 19.18}
+   {'30bp': [0.896, 0.754, 0.504, 0.15], '50bp': [0.954, 0.95, 0.853, 0.396], '100bp': [0.992, 0.992, 0.992, 0.783], '200bp': [1.0, 1.0, 1.0, 0.992]}
+GraphAligner tau=0.95                        [dev   ] sens@1%FPR=0.0507 [0.0417,0.0614]  raw top1=0.4214  29.3 ms/q  thr={30: 29.0, 50: 50.0, 100: 96.0, 200: 194.06}
+GraphAligner tau=0.95                        [devval] sens@1%FPR=0.0516 [0.0457,0.0582]  raw top1=0.4236  29.5 ms/q  thr={30: 29.0, 50: 50.0, 100: 96.0, 200: 194.06}
+   {'30bp': [0.087, 0.025, 0.017, 0.0], '50bp': [0.0, 0.0, 0.0, 0.0], '100bp': [0.328, 0.008, 0.0, 0.0], '200bp': [0.338, 0.008, 0.0, 0.0]}
+   paired GraphAligner tau=0.8 vs BLAST [dev]: 1 / 688  p=5.37e-205  (delta -0.3583)
+   paired v3 vs GraphAligner tau=0.8 [dev]: 802 / 0  p=7.5e-242  (delta +0.4166)
+   paired GraphAligner tau=0.0 vs BLAST [dev]: 5 / 75  p=4.25e-17  (delta -0.0366)
+   paired v3 vs GraphAligner tau=0.0 [dev]: 189 / 4  p=9.12e-51  (delta +0.0949)
+   paired GraphAligner tau=0.95 vs BLAST [dev]: 0 / 1556  p=0  (delta -0.8114)
+   paired v3 vs GraphAligner tau=0.95 [dev]: 1671 / 0  p=0  (delta +0.8696)
+   paired graph tau=0.8 vs linear [dev]: 5 / 622  p=2.88e-177  (delta -0.3217)
+   paired GraphAligner tau=0.8 vs BLAST [devval]: 6 / 1690  p=0  (delta -0.3519)
+   paired v3 vs GraphAligner tau=0.8 [devval]: 1954 / 0  p=0  (delta +0.4063)
+   paired GraphAligner tau=0.0 vs BLAST [devval]: 7 / 213  p=5.51e-54  (delta -0.0429)
+   paired v3 vs GraphAligner tau=0.0 [devval]: 487 / 11  p=2.62e-128  (delta +0.0973)
+   paired GraphAligner tau=0.95 vs BLAST [devval]: 1 / 3917  p=0  (delta -0.8175)
+   paired v3 vs GraphAligner tau=0.95 [devval]: 4186 / 0  p=0  (delta +0.8718)
+   paired graph tau=0.8 vs linear [devval]: 14 / 1492  p=0  (delta -0.3090)
