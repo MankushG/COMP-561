@@ -1,0 +1,48 @@
+held-out n = 12800
+pBLAST-sensitive: top1 by length x mu
+               0    0.05     0.1     0.2
+      30   0.944   0.887   0.766   0.438
+      50   0.990   0.985   0.949   0.764
+     100   0.998   0.998   0.999   0.968
+     200   1.000   1.000   1.000   0.999
+
+BLAST-w7: top1 by length x mu
+               0    0.05     0.1     0.2
+      30   0.894   0.814   0.680   0.348
+      50   0.978   0.954   0.906   0.668
+     100   0.997   0.996   0.989   0.916
+     200   1.000   1.000   1.000   0.993
+
+oracle marginal: top1 by length x mu
+               0    0.05     0.1     0.2
+      30   0.955   0.909   0.806   0.490
+      50   0.990   0.990   0.966   0.809
+     100   0.998   0.998   1.000   0.990
+     200   1.000   1.000   1.000   0.999
+
+indel effect (top1 at indel 0 / 0.02): {'pBLAST-sensitive': (0.9378, 0.8974), 'BLAST-w7': (0.9039, 0.8625), 'oracle marginal': (0.9495, 0.9127)}
+paired McNemar (A-only / B-only / p):
+  pBLAST-sensitive   (0.9176) vs BLAST-w7           (0.8832):  640 /   88  p=2.71e-104
+  pBLAST-fast        (0.8962) vs BLAST-w7           (0.8832):  546 /  268  p=1.06e-22
+  pBLAST-sensitive   (0.9176) vs control ml-k7/ml   (0.8914):  505 /  100  p=5.16e-66
+  control ml-k7/ml   (0.8914) vs BLAST-w7           (0.8832):  183 /   36  p=6.79e-25
+  oracle marginal    (0.9311) vs oracle ml          (0.9084):  426 /   63  p=3.03e-67
+  oracle marginal    (0.9311) vs pBLAST-sensitive   (0.9176):  177 /    4  p=2.89e-47
+  variant mu_s=0.2   (0.9208) vs pBLAST-sensitive   (0.9176):   85 /   44  p=0.000387
+by origin-confidence quartile: range | oracle marginal | pBLAST-sensitive | control ml-k7/ml | BLAST-w7
+  0.654-0.874 | 0.8753 | 0.8481 | 0.7928 | 0.7761
+  0.874-0.910 | 0.9515 | 0.9428 | 0.9151 | 0.9083
+  0.910-0.938 | 0.9553 | 0.9465 | 0.9312 | 0.9277
+  0.938-0.992 | 0.9424 | 0.9331 | 0.9263 | 0.9208
+posterior calibration (held-out): bin | n | mean posterior | fraction correct
+  [0.000,0.100) |     8 | 0.087 | 0.000
+  [0.100,0.300) |   437 | 0.216 | 0.092
+  [0.300,0.500) |   452 | 0.388 | 0.217
+  [0.500,0.700) |   388 | 0.594 | 0.528
+  [0.700,0.900) |   427 | 0.811 | 0.852
+  [0.900,0.990) |   679 | 0.960 | 0.978
+  [0.990,0.999) |   653 | 0.996 | 0.997
+  [0.999,1.000) |  9724 | 1.000 | 1.000
+pBLAST-sensitive misses: 1054: {'oracle also wrong': 877, 'oracle right, pipeline did not report the locus (seed/extension loss)': 177, 'oracle right, pipeline reported the locus but ranked another first': 0}
+pipeline right & oracle wrong: 4 | pipeline true score > oracle true score: 0
+dev vs held-out, BLAST-w7 top1 (full sets): 0.9153 vs 0.8832 | mean origin confidence held-out: 0.9023 | genome-wide dev region: 0.9331 held-out region: 0.9027

@@ -7,3 +7,5 @@ pBLAST-fast (fam-w9 / marginal, mu_s=0.1)            top1=0.8962 [0.8908,0.9014]
 pBLAST-sensitive mu_s=0.2 (variant)                  top1=0.9208 [0.9160,0.9254] recall@1e-3=0.8459 recall@10=0.9398 false/q@1e-3=0.497
 control: ml-k7 / ml scoring (mu_s=0.1)               top1=0.8914 [0.8859,0.8966] recall@1e-3=0.8280 recall@10=0.9216 false/q@1e-3=0.426
 oracle: exhaustive marginal (mu_s=0.1)               top1=0.9311 [0.9266,0.9354] recall@1e-3=0.8519 recall@10=0.9763 false/q@1e-3=0.448
+oracle: exhaustive ml (mu_s=0.1)                     top1=0.9084 [0.9033,0.9133] recall@1e-3=0.8327 recall@10=0.9654 false/q@1e-3=0.475
+done

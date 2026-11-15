@@ -1,0 +1,7 @@
+BLAST megablast                                      top1=0.1464 [0.1404,0.1526] recall@1e-3=0.1475 recall@10=0.1475 false/q@1e-3=0.013
+BLAST blastn                                         top1=0.7314 [0.7237,0.7390] recall@1e-3=0.7154 recall@10=0.7439 false/q@1e-3=0.350
+BLAST blastn-short                                   top1=0.7544 [0.7469,0.7618] recall@1e-3=0.6635 recall@10=0.8495 false/q@1e-3=0.235
+BLAST blastn-w7                                      top1=0.8787 [0.8729,0.8843] recall@1e-3=0.8183 recall@10=0.9159 false/q@1e-3=0.492
+v2 pBLAST-map (adapt-k7 / marginal / glocal rerank)  top1=0.9326 [0.9281,0.9368] recall@1e-3=0.8481 recall@10=0.9420 false/q@1e-3=0.290
+v1 pBLAST-sensitive (adapt-k7 / marginal / local)    top1=0.9174 [0.9125,0.9220] recall@1e-3=0.8481 recall@10=0.9441 false/q@1e-3=0.414
+v2 without marginal scores (ml / glocal)             top1=0.9144 [0.9094,0.9191] recall@1e-3=0.8289 recall@10=0.9282 false/q@1e-3=0.290

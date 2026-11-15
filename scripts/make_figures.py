@@ -90,14 +90,15 @@ def fig5():
     plt.close(fig)
 
 def fig23():
-    F = RES / "final"
-    if not (F / "oracle_exhaustive_ml.npz").exists():
-        print("held-out results not complete: skipping fig2/fig3")
+    """Held-out-2 accuracy of the final design (v2) by cell and by genome confidence, and the ablation."""
+    F = RES / "final2"
+    if not (F / "oracle_exhaustive_marginal_local.npz").exists():
+        print("held-out-2 results not complete: skipping fig2/fig3/fig6")
         return
-    qs = simulate.load_queryset(ROOT / "heldout" / "test.npz")
+    qs = simulate.load_queryset(ROOT / "heldout2" / "test.npz")
     seq, conf = load()
-    M = (("oracle_exhaustive_marginal", "exhaustive oracle (marginal)"), ("pBLAST-sensitive", "pBLAST-sensitive"),
-         ("control_ml-k7_ml_scoring", "same engine, ML seeds + ML scores"), ("BLAST_blastn-w7", "NCBI blastn, word 7"))
+    M = (("v2_pBLAST-map", "pBLAST-map (v2: glocal re-rank)"), ("v1_pBLAST-sensitive", "pBLAST v1 (local)"),
+         ("control_ml-k7_ml_scoring_local", "same engine, no uncertainty model"), ("BLAST_blastn-w7", "NCBI blastn, word 7"))
     top = {k: np.load(F / f"{k}.npz")["top1"] for k, _ in M}
     fig, axes = plt.subplots(1, 4, figsize=(9.2, 2.9), sharey=True)
     mus = np.unique(qs["mu"])
@@ -115,16 +116,18 @@ def fig23():
     plt.close(fig)
     mc = np.array([conf[s:e].mean() for s, e in zip(qs["start"], qs["end"])])
     qq = np.quantile(mc, [0, .25, .5, .75, 1])
-    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    fig, ax = plt.subplots(figsize=(6.6, 3.5))
     wd = 0.19
     for j, ((k, lab), c) in enumerate(zip(M, C)):
         ys = [top[k][(mc >= qq[i]) & ((mc < qq[i + 1]) | (i == 3))].mean() for i in range(4)]
-        ax.bar(np.arange(4) + (j - 1.5) * (wd + 0.015), ys, wd, color=c, label=lab)
-        for x, y in zip(np.arange(4) + (j - 1.5) * (wd + 0.015), ys):
+        xs = np.arange(4) + (j - 1.5) * (wd + 0.015)
+        ax.bar(xs, ys, wd, color=c, label=lab)
+        for x, y in zip(xs, ys):
             ax.annotate(f"{y:.3f}"[1:], (x, y), ha="center", va="bottom", fontsize=6.5, color=MUTED)
+    lo = min(top[k][(mc < qq[1])].mean() for k, _ in M)
     ax.set_xticks(range(4))
     ax.set_xticklabels([f"{qq[i]:.2f}–{qq[i+1]:.2f}" for i in range(4)])
-    ax.set_ylim(0.75, 1.0)
+    ax.set_ylim(max(0.5, lo - 0.05), 1.03)
     ax.set_xlabel("mean confidence of the query's true origin (quartiles)")
     ax.set_ylabel("top-1 accuracy (held-out)")
     ax.set_title("Where the gain is: accuracy by genome confidence", loc="left")
@@ -133,6 +136,29 @@ def fig23():
     fig.tight_layout()
     fig.savefig(FIG / "fig3_heldout_by_confidence.png", dpi=200)
     plt.close(fig)
+    # ablation: one hue, value-labelled horizontal bars with Wilson CIs
+    from probalign.evaluate import wilson_ci
+    A = (("v2_pBLAST-map", "full design (v2)"), ("v1_pBLAST-sensitive", "− glocal re-ranking"), ("v2_without_marginal_scores", "− marginal scores"),
+         ("v2_without_adaptive_wildcard", "− adaptive wildcard seeds"), ("control_ml-k7_ml_scoring_local", "− all three"), ("BLAST_blastn-w7", "NCBI blastn, word 7"))
+    vals = [np.load(F / f"{k}.npz")["top1"] for k, _ in A]
+    fig, ax = plt.subplots(figsize=(6.2, 2.9))
+    y = np.arange(len(A))[::-1]
+    mean = [v.mean() for v in vals]
+    ci = [wilson_ci(v.sum(), len(v)) for v in vals]
+    ax.barh(y, mean, 0.62, color=[C[0]] + ["#86b6ef"] * 4 + ["#b9b8b2"])
+    ax.errorbar(mean, y, xerr=[[m - c[0] for m, c in zip(mean, ci)], [c[1] - m for m, c in zip(mean, ci)]], fmt="none", ecolor=INK, elinewidth=1, capsize=2)
+    for yy, m_, c_ in zip(y, mean, ci):
+        ax.annotate(f"{m_:.3f}", (c_[1], yy), textcoords="offset points", xytext=(5, -3), fontsize=8, color=INK)
+    ax.set_yticks(y)
+    ax.set_yticklabels([lab for _, lab in A])
+    ax.set_xlim(min(mean) - 0.02, max(mean) + 0.012)
+    ax.set_xlabel("top-1 accuracy (held-out, 12,800 queries; 95% CI)")
+    ax.set_title("Ablation: remove one component at a time", loc="left")
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig6_ablation.png", dpi=200)
+    plt.close(fig)
+
 
 if __name__ == "__main__":
     fig1()
