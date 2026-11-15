@@ -1,0 +1,110 @@
+{
+ "adapt-k7 / marginal beats oracle": 1,
+ "fam-w9 / marginal beats oracle": 1,
+ "adapt-k7 / marginal vs BLAST blastn-w7": [
+  52,
+  7,
+  1.3589917802203644e-09
+ ],
+ "fam-w9 / marginal vs BLAST blastn-w7": [
+  48,
+  38,
+  0.3318343545999156
+ ],
+ "adapt-k7 / marginal vs ml-k7 / marginal": [
+  23,
+  6,
+  0.002315700054168701
+ ],
+ "adapt-k7 / marginal vs ml-k7 / ml": [
+  41,
+  10,
+  1.4737715885004832e-05
+ ],
+ "ml-k7 / marginal vs ml-k7 / ml": [
+  20,
+  6,
+  0.009355306625366211
+ ],
+ "fam-w9 / marginal vs fam-w9 / ml": [
+  20,
+  2,
+  0.00012111663818359375
+ ],
+ "fam-w9 / marginal vs ml-k9 / marginal": [
+  101,
+  16,
+  2.8669598238307675e-16
+ ],
+ "fam-w11 / marginal vs ml-k11 / marginal": [
+  160,
+  42,
+  2.0276359252557086e-17
+ ],
+ "fam-w9+words / marginal vs fam-w9 / marginal": [
+  13,
+  0,
+  0.000244140625
+ ],
+ "ml-k7 / ml vs BLAST blastn-w7": [
+  17,
+  3,
+  0.0025768280029296875
+ ],
+ "by_conf": [
+  [
+   0.6806666666666668,
+   0.9163125000000001,
+   0.8958333333333334,
+   0.88125,
+   0.8322916666666667,
+   0.8583333333333333,
+   0.78125,
+   0.8215277777777779
+  ],
+  [
+   0.9163125000000001,
+   0.9426333333333332,
+   0.9708333333333333,
+   0.9666666666666667,
+   0.9510416666666667,
+   0.9541666666666667,
+   0.9166666666666666,
+   0.946875
+  ],
+  [
+   0.9426333333333332,
+   0.9631000000000002,
+   0.9539748953974896,
+   0.9476987447698745,
+   0.9483960948396095,
+   0.9435146443514645,
+   0.895397489539749,
+   0.9468270571827058
+  ],
+  [
+   0.9631000000000002,
+   0.991,
+   0.9439834024896265,
+   0.9356846473029046,
+   0.9457123098201936,
+   0.9024896265560166,
+   0.8879668049792531,
+   0.9415629322268326
+  ]
+ ],
+ "adapt-k7 / marginal misses": {
+  "not seeded, oracle also fails": 43,
+  "not seeded, oracle succeeds (seeding loss)": 13,
+  "seeded, true hit not reported, oracle reports it (extension loss)": 18,
+  "seeded, true hit below E<=10 for oracle too (signal lost)": 20,
+  "true hit reported but outscored (ambiguity/repeat)": 35
+ },
+ "fam-w9 / marginal misses": {
+  "not seeded, oracle also fails": 81,
+  "not seeded, oracle succeeds (seeding loss)": 48,
+  "seeded, true hit not reported, oracle reports it (extension loss)": 14,
+  "seeded, true hit below E<=10 for oracle too (signal lost)": 7,
+  "true hit reported but outscored (ambiguity/repeat)": 14
+ }
+}
