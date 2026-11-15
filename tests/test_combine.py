@@ -24,3 +24,22 @@ def test_multimu_keeps_true_locus_first_and_is_max_of_shifted_scores():
     assert np.isclose(hm[0]["score"], hb[0]["score"] - 5.0, atol=1e-3)
     assert (np.diff(hm["score"]) <= 1e-9).all()
     assert len(mm.search(np.zeros(3, dtype=np.uint8))) == 0
+
+
+def test_learned_significance_scores_top_hit_with_model():
+    from probalign.combine import LearnedSignificance, top_hit_features, FEATURE_NAMES
+    seq, conf = genome.load_genome()
+    seq, conf = seq[:30000], conf[:30000]
+    S = model.pssm_marginal(seq, conf, 0.1)
+    base = Searcher(S, build_index(seq, conf, 7, g=1), min_score=12.0, rescore="glocal")
+    q = seq[7000:7050].copy()
+    hits, info = base.search(q, return_info=True)
+    f = top_hit_features(hits, info, len(q))
+    assert len(f) == len(FEATURE_NAMES) and f[0] == hits["score"][0] and np.isclose(f[5], 1.0) and f[1] <= 15.0
+    w = np.zeros(len(f) + 1)
+    w[0] = 2.0
+    w[-1] = 1.0
+    mdl = {"w": w, "mu": np.zeros(len(f)), "sd": np.ones(len(f))}
+    out = LearnedSignificance(base, mdl).search(q)
+    assert len(out) == 1 and np.isclose(out["score"][0], 2.0 * hits["score"][0] + 1.0) and out[0]["gstart"] == 7000
+    assert len(LearnedSignificance(base, mdl).search(np.zeros(3, dtype=np.uint8))) == 0

@@ -265,3 +265,53 @@ def glocal_window(S, q, go, ge):
         if H[m] > best:
             best = H[m]
     return best
+
+
+@njit(cache=True)
+def glocal_scan(S, q, go, ge):
+    """out[i] = best score of a query-global alignment ending at genome position i (exhaustive glocal)."""
+    L, m = S.shape[0], len(q)
+    goe = np.float32(go + ge)
+    ge = np.float32(ge)
+    H = np.empty(m + 1, dtype=np.float32)
+    E = np.full(m + 1, NEG, dtype=np.float32)
+    H[0] = 0.0
+    for j in range(1, m + 1):
+        H[j] = -goe - ge * (j - 1)
+    out = np.empty(L, dtype=np.float32)
+    for i in range(L):
+        diag = H[0]
+        F = NEG
+        for j in range(1, m + 1):
+            e = max(H[j] - goe, E[j] - ge)
+            F = max(H[j - 1] - goe, F - ge)
+            h = diag + S[i, q[j - 1]]
+            if e > h:
+                h = e
+            if F > h:
+                h = F
+            diag = H[j]
+            H[j] = h
+            E[j] = e
+        out[i] = H[m]
+    return out
+
+
+@njit(parallel=True, cache=True)
+def glocal_scan_top2(S, qcat, off, go, ge):
+    """For each query: (best score, end position, best score at least len(q) away = runner-up)."""
+    nq = len(off) - 1
+    res = np.zeros((nq, 3), dtype=np.float64)
+    for k in prange(nq):
+        q = qcat[off[k]:off[k + 1]]
+        cm = glocal_scan(S, q, go, ge)
+        b = np.argmax(cm)
+        m = len(q)
+        second = -1e30
+        for i in range(len(cm)):
+            if abs(i - b) > m and cm[i] > second:
+                second = cm[i]
+        res[k, 0] = cm[b]
+        res[k, 1] = b
+        res[k, 2] = second
+    return res

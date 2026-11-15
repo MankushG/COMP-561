@@ -172,3 +172,19 @@ def test_glocal_equals_local_for_perfect_full_length_match():
     S = model.pssm_marginal(g, np.ones(200), 0.05)
     q = g[50:90]
     assert abs(sw.glocal_window(S, q, 8.0, 1.5) - sw.sw_align(S, q, 8.0, 1.5)[0]) < 1e-3
+
+
+def test_glocal_scan_agrees_with_window_and_top2():
+    rng = np.random.default_rng(11)
+    g = rng.integers(0, 4, 3000).astype(np.uint8)
+    conf = rng.uniform(0.6, 1.0, 3000)
+    S = model.pssm_marginal(g, conf, 0.1)
+    q = g[1200:1240].copy()
+    q[7] = (q[7] + 1) % 4
+    cm = sw.glocal_scan(S, q, 8.0, 1.5)
+    assert abs(cm.max() - sw.glocal_window(S, q, 8.0, 1.5)) < 1e-3 and int(np.argmax(cm)) == 1239
+    assert abs(cm[1239] - sw.glocal_window(S[1150:1290], q, 8.0, 1.5)) < 1e-3
+    res = sw.glocal_scan_top2(S, np.concatenate([q, q]), np.array([0, 40, 80]), 8.0, 1.5)
+    assert np.allclose(res[0], res[1]) and res[0, 1] == 1239 and abs(res[0, 0] - cm.max()) < 1e-3
+    far = np.abs(np.arange(3000) - 1239) > 40
+    assert abs(res[0, 2] - cm[far].max()) < 1e-3 and res[0, 2] < res[0, 0]

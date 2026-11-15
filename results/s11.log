@@ -1,0 +1,22 @@
+v3 glocal+margin                             [dev   ] sens@1%FPR=0.9203 [0.9073,0.9316]  raw top1=0.9443  5.2 ms/q  thr={30: 30.03, 50: 26.76, 100: 18.09, 200: -15.87}
+v3 glocal+margin                             [devval] sens@1%FPR=0.9234 [0.9155,0.9306]  raw top1=0.9513  4.4 ms/q  thr={30: 30.03, 50: 26.76, 100: 18.09, 200: -15.87}
+v2 glocal                                    [dev   ] sens@1%FPR=0.9104 [0.8968,0.9224]  raw top1=0.9443  4.2 ms/q  thr={30: 26.08, 50: 21.56, 100: 15.41, 200: -23.37}
+v2 glocal                                    [devval] sens@1%FPR=0.9149 [0.9066,0.9224]  raw top1=0.9513  3.4 ms/q  thr={30: 26.08, 50: 21.56, 100: 15.41, 200: -23.37}
+abl - glocal (local + margin)                [dev   ] sens@1%FPR=0.8964 [0.8819,0.9092]  raw top1=0.9328  3.9 ms/q  thr={30: 33.0, 50: 34.64, 100: 37.49, 200: 39.74}
+abl - glocal (local + margin)                [devval] sens@1%FPR=0.8970 [0.8881,0.9053]  raw top1=0.9410  3.5 ms/q  thr={30: 33.0, 50: 34.64, 100: 37.49, 200: 39.74}
+abl - marginal scores                        [dev   ] sens@1%FPR=0.9071 [0.8933,0.9193]  raw top1=0.9370  4.3 ms/q  thr={30: 30.6, 50: 26.65, 100: 11.04, 200: -29.68}
+abl - marginal scores                        [devval] sens@1%FPR=0.9131 [0.9048,0.9208]  raw top1=0.9441  3.7 ms/q  thr={30: 30.6, 50: 26.65, 100: 11.04, 200: -29.68}
+abl - adaptive wildcard                      [dev   ] sens@1%FPR=0.9156 [0.9023,0.9272]  raw top1=0.9328  4.3 ms/q  thr={30: 28.82, 50: 27.57, 100: 17.41, 200: -17.38}
+abl - adaptive wildcard                      [devval] sens@1%FPR=0.9203 [0.9123,0.9276]  raw top1=0.9449  3.6 ms/q  thr={30: 28.82, 50: 27.57, 100: 17.41, 200: -17.38}
+control ml-k7 ml local                       [dev   ] sens@1%FPR=0.8712 [0.8555,0.8854]  raw top1=0.9194  3.7 ms/q  thr={30: 30.45, 50: 32.57, 100: 33.94, 200: 35.27}
+control ml-k7 ml local                       [devval] sens@1%FPR=0.8761 [0.8665,0.8852]  raw top1=0.9265  3.0 ms/q  thr={30: 30.45, 50: 32.57, 100: 33.94, 200: 35.27}
+   paired v3 vs 'abl - margin (v2)' [dev]: 21 / 2  p=6.6e-05  (delta +0.0099)
+   paired v3 vs 'abl - glocal (local + margin)' [dev]: 50 / 4  p=3.8e-11  (delta +0.0240)
+   paired v3 vs 'abl - marginal scores' [dev]: 36 / 7  p=8.96e-06  (delta +0.0132)
+   paired v3 vs 'abl - adaptive wildcard' [dev]: 22 / 13  p=0.175  (delta +0.0047)
+   paired v3 vs 'abl - all (control, local, no margin)' [dev]: 102 / 4  p=1.27e-25  (delta +0.0491)
+   paired v3 vs 'abl - margin (v2)' [devval]: 46 / 5  p=2.33e-09  (delta +0.0085)
+   paired v3 vs 'abl - glocal (local + margin)' [devval]: 139 / 12  p=1.43e-28  (delta +0.0264)
+   paired v3 vs 'abl - marginal scores' [devval]: 83 / 27  p=8.31e-08  (delta +0.0103)
+   paired v3 vs 'abl - adaptive wildcard' [devval]: 45 / 30  p=0.105  (delta +0.0031)
+   paired v3 vs 'abl - all (control, local, no margin)' [devval]: 247 / 13  p=3.35e-57  (delta +0.0473)
