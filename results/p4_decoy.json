@@ -1,0 +1,52 @@
+{
+ "decoy_fit": {
+  "lam": 0.47803500217091327,
+  "K": 0.00225433393404392,
+  "beta": 13.416001096088161
+ },
+ "uniform": {
+  "P_target_gt_decoy": 0.49,
+  "mean_target": 24.404110379219055,
+  "mean_decoy": 24.49725435733795,
+  "frac_uniform_fit": [
+   0.005,
+   0.06125,
+   0.63
+  ],
+  "frac_decoy_fit": [
+   0.00125,
+   0.00875,
+   0.3425
+  ]
+ },
+ "shuffled-genomic": {
+  "P_target_gt_decoy": 0.51,
+  "mean_target": 25.328383634090425,
+  "mean_decoy": 25.382215912342073,
+  "frac_uniform_fit": [
+   0.02,
+   0.1675,
+   0.76375
+  ],
+  "frac_decoy_fit": [
+   0.005,
+   0.04875,
+   0.4975
+  ]
+ },
+ "block-shuffled-genomic": {
+  "P_target_gt_decoy": 0.885,
+  "mean_target": 35.172003421783444,
+  "mean_decoy": 25.869063248634337,
+  "frac_uniform_fit": [
+   0.60125,
+   0.76125,
+   0.98375
+  ],
+  "frac_decoy_fit": [
+   0.47625,
+   0.65,
+   0.93125
+  ]
+ }
+}

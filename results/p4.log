@@ -1,0 +1,5 @@
+uniform-fitted: lambda=0.606 K=0.0270 beta=17.1 | decoy-fitted on real dev queries: lambda=0.478 K=0.0023 beta=13.4
+expected fraction with E<=e: 0.010, 0.095, 0.632
+uniform                  P(target>decoy)=0.490 mean T/D=24.40/24.50 | uniform-fit: 0.005 0.061 0.630 | decoy-fit: 0.001 0.009 0.343
+shuffled-genomic         P(target>decoy)=0.510 mean T/D=25.33/25.38 | uniform-fit: 0.020 0.168 0.764 | decoy-fit: 0.005 0.049 0.497
+block-shuffled-genomic   P(target>decoy)=0.885 mean T/D=35.17/25.87 | uniform-fit: 0.601 0.761 0.984 | decoy-fit: 0.476 0.650 0.931

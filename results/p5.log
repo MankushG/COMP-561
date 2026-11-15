@@ -1,0 +1,12 @@
+k=5 hit count              band recall@N: N=1: 0.6365  N=3: 0.7089  N=10: 0.7714  N=30: 0.8313   (30bp, mu=.2 @30: 0.308)  6.57 ms/q
+k=5 PSSM log-odds          band recall@N: N=1: 0.6448  N=3: 0.7172  N=10: 0.7760  N=30: 0.8349   (30bp, mu=.2 @30: 0.333)  24.43 ms/q
+k=5 PSSM log-odds + IDF    band recall@N: N=1: 0.6703  N=3: 0.7354  N=10: 0.7958  N=30: 0.8417   (30bp, mu=.2 @30: 0.325)  29.23 ms/q
+k=6 hit count              band recall@N: N=1: 0.7115  N=3: 0.7667  N=10: 0.8182  N=30: 0.8562   (30bp, mu=.2 @30: 0.350)  4.21 ms/q
+k=6 PSSM log-odds          band recall@N: N=1: 0.7156  N=3: 0.7693  N=10: 0.8240  N=30: 0.8557   (30bp, mu=.2 @30: 0.375)  11.15 ms/q
+k=6 PSSM log-odds + IDF    band recall@N: N=1: 0.7302  N=3: 0.7807  N=10: 0.8281  N=30: 0.8583   (30bp, mu=.2 @30: 0.350)  11.86 ms/q
+k=7 hit count              band recall@N: N=1: 0.7490  N=3: 0.7896  N=10: 0.8250  N=30: 0.8526   (30bp, mu=.2 @30: 0.342)  1.65 ms/q
+k=7 PSSM log-odds          band recall@N: N=1: 0.7458  N=3: 0.7870  N=10: 0.8240  N=30: 0.8526   (30bp, mu=.2 @30: 0.342)  3.93 ms/q
+k=7 PSSM log-odds + IDF    band recall@N: N=1: 0.7531  N=3: 0.7906  N=10: 0.8281  N=30: 0.8536   (30bp, mu=.2 @30: 0.333)  4.28 ms/q
+k=8 hit count              band recall@N: N=1: 0.7484  N=3: 0.7844  N=10: 0.8187  N=30: 0.8458   (30bp, mu=.2 @30: 0.308)  0.76 ms/q
+k=8 PSSM log-odds          band recall@N: N=1: 0.7484  N=3: 0.7865  N=10: 0.8193  N=30: 0.8448   (30bp, mu=.2 @30: 0.317)  1.31 ms/q
+k=8 PSSM log-odds + IDF    band recall@N: N=1: 0.7536  N=3: 0.7891  N=10: 0.8234  N=30: 0.8479   (30bp, mu=.2 @30: 0.317)  1.33 ms/q
