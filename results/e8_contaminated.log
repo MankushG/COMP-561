@@ -1,0 +1,12 @@
+index ml-k11        build  0.42s entries   604456 shapes   1 size   10.2 MB
+index ml-k9         build  0.40s entries   604458 shapes   1 size    5.3 MB
+index ml-k7         build  1.51s entries   604460 shapes   1 size    2.7 MB
+index fam-w12       build  1.22s entries   604454 shapes   8 size   11.8 MB
+index fam-w11       build  1.49s entries   604455 shapes   8 size   11.6 MB
+index fam-w9        build  1.65s entries   604457 shapes   8 size    9.0 MB
+index fam-w9+words  build 11.20s entries  2227907 shapes   8 size   25.3 MB
+index adapt-k7      build  3.20s entries   604460 shapes   7 size    3.9 MB
+m= 30: ml-k11 / marginal=3.71ms  fam-w11 / marginal=1.80ms  fam-w9 / marginal=6.08ms  adapt-k7 / marginal=10.69ms  BLAST blastn-w7=19.35ms  BLAST blastn (w11)=7.72ms  exhaustive oracle=784.72ms
+m= 50: ml-k11 / marginal=5.72ms  fam-w11 / marginal=2.91ms  fam-w9 / marginal=9.84ms  adapt-k7 / marginal=21.06ms  BLAST blastn-w7=10.13ms  BLAST blastn (w11)=2.86ms  exhaustive oracle=347.21ms
+m=100: ml-k11 / marginal=7.73ms  fam-w11 / marginal=4.83ms  fam-w9 / marginal=23.44ms  adapt-k7 / marginal=28.64ms  BLAST blastn-w7=6.61ms  BLAST blastn (w11)=2.17ms  exhaustive oracle=852.15ms
+m=200: ml-k11 / marginal=43.35ms  fam-w11 / marginal=27.91ms  fam-w9 / marginal=41.91ms  adapt-k7 / marginal=47.46ms  BLAST blastn-w7=6.44ms  BLAST blastn (w11)=2.06ms  exhaustive oracle=1301.79ms

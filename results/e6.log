@@ -1,0 +1,13 @@
+E5c posterior calibration (queries with >= 1 hit): bin | n | mean posterior | fraction correct
+  [0.000,0.100) |    1 | 0.092 | 0.000
+  [0.100,0.300) |   65 | 0.210 | 0.031
+  [0.300,0.500) |   56 | 0.399 | 0.250
+  [0.500,0.700) |   34 | 0.591 | 0.559
+  [0.700,0.900) |   40 | 0.810 | 0.850
+  [0.900,0.990) |  102 | 0.958 | 0.990
+  [0.990,0.999) |   70 | 0.996 | 1.000
+  [0.999,1.000) | 1551 | 1.000 | 1.000
+as modelled                          n=1200: adapt-k7 / marginal=0.8342  ml-k7 / ml=0.7979  BLAST blastn-w7=0.7752  | prob-vs-ml paired 74/24 p=4.22e-07
+conf under-stated (true P = c^0.5)   n=1200: adapt-k7 / marginal=0.8650  ml-k7 / ml=0.8614  BLAST blastn-w7=0.8438  | prob-vs-ml paired 37/27 p=0.26
+conf over-stated (true P = c^2)      n=1200: adapt-k7 / marginal=0.7715  ml-k7 / ml=0.7008  BLAST blastn-w7=0.6583  | prob-vs-ml paired 111/23 p=5.04e-15
+errors 80% transitions               n=1200: adapt-k7 / marginal=0.8383  ml-k7 / ml=0.7908  BLAST blastn-w7=0.7742  | prob-vs-ml paired 75/14 p=3.01e-11

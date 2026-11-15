@@ -1,0 +1,90 @@
+{
+ "index": {
+  "ml-k11": {
+   "build_s": 0.8831566269800533,
+   "entries": 604456,
+   "shapes": 1,
+   "MB": 10.150232
+  },
+  "ml-k9": {
+   "build_s": 0.762487421015976,
+   "entries": 604458,
+   "shapes": 1,
+   "MB": 5.307232
+  },
+  "ml-k7": {
+   "build_s": 1.1653010119916871,
+   "entries": 604460,
+   "shapes": 1,
+   "MB": 2.679448
+  },
+  "fam-w12": {
+   "build_s": 1.3784746669989545,
+   "entries": 604454,
+   "shapes": 8,
+   "MB": 11.839264
+  },
+  "fam-w11": {
+   "build_s": 1.1338885279837996,
+   "entries": 604455,
+   "shapes": 8,
+   "MB": 11.574276
+  },
+  "fam-w9": {
+   "build_s": 0.9479397169779986,
+   "entries": 604457,
+   "shapes": 8,
+   "MB": 9.002748
+  },
+  "fam-w9+words": {
+   "build_s": 2.293760252010543,
+   "entries": 2227907,
+   "shapes": 8,
+   "MB": 25.257572
+  },
+  "adapt-k7": {
+   "build_s": 0.7859322729927953,
+   "entries": 604460,
+   "shapes": 7,
+   "MB": 3.884072
+  }
+ },
+ "ms_per_query": {
+  "30": {
+   "ml-k11 / marginal": 1.266300535062328,
+   "fam-w11 / marginal": 0.6841531499230769,
+   "fam-w9 / marginal": 2.1233674050017726,
+   "adapt-k7 / marginal": 4.350125280034263,
+   "BLAST blastn-w7": 3.48057556009735,
+   "BLAST blastn (w11)": 1.4994839849532582,
+   "exhaustive oracle": 229.08193740004208
+  },
+  "50": {
+   "ml-k11 / marginal": 4.644486250035698,
+   "fam-w11 / marginal": 3.073223469982622,
+   "fam-w9 / marginal": 9.444590060011251,
+   "adapt-k7 / marginal": 17.768608835031046,
+   "BLAST blastn-w7": 5.621100084972568,
+   "BLAST blastn (w11)": 2.46852181997383,
+   "exhaustive oracle": 530.1932293979917
+  },
+  "100": {
+   "ml-k11 / marginal": 15.7666095001332,
+   "fam-w11 / marginal": 9.71772681499715,
+   "fam-w9 / marginal": 26.310426679992815,
+   "adapt-k7 / marginal": 25.390355295094196,
+   "BLAST blastn-w7": 6.38959595002234,
+   "BLAST blastn (w11)": 2.4773969250964,
+   "exhaustive oracle": 819.1953414992895
+  },
+  "200": {
+   "ml-k11 / marginal": 47.439331195055274,
+   "fam-w11 / marginal": 34.53336202001083,
+   "fam-w9 / marginal": 55.0904160249047,
+   "adapt-k7 / marginal": 51.49001240497455,
+   "BLAST blastn-w7": 6.651264635002008,
+   "BLAST blastn (w11)": 2.0044515500194393,
+   "exhaustive oracle": 1333.411225999589
+  }
+ }
+}

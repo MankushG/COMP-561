@@ -1,0 +1,14 @@
+marginal mu_s=0.1 gaps 8.0/1.5: lambda=0.606 K=0.0270 beta=17.1
+fraction of null queries whose best hit has E <= e; expected 1-exp(-e) = 0.010, 0.095, 0.632, 1.000
+  uniform           m= 30: E<=0.01: 0.003  E<=0.1: 0.085  E<=1: 0.647  E<=10: 1.000
+  uniform           m= 50: E<=0.01: 0.010  E<=0.1: 0.072  E<=1: 0.675  E<=10: 1.000
+  uniform           m=100: E<=0.01: 0.007  E<=0.1: 0.080  E<=1: 0.647  E<=10: 1.000
+  uniform           m=200: E<=0.01: 0.010  E<=0.1: 0.080  E<=1: 0.637  E<=10: 1.000
+  shuffled-genomic  m= 30: E<=0.01: 0.015  E<=0.1: 0.200  E<=1: 0.797  E<=10: 1.000
+  shuffled-genomic  m= 50: E<=0.01: 0.028  E<=0.1: 0.182  E<=1: 0.795  E<=10: 1.000
+  shuffled-genomic  m=100: E<=0.01: 0.025  E<=0.1: 0.193  E<=1: 0.767  E<=10: 1.000
+  shuffled-genomic  m=200: E<=0.01: 0.045  E<=0.1: 0.195  E<=1: 0.757  E<=10: 1.000
+  reversed-genomic  m= 30: E<=0.01: 0.037  E<=0.1: 0.223  E<=1: 0.815  E<=10: 1.000
+  reversed-genomic  m= 50: E<=0.01: 0.045  E<=0.1: 0.247  E<=1: 0.815  E<=10: 1.000
+  reversed-genomic  m=100: E<=0.01: 0.107  E<=0.1: 0.338  E<=1: 0.863  E<=10: 1.000
+  reversed-genomic  m=200: E<=0.01: 0.098  E<=0.1: 0.372  E<=1: 0.902  E<=10: 1.000
