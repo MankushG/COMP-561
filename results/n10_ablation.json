@@ -1,0 +1,236 @@
+{
+ "old sim|dev|- null adjustment": {
+  "v6": 0.9338541666666667,
+  "variant": 0.9229166666666667,
+  "mcnemar": [
+   23,
+   2,
+   1.9431114196777344e-05
+  ]
+ },
+ "old sim|dev|- uniqueness margin": {
+  "v6": 0.9338541666666667,
+  "variant": 0.940625,
+  "mcnemar": [
+   0,
+   13,
+   0.000244140625
+  ]
+ },
+ "old sim|dev|- glocal re-rank (local scores)": {
+  "v6": 0.9338541666666667,
+  "variant": 0.9083333333333333,
+  "mcnemar": [
+   56,
+   7,
+   1.363671398024735e-10
+  ]
+ },
+ "old sim|dev|- short-query seeds (k=7 everywhere)": {
+  "v6": 0.9338541666666667,
+  "variant": 0.9265625,
+  "mcnemar": [
+   19,
+   5,
+   0.006610751152038574
+  ]
+ },
+ "old sim|dev|- adaptive wildcard": {
+  "v6": 0.9338541666666667,
+  "variant": 0.9286458333333333,
+  "mcnemar": [
+   13,
+   3,
+   0.021270751953125
+  ]
+ },
+ "old sim|dev|- uncertainty model (ML-sequence scores)": {
+  "v6": 0.9338541666666667,
+  "variant": 0.9208333333333333,
+  "mcnemar": [
+   34,
+   9,
+   0.00017015517460094998
+  ]
+ },
+ "old sim|devval|- null adjustment": {
+  "v6": 0.9402083333333333,
+  "variant": 0.9290277777777777,
+  "mcnemar": [
+   57,
+   3,
+   6.253851603243987e-14
+  ]
+ },
+ "old sim|devval|- uniqueness margin": {
+  "v6": 0.9402083333333333,
+  "variant": 0.9454166666666667,
+  "mcnemar": [
+   3,
+   28,
+   4.649162292480469e-06
+  ]
+ },
+ "old sim|devval|- glocal re-rank (local scores)": {
+  "v6": 0.9402083333333333,
+  "variant": 0.9114583333333334,
+  "mcnemar": [
+   145,
+   7,
+   1.1891783915075953e-34
+  ]
+ },
+ "old sim|devval|- short-query seeds (k=7 everywhere)": {
+  "v6": 0.9402083333333333,
+  "variant": 0.935625,
+  "mcnemar": [
+   38,
+   16,
+   0.003838265880326096
+  ]
+ },
+ "old sim|devval|- adaptive wildcard": {
+  "v6": 0.9402083333333333,
+  "variant": 0.9364583333333333,
+  "mcnemar": [
+   27,
+   9,
+   0.00393317302223295
+  ]
+ },
+ "old sim|devval|- uncertainty model (ML-sequence scores)": {
+  "v6": 0.9402083333333333,
+  "variant": 0.9285416666666667,
+  "mcnemar": [
+   79,
+   23,
+   2.282095783487361e-08
+  ]
+ },
+ "realistic sim|dev2|- null adjustment": {
+  "v6": 0.94375,
+  "variant": 0.93125,
+  "mcnemar": [
+   24,
+   0,
+   1.1920928955078125e-07
+  ]
+ },
+ "realistic sim|dev2|- uniqueness margin": {
+  "v6": 0.94375,
+  "variant": 0.9458333333333333,
+  "mcnemar": [
+   2,
+   6,
+   0.2890625
+  ]
+ },
+ "realistic sim|dev2|- glocal re-rank (local scores)": {
+  "v6": 0.94375,
+  "variant": 0.9104166666666667,
+  "mcnemar": [
+   67,
+   3,
+   9.694461487914918e-17
+  ]
+ },
+ "realistic sim|dev2|- short-query seeds (k=7 everywhere)": {
+  "v6": 0.94375,
+  "variant": 0.9286458333333333,
+  "mcnemar": [
+   34,
+   5,
+   2.4299079086631536e-06
+  ]
+ },
+ "realistic sim|dev2|- adaptive wildcard": {
+  "v6": 0.94375,
+  "variant": 0.9385416666666667,
+  "mcnemar": [
+   12,
+   2,
+   0.012939453125
+  ]
+ },
+ "realistic sim|dev2|- uncertainty model (ML-sequence scores)": {
+  "v6": 0.94375,
+  "variant": 0.9125,
+  "mcnemar": [
+   63,
+   3,
+   1.3002836654618655e-15
+  ]
+ },
+ "realistic sim|dev2|- evolutionary model (Jukes-Cantor)": {
+  "v6": 0.94375,
+  "variant": 0.9239583333333333,
+  "mcnemar": [
+   40,
+   2,
+   4.1109160520136356e-10
+  ]
+ },
+ "realistic sim|devval2|- null adjustment": {
+  "v6": 0.9375,
+  "variant": 0.9256944444444446,
+  "mcnemar": [
+   59,
+   2,
+   1.6410484082740595e-15
+  ]
+ },
+ "realistic sim|devval2|- uniqueness margin": {
+  "v6": 0.9375,
+  "variant": 0.93875,
+  "mcnemar": [
+   7,
+   13,
+   0.26317596435546875
+  ]
+ },
+ "realistic sim|devval2|- glocal re-rank (local scores)": {
+  "v6": 0.9375,
+  "variant": 0.9066666666666666,
+  "mcnemar": [
+   153,
+   5,
+   4.353903019651069e-39
+  ]
+ },
+ "realistic sim|devval2|- short-query seeds (k=7 everywhere)": {
+  "v6": 0.9375,
+  "variant": 0.9254166666666667,
+  "mcnemar": [
+   66,
+   8,
+   1.8077410513282365e-12
+  ]
+ },
+ "realistic sim|devval2|- adaptive wildcard": {
+  "v6": 0.9375,
+  "variant": 0.9322916666666666,
+  "mcnemar": [
+   35,
+   10,
+   0.00024708778460080794
+  ]
+ },
+ "realistic sim|devval2|- uncertainty model (ML-sequence scores)": {
+  "v6": 0.9375,
+  "variant": 0.9060416666666666,
+  "mcnemar": [
+   161,
+   10,
+   3.207080147549087e-36
+  ]
+ },
+ "realistic sim|devval2|- evolutionary model (Jukes-Cantor)": {
+  "v6": 0.9375,
+  "variant": 0.9189583333333333,
+  "mcnemar": [
+   92,
+   3,
+   7.21844331423228e-24
+  ]
+ }
+}

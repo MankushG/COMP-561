@@ -1,0 +1,2 @@
+abl6 [old sim] - uniqueness margin           [dev   ] sens@1%FPR=0.9406 [0.9291,0.9503]  raw top1=0.9583  8.5 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+abl6 [old sim] - uniqueness margin           [devval] sens@1%FPR=0.9454 [0.9386,0.9515]  raw top1=0.9631  7.6 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
