@@ -1,0 +1,7 @@
+BLAST megablast                                      top1=0.1492 [0.1432,0.1555] recall@1e-3=0.1498 recall@10=0.1498 false/q@1e-3=0.015
+BLAST blastn                                         top1=0.7334 [0.7257,0.7410] recall@1e-3=0.7184 recall@10=0.7451 false/q@1e-3=0.339
+BLAST blastn-short                                   top1=0.7563 [0.7487,0.7636] recall@1e-3=0.6654 recall@10=0.8518 false/q@1e-3=0.229
+BLAST blastn-w7                                      top1=0.8832 [0.8775,0.8887] recall@1e-3=0.8229 recall@10=0.9202 false/q@1e-3=0.482
+pBLAST-sensitive (adapt-k7 / marginal, mu_s=0.1)     top1=0.9176 [0.9127,0.9223] recall@1e-3=0.8495 recall@10=0.9416 false/q@1e-3=0.407
+pBLAST-fast (fam-w9 / marginal, mu_s=0.1)            top1=0.8962 [0.8908,0.9014] recall@1e-3=0.8402 recall@10=0.9133 false/q@1e-3=0.393
+pBLAST-sensitive mu_s=0.2 (variant)                  top1=0.9208 [0.9160,0.9254] recall@1e-3=0.8459 recall@10=0.9398 false/q@1e-3=0.497
