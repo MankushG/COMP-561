@@ -1,0 +1,139 @@
+"""pBLAST search pipeline: probabilistic seeds -> ungapped X-drop -> windowed gapped alignment."""
+import numpy as np
+from numba import njit
+from .genome import revcomp
+from .evaluate import HIT_DTYPE
+from .sw import sw_align, dedupe
+
+
+@njit(cache=True)
+def find_hsps(S, q, offs, pos, pattern, xdrop, t_ungapped, diag_end, touched, out):
+    """Seed lookup + ungapped X-drop extension along diagonals.
+    out[n] = (score, diag (= genome - query), qstart, qend). Returns (n_out, n_seed_hits, n_extensions).
+    diag_end (int32[L + m + 1], all zero on entry and on exit) suppresses seeds inside an HSP
+    already extended on the same diagonal."""
+    L = S.shape[0]
+    m = len(q)
+    k = len(pattern)
+    span = pattern[-1] + 1
+    n_out = 0
+    n_hits = 0
+    n_ext = 0
+    n_touched = 0
+    cap = out.shape[0]
+    tcap = len(touched)
+    for j in range(m - span + 1):
+        key = 0
+        for t in range(k):
+            key = key * 4 + q[j + pattern[t]]
+        for e in range(offs[key], offs[key + 1]):
+            i = pos[e]
+            n_hits += 1
+            d = i - j + m
+            if diag_end[d] > j:
+                continue
+            n_ext += 1
+            s = np.float32(0.0)
+            for t in range(span):
+                s += S[i + t, q[j + t]]
+            best = s
+            run = s
+            be = j + span
+            jj = j + span
+            ii = i + span
+            while jj < m and ii < L:
+                run += S[ii, q[jj]]
+                jj += 1
+                ii += 1
+                if run > best:
+                    best = run
+                    be = jj
+                elif best - run > xdrop:
+                    break
+            run = best
+            bs = j
+            jj = j - 1
+            ii = i - 1
+            while jj >= 0 and ii >= 0:
+                run += S[ii, q[jj]]
+                if run > best:
+                    best = run
+                    bs = jj
+                elif best - run > xdrop:
+                    break
+                jj -= 1
+                ii -= 1
+            if diag_end[d] == 0 and n_touched < tcap:
+                touched[n_touched] = d
+                n_touched += 1
+            diag_end[d] = be
+            if best >= t_ungapped and n_out < cap:
+                out[n_out, 0] = best
+                out[n_out, 1] = i - j
+                out[n_out, 2] = bs
+                out[n_out, 3] = be
+                n_out += 1
+    for t in range(n_touched):
+        diag_end[touched[t]] = 0
+    if n_touched == tcap:  # overflow safety: full reset
+        diag_end[:] = 0
+    return n_out, n_hits, n_ext
+
+
+class Searcher:
+    """Holds a PSSM and a seed index; `search(q)` returns hits on both strands.
+
+    min_score: scalar or callable m -> minimum gapped score (bits) to report.
+    For strand -1 hits, qstart/qend refer to the reverse-complemented query."""
+
+    def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
+                 band=None, max_gapped=100, stats=None):
+        self.S, self.index = S, index
+        self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
+        self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
+        self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
+        self._touched = np.zeros(1 << 16, dtype=np.int64)
+        self._out = np.zeros((1 << 14, 4), dtype=np.float64)
+
+    def _min_score(self, m):
+        return self.min_score(m) if callable(self.min_score) else self.min_score
+
+    def _band(self, m):
+        return self.band if self.band is not None else 24 + m // 8
+
+    def search_strand(self, q, strand, info):
+        S, ix = self.S, self.index
+        L, m = S.shape[0], len(q)
+        if m < ix.span:
+            return []
+        if len(self._diag) < L + m + 1:
+            self._diag = np.zeros(L + m + 1, dtype=np.int32)
+        n, nh, ne = find_hsps(S, q, ix.offs, ix.pos, ix.pattern, self.xdrop, self.t_ungapped,
+                              self._diag, self._touched, self._out)
+        info["seed_hits"] += nh
+        info["extensions"] += ne
+        info["hsps"] += n
+        cand = self._out[:n]
+        cand = cand[np.argsort(-cand[:, 0], kind="stable")][: self.max_gapped]
+        B, smin = self._band(m), self._min_score(m)
+        hits = []
+        for sc_u, d, qs, qe in cand:
+            d = int(d)
+            g0, g1 = d + int(qs), d + int(qe)
+            if any(min(h[1], g1) - max(h[0], g0) > 0.5 * (g1 - g0) and abs((h[0] - h[2]) - d) <= B for h in hits):
+                continue  # HSP already covered by a gapped alignment on a nearby diagonal
+            a, b = max(0, d - B), min(L, d + m + B)
+            sc, w0, w1, q0, q1 = sw_align(S[a:b], q, self.go, self.ge)
+            info["gapped"] += 1
+            if sc >= smin:
+                hits.append((a + w0, a + w1, q0, q1, strand, float(sc), np.nan))
+        return hits
+
+    def search(self, q, return_info=False):
+        info = {"seed_hits": 0, "extensions": 0, "hsps": 0, "gapped": 0}
+        q = np.ascontiguousarray(q, dtype=np.uint8)
+        hits = self.search_strand(q, 1, info) + self.search_strand(revcomp(q), -1, info)
+        hits = dedupe(np.array(hits, dtype=HIT_DTYPE))
+        if self.stats is not None and len(hits):
+            hits["evalue"] = self.stats.evalue(hits["score"], len(q))
+        return (hits, info) if return_info else hits
