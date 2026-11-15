@@ -1,0 +1,10 @@
+n6 length-adaptive k5/6/7 + margin + null-adjust [dev   ] sens@1%FPR=0.9318 [0.9196,0.9422]  raw top1=0.9542  4.2 ms/q  thr={30: 15.3, 50: 18.21, 100: 28.23, 200: 39.92}
+n6 length-adaptive k5/6/7 + margin + null-adjust [devval] sens@1%FPR=0.9373 [0.9301,0.9438]  raw top1=0.9600  3.7 ms/q  thr={30: 15.3, 50: 18.21, 100: 28.23, 200: 39.92}
+   paired length-adaptive vs v5(old sim) [dev]: 14 / 4  p=0.0309  (delta +0.0052)
+   paired length-adaptive vs v5(old sim) [devval]: 32 / 24  p=0.35  (delta +0.0017)
+   {'30bp': [0.975, 0.9, 0.75, 0.45], '50bp': [1.0, 0.992, 0.983, 0.867], '100bp': [1.0, 1.0, 1.0, 0.992], '200bp': [1.0, 1.0, 1.0, 1.0]} 
+   v5: {'30bp': [0.975, 0.9, 0.742, 0.458], '50bp': [0.992, 0.975, 0.975, 0.817], '100bp': [1.0, 1.0, 1.0, 0.992], '200bp': [1.0, 1.0, 1.0, 1.0]}
+n6 exhaustive glocal + margin + null-adjust  [dev   ] sens@1%FPR=0.9365 [0.9247,0.9465]  raw top1=0.9703  65.3 ms/q  thr={30: 10.96, 50: 11.19, 100: 19.04, 200: 20.95}
+   paired oracle(+null-adjust) vs v5 [dev]: 25 / 6  p=0.000878  (delta +0.0099)
+   paired oracle vs length-adaptive [dev]: 12 / 3  p=0.0352  (delta +0.0047)
+   {'30bp': [0.975, 0.9, 0.775, 0.458], '50bp': [1.0, 0.992, 0.992, 0.892], '100bp': [1.0, 1.0, 1.0, 1.0], '200bp': [1.0, 1.0, 1.0, 1.0]}

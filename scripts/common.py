@@ -19,6 +19,8 @@ def load():
 @lru_cache(maxsize=8)
 def get_pssm(scheme, mu_s):
     seq, conf = load()
+    if scheme.startswith("recal:"):  # marginal JC scores on re-calibrated confidences (results/recal_NAME.npy)
+        return model.pssm_marginal(seq, np.load(RES / f"recal_{scheme[6:]}.npy"), mu_s)
     if scheme.startswith("evo:"):  # e.g. "evo:kappa=4,cpg=6"  (Kimura model, optional CpG factor)
         from probalign import submodel
         kw = dict(x.split("=") for x in scheme[4:].split(","))
