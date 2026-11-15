@@ -162,3 +162,15 @@ def random_shapes(weight, max_span, n, seed=0):
         if p not in out:
             out.append(p)
     return out
+
+
+PH11 = "111010010100110111"
+FAM11 = ([PH11] + random_shapes(11, 18, 16, seed=11))[:8]  # as in E3c
+FAM9 = random_shapes(9, 16, 16, seed=9)[:8]
+FAM12 = random_shapes(12, 19, 16, seed=12)[:8]
+SEEDINGS = {  # name -> build_index kwargs
+    "ml-k11": dict(pattern=11), "ml-k9": dict(pattern=9), "ml-k7": dict(pattern=7),
+    "fam-w12": dict(family=FAM12), "fam-w11": dict(family=FAM11), "fam-w9": dict(family=FAM9),
+    "fam-w9+words": dict(family=FAM9, tau_abs=0.02, rho_rel=0.0),
+    "adapt-k7": dict(pattern=7, g=1),
+}
