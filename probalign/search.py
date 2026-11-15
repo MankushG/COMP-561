@@ -94,11 +94,12 @@ class Searcher:
     For strand -1 hits, qstart/qend refer to the reverse-complemented query."""
 
     def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
-                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10):
+                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0):
         self.S, self.index = S, index
         self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
         self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
         self.rescore, self.rescore_top = rescore, rescore_top
+        self.margin_w, self.margin_cap = margin_w, margin_cap
         self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
         self._touched = np.zeros(1 << 16, dtype=np.int64)
         self._out = np.zeros((1 << 14, 4), dtype=np.float64)
@@ -147,6 +148,11 @@ class Searcher:
         info["local_scores"] = hits["score"].copy()
         if self.rescore == "glocal" and len(hits):
             hits = self._rescore_glocal(q, hits, info)
+        if self.margin_w > 0 and len(hits):
+            # uniqueness bonus for the best hit: a chance maximum has a close runner-up, a true locus stands alone
+            s = hits["score"]
+            runner_up = s[1] if len(s) > 1 else s[0] - self.margin_cap
+            hits["score"][0] = s[0] + self.margin_w * min(s[0] - runner_up, self.margin_cap)
         return (hits, info) if return_info else hits
 
     def _rescore_glocal(self, q, hits, info):

@@ -122,7 +122,7 @@ def fmt_table(tab, title=""):
 
 
 def make_searcher(scheme="marginal", mu_s=0.1, go=8.0, ge=1.5, index=None, xdrop=12.0, t_ungapped=20.0, max_gapped=30,
-                  evalue=10.0, rescore=None, **index_kw):
+                  evalue=10.0, rescore=None, margin_w=0.0, **index_kw):
     """Searcher reporting hits with E <= evalue under the config's own fitted statistics."""
     from probalign.index import build_index
     from probalign.search import Searcher
@@ -130,7 +130,7 @@ def make_searcher(scheme="marginal", mu_s=0.1, go=8.0, ge=1.5, index=None, xdrop
     st, _ = get_stats(scheme, mu_s, go, ge)
     ix = index if index is not None else build_index(seq, conf, **index_kw)
     return Searcher(get_pssm(scheme, mu_s), ix, go=go, ge=ge, xdrop=xdrop, t_ungapped=t_ungapped,
-                    min_score=lambda m: st.min_score(m, evalue), stats=st, max_gapped=max_gapped, rescore=rescore)
+                    min_score=lambda m: st.min_score(m, evalue), stats=st, max_gapped=max_gapped, rescore=rescore, margin_w=margin_w)
 
 
 def seed_eval(ix, qs, rnd):

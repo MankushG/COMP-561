@@ -1,0 +1,15 @@
+i3 margin w0.5                               [dev   ] sens@1%FPR=0.9203 [0.9073,0.9316]  raw top1=0.9443  5.1 ms/q  thr={30: 30.03, 50: 26.76, 100: 18.09, 200: -15.87}
+i3 margin w0.5                               [devval] sens@1%FPR=0.9234 [0.9155,0.9306]  raw top1=0.9513  3.6 ms/q  thr={30: 30.03, 50: 26.76, 100: 18.09, 200: -15.87}
+   paired margin w=0.5 vs v2 [devval]: 46 / 5  p=2.33e-09  (delta +0.0085)
+i5 margin vs mean of ranks 2-4, w0.5         [dev   ] sens@1%FPR=0.9219 [0.9090,0.9331]  raw top1=0.9443  4.0 ms/q  thr={30: 30.68, 50: 27.78, 100: 20.7, 200: -15.87}
+   paired vs margin w0.5: 7 / 4  p=0.549  (delta +0.0016)
+   paired vs v2: 22 / 0  p=4.77e-07  (delta +0.0115)
+i5 margin w0.5 cap 8                         [dev   ] sens@1%FPR=0.9141 [0.9007,0.9258]  raw top1=0.9443  4.7 ms/q  thr={30: 28.92, 50: 24.31, 100: 17.41, 200: -19.37}
+   paired vs margin w0.5: 0 / 12  p=0.000488  (delta -0.0062)
+   paired vs v2: 9 / 2  p=0.0654  (delta +0.0036)
+i5 margin w0.5 cap 30                        [dev   ] sens@1%FPR=0.9193 [0.9062,0.9306]  raw top1=0.9443  4.8 ms/q  thr={30: 30.84, 50: 27.88, 100: 20.07, 200: -11.2}
+   paired vs margin w0.5: 5 / 7  p=0.774  (delta -0.0010)
+   paired vs v2: 21 / 4  p=0.000911  (delta +0.0089)
+i5 margin w0.75                              [dev   ] sens@1%FPR=0.9245 [0.9118,0.9355]  raw top1=0.9443  4.9 ms/q  thr={30: 32.2, 50: 29.88, 100: 20.54, 200: -12.12}
+   paired vs margin w0.5: 9 / 1  p=0.0215  (delta +0.0042)
+   paired vs v2: 30 / 3  p=1.4e-06  (delta +0.0141)

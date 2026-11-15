@@ -217,3 +217,17 @@ def test_glocal_rescoring_reorders_but_keeps_local_evalues(small):
     assert np.isclose(info["local_scores"][0], hb[0]["score"])
     if len(hg) > 1:  # partial chance hits are pushed down
         assert hg[1]["score"] < hb[1]["score"]
+
+
+def test_margin_bonus_only_changes_top_score(small):
+    seq, conf, S = small
+    ix = build_index(seq, conf, 7, g=1)
+    a = Searcher(S, ix, min_score=12.0, rescore="glocal")
+    b = Searcher(S, ix, min_score=12.0, rescore="glocal", margin_w=0.5, margin_cap=15.0)
+    q = seq[9000:9040].copy()
+    ha, hb = a.search(q), b.search(q)
+    assert len(ha) == len(hb) and (ha["gstart"] == hb["gstart"]).all()
+    assert np.allclose(ha["score"][1:], hb["score"][1:])
+    ru = ha["score"][1] if len(ha) > 1 else ha["score"][0] - 15.0
+    assert np.isclose(hb["score"][0], ha["score"][0] + 0.5 * min(ha["score"][0] - ru, 15.0))
+    assert hb["score"][0] >= ha["score"][0]

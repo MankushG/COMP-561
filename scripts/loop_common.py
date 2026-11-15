@@ -66,3 +66,48 @@ def compare(a, b, label=""):
 def breakdown(sens, s="dev"):
     qs = qset(s)
     return {f"{int(L)}bp": [round(float(sens[(qs['length'] == L) & (qs['mu'] == u)].mean()), 3) for u in (0, .05, .1, .2)] for L in (30, 50, 100, 200)}
+
+
+def error_categories(name, run, s="dev"):
+    """Per-query outcome under the calibrated threshold of `name`:
+    0 correct top hit above threshold | 1 correct top hit but below threshold (not significant)
+    2 true locus among hits but another ranked first | 3 true locus not among hits."""
+    tag = name.replace(" ", "_").replace("/", "-")
+    z = np.load(RES / "loop" / f"{tag}__null.npz")
+    Ls, th = z["Ls"], z["th"]
+    qs = qset(s)
+    hits = run(qs["queries"])
+    cat = np.full(len(hits), 3)
+    for i, (h, q) in enumerate(zip(hits, qs["queries"])):
+        if len(h) == 0:
+            continue
+        ok = np.array([ev.is_correct(x["gstart"], x["gend"], x["strand"], qs["start"][i], qs["end"][i], qs["strand"][i]) for x in h])
+        if not ok.any():
+            continue
+        b = np.argmax(h["score"])
+        cat[i] = 2 if not ok[b] else (0 if h["score"][b] > metric.threshold_for(len(q), Ls, th) else 1)
+    return cat, hits
+
+
+# multi-process runner (fork): the method object is inherited, not pickled
+import multiprocessing as mp
+_FN = None
+_QS = None
+def _work(span):
+    a, b = span
+    return [_FN(q) for q in _QS[a:b]]
+
+def parallel_run(fn, nproc=10, chunk=40):
+    """fn(query) -> HIT array. Returns run(queries) that evaluates fn over queries in forked workers."""
+    def run(queries):
+        global _FN, _QS
+        _FN, _QS = fn, queries
+        spans = [(a, min(a + chunk, len(queries))) for a in range(0, len(queries), chunk)]
+        with mp.get_context("fork").Pool(nproc) as pool:
+            parts = pool.map(_work, spans)
+        return [h for p in parts for h in p]
+    return run
+
+def psearcher(se, nproc=10):
+    se.search(np.zeros(40, dtype=np.uint8))  # compile before forking
+    return parallel_run(se.search, nproc)
