@@ -1,2 +1,56 @@
 abl6 [old sim] - uniqueness margin           [dev   ] sens@1%FPR=0.9406 [0.9291,0.9503]  raw top1=0.9583  8.5 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
 abl6 [old sim] - uniqueness margin           [devval] sens@1%FPR=0.9454 [0.9386,0.9515]  raw top1=0.9631  7.6 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+abl7 [old sim] - null adjustment             [dev   ] sens@1%FPR=0.9109 [0.8974,0.9229]  raw top1=0.9583  7.0 ms/q  thr={30: 26.08, 50: 23.94, 100: 15.41, 200: -23.37}
+abl7 [old sim] - null adjustment             [devval] sens@1%FPR=0.9167 [0.9086,0.9242]  raw top1=0.9632  7.0 ms/q  thr={30: 26.08, 50: 23.94, 100: 15.41, 200: -23.37}
+v6 [old sim]                                 [dev   ] sens@1%FPR=0.9339 [0.9218,0.9441]  raw top1=0.9583  9.2 ms/q  thr={30: 13.31, 50: 17.27, 100: 28.23, 200: 39.92}
+v6 [old sim]                                 [devval] sens@1%FPR=0.9402 [0.9331,0.9466]  raw top1=0.9631  7.8 ms/q  thr={30: 13.31, 50: 17.27, 100: 28.23, 200: 39.92}
+abl7 [old sim] - glocal re-rank (local scores) [dev   ] sens@1%FPR=0.9094 [0.8957,0.9214]  raw top1=0.9406  7.3 ms/q  thr={30: 5.9, 50: 5.9, 100: 6.28, 200: 7.65}
+abl7 [old sim] - glocal re-rank (local scores) [devval] sens@1%FPR=0.9115 [0.9031,0.9192]  raw top1=0.9483  6.9 ms/q  thr={30: 5.9, 50: 5.9, 100: 6.28, 200: 7.65}
+abl7 [old sim] - short-query seeds (k=7 everywhere) [dev   ] sens@1%FPR=0.9292 [0.9168,0.9398]  raw top1=0.9443  4.1 ms/q  thr={30: 12.16, 50: 15.65, 100: 24.47, 200: 36.71}
+abl7 [old sim] - short-query seeds (k=7 everywhere) [devval] sens@1%FPR=0.9365 [0.9292,0.9430]  raw top1=0.9513  3.3 ms/q  thr={30: 12.16, 50: 15.65, 100: 24.47, 200: 36.71}
+abl7 [old sim] - adaptive wildcard           [dev   ] sens@1%FPR=0.9354 [0.9235,0.9456]  raw top1=0.9521  7.5 ms/q  thr={30: 9.82, 50: 13.57, 100: 21.93, 200: 37.65}
+abl7 [old sim] - adaptive wildcard           [devval] sens@1%FPR=0.9415 [0.9345,0.9478]  raw top1=0.9602  7.2 ms/q  thr={30: 9.82, 50: 13.57, 100: 21.93, 200: 37.65}
+abl7 [old sim] - uncertainty model (ML-sequence scores) [dev   ] sens@1%FPR=0.9266 [0.9140,0.9374]  raw top1=0.9510  7.3 ms/q  thr={30: 9.1, 50: 12.79, 100: 19.75, 200: 21.54}
+abl7 [old sim] - uncertainty model (ML-sequence scores) [devval] sens@1%FPR=0.9358 [0.9285,0.9424]  raw top1=0.9585  7.0 ms/q  thr={30: 9.1, 50: 12.79, 100: 19.75, 200: 21.54}
+   paired [old sim/dev] v7 vs '- null adjustment': 58 / 1  p=2.08e-16  (delta +0.0297)
+   paired [old sim/dev] v7 vs '+ uniqueness margin (= v6)': 13 / 0  p=0.000244  (delta +0.0068)
+   paired [old sim/dev] v7 vs '- glocal re-rank (local scores)': 65 / 5  p=2.22e-14  (delta +0.0312)
+   paired [old sim/dev] v7 vs '- short-query seeds (k=7 everywhere)': 23 / 1  p=2.98e-06  (delta +0.0115)
+   paired [old sim/dev] v7 vs '- adaptive wildcard': 13 / 3  p=0.0213  (delta +0.0052)
+   paired [old sim/dev] v7 vs '- uncertainty model (ML-sequence scores)': 35 / 8  p=4.19e-05  (delta +0.0141)
+   paired [old sim/devval] v7 vs '- null adjustment': 140 / 2  p=3.64e-39  (delta +0.0287)
+   paired [old sim/devval] v7 vs '+ uniqueness margin (= v6)': 28 / 3  p=4.65e-06  (delta +0.0052)
+   paired [old sim/devval] v7 vs '- glocal re-rank (local scores)': 170 / 7  p=1.04e-41  (delta +0.0340)
+   paired [old sim/devval] v7 vs '- short-query seeds (k=7 everywhere)': 47 / 4  p=2.42e-10  (delta +0.0090)
+   paired [old sim/devval] v7 vs '- adaptive wildcard': 27 / 8  p=0.00188  (delta +0.0040)
+   paired [old sim/devval] v7 vs '- uncertainty model (ML-sequence scores)': 65 / 19  p=4.75e-07  (delta +0.0096)
+abl6 [realistic sim] - uniqueness margin     [dev2  ] sens@1%FPR=0.9458 [0.9348,0.9551]  raw top1=0.9651  7.8 ms/q  thr={30: 10.0, 50: 13.06, 100: 25.66, 200: 38.68}
+abl6 [realistic sim] - uniqueness margin     [devval2] sens@1%FPR=0.9387 [0.9316,0.9452]  raw top1=0.9565  7.2 ms/q  thr={30: 10.0, 50: 13.06, 100: 25.66, 200: 38.68}
+abl7 [realistic sim] - null adjustment       [dev2  ] sens@1%FPR=0.9172 [0.9040,0.9287]  raw top1=0.9651  7.6 ms/q  thr={30: 25.13, 50: 23.63, 100: 8.89, 200: -30.72}
+abl7 [realistic sim] - null adjustment       [devval2] sens@1%FPR=0.9178 [0.9097,0.9253]  raw top1=0.9566  7.0 ms/q  thr={30: 25.13, 50: 23.63, 100: 8.89, 200: -30.72}
+v6 [realistic sim]                           [dev2  ] sens@1%FPR=0.9437 [0.9325,0.9532]  raw top1=0.9651  7.7 ms/q  thr={30: 13.18, 50: 16.33, 100: 29.09, 200: 41.32}
+v6 [realistic sim]                           [devval2] sens@1%FPR=0.9375 [0.9303,0.9440]  raw top1=0.9565  7.1 ms/q  thr={30: 13.18, 50: 16.33, 100: 29.09, 200: 41.32}
+abl7 [realistic sim] - glocal re-rank (local scores) [dev2  ] sens@1%FPR=0.9125 [0.8990,0.9243]  raw top1=0.9490  7.6 ms/q  thr={30: 5.45, 50: 6.67, 100: 7.15, 200: 7.71}
+abl7 [realistic sim] - glocal re-rank (local scores) [devval2] sens@1%FPR=0.9094 [0.9009,0.9172]  raw top1=0.9413  7.0 ms/q  thr={30: 5.45, 50: 6.67, 100: 7.15, 200: 7.71}
+abl7 [realistic sim] - short-query seeds (k=7 everywhere) [dev2  ] sens@1%FPR=0.9286 [0.9163,0.9393]  raw top1=0.9401  4.1 ms/q  thr={30: 12.1, 50: 16.02, 100: 25.66, 200: 38.68}
+abl7 [realistic sim] - short-query seeds (k=7 everywhere) [devval2] sens@1%FPR=0.9269 [0.9192,0.9339]  raw top1=0.9379  3.3 ms/q  thr={30: 12.1, 50: 16.02, 100: 25.66, 200: 38.68}
+abl7 [realistic sim] - adaptive wildcard     [dev2  ] sens@1%FPR=0.9422 [0.9308,0.9518]  raw top1=0.9583  8.9 ms/q  thr={30: 9.97, 50: 13.17, 100: 24.89, 200: 39.1}
+abl7 [realistic sim] - adaptive wildcard     [devval2] sens@1%FPR=0.9348 [0.9275,0.9414]  raw top1=0.9529  8.1 ms/q  thr={30: 9.97, 50: 13.17, 100: 24.89, 200: 39.1}
+abl7 [realistic sim] - uncertainty model (ML-sequence scores) [dev2  ] sens@1%FPR=0.9187 [0.9057,0.9302]  raw top1=0.9500  9.9 ms/q  thr={30: 9.1, 50: 12.79, 100: 19.75, 200: 21.54}
+abl7 [realistic sim] - uncertainty model (ML-sequence scores) [devval2] sens@1%FPR=0.9102 [0.9018,0.9180]  raw top1=0.9358  9.0 ms/q  thr={30: 9.1, 50: 12.79, 100: 19.75, 200: 21.54}
+abl7 [realistic sim] - evolutionary model (Jukes-Cantor) [dev2  ] sens@1%FPR=0.9302 [0.9179,0.9408]  raw top1=0.9563  8.8 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+abl7 [realistic sim] - evolutionary model (Jukes-Cantor) [devval2] sens@1%FPR=0.9235 [0.9157,0.9307]  raw top1=0.9467  8.4 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+   paired [realistic sim/dev2] v7 vs '- null adjustment': 56 / 1  p=8.05e-16  (delta +0.0286)
+   paired [realistic sim/dev2] v7 vs '+ uniqueness margin (= v6)': 6 / 2  p=0.289  (delta +0.0021)
+   paired [realistic sim/dev2] v7 vs '- glocal re-rank (local scores)': 68 / 4  p=4.62e-16  (delta +0.0333)
+   paired [realistic sim/dev2] v7 vs '- short-query seeds (k=7 everywhere)': 34 / 1  p=2.1e-09  (delta +0.0172)
+   paired [realistic sim/dev2] v7 vs '- adaptive wildcard': 12 / 5  p=0.143  (delta +0.0036)
+   paired [realistic sim/dev2] v7 vs '- uncertainty model (ML-sequence scores)': 57 / 5  p=3.07e-12  (delta +0.0271)
+   paired [realistic sim/dev2] v7 vs '- evolutionary model (Jukes-Cantor)': 33 / 3  p=2.27e-07  (delta +0.0156)
+   paired [realistic sim/devval2] v7 vs '- null adjustment': 104 / 3  p=2.52e-27  (delta +0.0209)
+   paired [realistic sim/devval2] v7 vs '+ uniqueness margin (= v6)': 13 / 7  p=0.263  (delta +0.0012)
+   paired [realistic sim/devval2] v7 vs '- glocal re-rank (local scores)': 146 / 5  p=4.44e-37  (delta +0.0294)
+   paired [realistic sim/devval2] v7 vs '- short-query seeds (k=7 everywhere)': 70 / 13  p=1.33e-10  (delta +0.0119)
+   paired [realistic sim/devval2] v7 vs '- adaptive wildcard': 33 / 14  p=0.00794  (delta +0.0040)
+   paired [realistic sim/devval2] v7 vs '- uncertainty model (ML-sequence scores)': 143 / 6  p=4.01e-35  (delta +0.0285)
+   paired [realistic sim/devval2] v7 vs '- evolutionary model (Jukes-Cantor)': 81 / 8  p=2.52e-16  (delta +0.0152)
