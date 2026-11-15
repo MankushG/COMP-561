@@ -5,3 +5,4 @@ BLAST blastn-w7                                      top1=0.8832 [0.8775,0.8887]
 pBLAST-sensitive (adapt-k7 / marginal, mu_s=0.1)     top1=0.9176 [0.9127,0.9223] recall@1e-3=0.8495 recall@10=0.9416 false/q@1e-3=0.407
 pBLAST-fast (fam-w9 / marginal, mu_s=0.1)            top1=0.8962 [0.8908,0.9014] recall@1e-3=0.8402 recall@10=0.9133 false/q@1e-3=0.393
 pBLAST-sensitive mu_s=0.2 (variant)                  top1=0.9208 [0.9160,0.9254] recall@1e-3=0.8459 recall@10=0.9398 false/q@1e-3=0.497
+control: ml-k7 / ml scoring (mu_s=0.1)               top1=0.8914 [0.8859,0.8966] recall@1e-3=0.8280 recall@10=0.9216 false/q@1e-3=0.426

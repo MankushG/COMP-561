@@ -100,3 +100,75 @@ def test_exhaustive_search_finds_origin_both_strands():
     assert len(hits[2]) == 0 or hits[2][0]["score"] < 40  # random query: nothing strong
     # batch result equals single scan maximum
     assert np.isclose(hits[0][0]["score"], sw.sw_scan(S, q1, 8.0, 1.5).max(), atol=1e-3)
+
+
+def ref_forward(S, q, go, ge):
+    W, m = len(S), len(q)
+    d, e = 2.0 ** (-(go + ge)), 2.0 ** (-ge)
+    M = [[0.0] * (m + 1) for _ in range(W + 1)]
+    X = [[0.0] * (m + 1) for _ in range(W + 1)]
+    Y = [[0.0] * (m + 1) for _ in range(W + 1)]
+    tot = 0.0
+    for i in range(1, W + 1):
+        for j in range(1, m + 1):
+            M[i][j] = 2.0 ** float(S[i - 1][q[j - 1]]) * (1 + M[i - 1][j - 1] + X[i - 1][j - 1] + Y[i - 1][j - 1])
+            X[i][j] = d * (M[i - 1][j] + Y[i - 1][j]) + e * X[i - 1][j]
+            Y[i][j] = d * (M[i][j - 1] + X[i][j - 1]) + e * Y[i][j - 1]
+            tot += M[i][j]
+    return np.log2(tot)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_forward_matches_reference_and_dominates_viterbi(seed):
+    rng = np.random.default_rng(100 + seed)
+    S, q = rand_case(rng, W=int(rng.integers(10, 50)), m=int(rng.integers(4, 20)))
+    go, ge = float(rng.choice([0.5, 3, 8])), float(rng.choice([0.5, 1.5]))
+    f = sw.forward_window(S, q, go, ge)
+    assert abs(f - ref_forward(S, q, go, ge)) < 1e-6
+    assert f >= sw.sw_align(S, q, go, ge)[0] - 1e-4
+
+
+def test_forward_ungapped_is_sum_over_all_diagonal_segments():
+    rng = np.random.default_rng(7)
+    S, q = rand_case(rng, W=9, m=5)
+    tot = 0.0
+    for i in range(9):
+        for j in range(5):
+            for n in range(1, min(9 - i, 5 - j) + 1):
+                tot += 2.0 ** sum(float(S[i + t, q[j + t]]) for t in range(n))
+    assert abs(sw.forward_window(S, q, 500.0, 500.0) - np.log2(tot)) < 1e-6
+
+
+def ref_glocal(S, q, go, ge):
+    W, m = len(S), len(q)
+    NEG = -1e30
+    H = [[0.0] * (m + 1) for _ in range(W + 1)]
+    E = [[NEG] * (m + 1) for _ in range(W + 1)]
+    F = [[NEG] * (m + 1) for _ in range(W + 1)]
+    for i in range(W + 1):
+        for j in range(1, m + 1):
+            F[i][j] = max(H[i][j - 1] - go - ge, F[i][j - 1] - ge)
+            if i == 0:
+                H[i][j] = F[i][j]
+                continue
+            E[i][j] = max(H[i - 1][j] - go - ge, E[i - 1][j] - ge)
+            H[i][j] = max(H[i - 1][j - 1] + float(S[i - 1][q[j - 1]]), E[i][j], F[i][j])
+    return max(H[i][m] for i in range(W + 1))
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_glocal_matches_reference(seed):
+    rng = np.random.default_rng(200 + seed)
+    S, q = rand_case(rng, W=int(rng.integers(8, 50)), m=int(rng.integers(3, 20)))
+    go, ge = float(rng.choice([0.5, 3, 8])), float(rng.choice([0.5, 1.5]))
+    g = sw.glocal_window(S, q, go, ge)
+    assert abs(g - ref_glocal(S, q, go, ge)) < 1e-3
+    assert g <= sw.sw_align(S, q, go, ge)[0] + 1e-3  # constrained problem cannot beat local
+
+
+def test_glocal_equals_local_for_perfect_full_length_match():
+    rng = np.random.default_rng(3)
+    g = rng.integers(0, 4, 200).astype(np.uint8)
+    S = model.pssm_marginal(g, np.ones(200), 0.05)
+    q = g[50:90]
+    assert abs(sw.glocal_window(S, q, 8.0, 1.5) - sw.sw_align(S, q, 8.0, 1.5)[0]) < 1e-3

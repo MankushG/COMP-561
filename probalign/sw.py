@@ -201,3 +201,67 @@ def exhaustive_search(S, queries, go, ge, min_scores, cap=64):
                 hs.append((a + g0, a + g1, q0, q1, 1 if s == 0 else -1, float(sc), np.nan))
         out.append(dedupe(np.array(hs, dtype=HIT_DTYPE)))
     return out
+
+
+@njit(cache=True)
+def forward_window(S, q, go, ge):
+    """Forward log-odds (bits): log2 of the sum, over ALL local alignments of q inside window S,
+    of 2^(alignment score), with the same affine gap costs as the Viterbi aligner.
+    Always >= the Viterbi score of sw_align on the same window."""
+    W, m = S.shape[0], len(q)
+    d = 2.0 ** (-(go + ge))
+    e = 2.0 ** (-ge)
+    Mp = np.zeros(m + 1)
+    Xp = np.zeros(m + 1)
+    Yp = np.zeros(m + 1)
+    Mc = np.zeros(m + 1)
+    Xc = np.zeros(m + 1)
+    Yc = np.zeros(m + 1)
+    total = 0.0
+    for i in range(1, W + 1):
+        Mc[0] = 0.0
+        Xc[0] = 0.0
+        Yc[0] = 0.0
+        for j in range(1, m + 1):
+            o = 2.0 ** S[i - 1, q[j - 1]]
+            Mc[j] = o * (1.0 + Mp[j - 1] + Xp[j - 1] + Yp[j - 1])
+            Xc[j] = d * (Mp[j] + Yp[j]) + e * Xp[j]  # genome base against a gap
+            Yc[j] = d * (Mc[j - 1] + Xc[j - 1]) + e * Yc[j - 1]  # query base against a gap
+            total += Mc[j]
+        Mp, Mc = Mc, Mp
+        Xp, Xc = Xc, Xp
+        Yp, Yc = Yc, Yp
+    return np.log2(total) if total > 0 else -1e30
+
+
+@njit(cache=True)
+def glocal_window(S, q, go, ge):
+    """Best score of an alignment that uses the WHOLE query (query-global) and any part of the
+    genome window (genome-local). Models a query known to be entirely homologous."""
+    W, m = S.shape[0], len(q)
+    goe = np.float32(go + ge)
+    ge = np.float32(ge)
+    H = np.empty(m + 1, dtype=np.float32)
+    E = np.full(m + 1, NEG, dtype=np.float32)
+    H[0] = 0.0
+    for j in range(1, m + 1):  # leading query bases against gaps
+        H[j] = -goe - ge * (j - 1)
+    best = H[m]
+    for i in range(W):
+        diag = H[0]
+        H[0] = 0.0
+        F = NEG
+        for j in range(1, m + 1):
+            e = max(H[j] - goe, E[j] - ge)
+            F = max(H[j - 1] - goe, F - ge)
+            h = diag + S[i, q[j - 1]]
+            if e > h:
+                h = e
+            if F > h:
+                h = F
+            diag = H[j]
+            H[j] = h
+            E[j] = e
+        if H[m] > best:
+            best = H[m]
+    return best
