@@ -1,0 +1,7 @@
+.env/
+.blastenv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/blastdb/
+.DS_Store
