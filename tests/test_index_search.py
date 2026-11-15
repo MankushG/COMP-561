@@ -231,3 +231,15 @@ def test_margin_bonus_only_changes_top_score(small):
     ru = ha["score"][1] if len(ha) > 1 else ha["score"][0] - 15.0
     assert np.isclose(hb["score"][0], ha["score"][0] + 0.5 * min(ha["score"][0] - ru, 15.0))
     assert hb["score"][0] >= ha["score"][0]
+
+
+def test_prune_frac_keeps_best_hit_and_reduces_work(small):
+    seq, conf, S = small
+    ix = build_index(seq, conf, 7, g=1)
+    a = Searcher(S, ix, min_score=12.0, t_ungapped=10.0)
+    b = Searcher(S, ix, min_score=12.0, t_ungapped=10.0, prune_frac=0.3)
+    q = seq[15000:15150].copy()
+    q[20] = (q[20] + 1) % 4
+    (ha, ia), (hb, ib) = a.search(q, return_info=True), b.search(q, return_info=True)
+    assert (hb[0]["gstart"], hb[0]["gend"], hb[0]["score"]) == (ha[0]["gstart"], ha[0]["gend"], ha[0]["score"])
+    assert ib["gapped"] < ia["gapped"] and len(hb) <= len(ha)

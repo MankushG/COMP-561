@@ -94,12 +94,13 @@ class Searcher:
     For strand -1 hits, qstart/qend refer to the reverse-complemented query."""
 
     def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
-                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0, rescore_go=None):
+                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0, rescore_go=None, prune_frac=0.0):
         self.S, self.index = S, index
         self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
         self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
         self.rescore, self.rescore_top = rescore, rescore_top
         self.margin_w, self.margin_cap = margin_w, margin_cap
+        self.prune_frac = prune_frac  # skip HSPs whose ungapped score < prune_frac * best gapped score so far
         self.rescore_go = go if rescore_go is None else rescore_go  # gap-open cost used by the glocal re-ranking
         self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
         self._touched = np.zeros(1 << 16, dtype=np.int64)
@@ -127,7 +128,10 @@ class Searcher:
         cand = cand[np.argsort(-cand[:, 0], kind="stable")][: self.max_gapped]
         B, smin = self._band(m), self._min_score(m)
         hits = []
+        best = info.get("best_gapped", 0.0)
         for sc_u, d, qs, qe in cand:
+            if sc_u < self.prune_frac * best:
+                break  # candidates are sorted by ungapped score: the rest are weaker still
             d = int(d)
             g0, g1 = d + int(qs), d + int(qe)
             if any(min(h[1], g1) - max(h[0], g0) > 0.5 * (g1 - g0) and abs((h[0] - h[2]) - d) <= B for h in hits):
@@ -135,8 +139,11 @@ class Searcher:
             a, b = max(0, d - B), min(L, d + m + B)
             sc, w0, w1, q0, q1 = sw_align(S[a:b], q, self.go, self.ge)
             info["gapped"] += 1
+            if sc > best:
+                best = float(sc)
             if sc >= smin:
                 hits.append((a + w0, a + w1, q0, q1, strand, float(sc), np.nan))
+        info["best_gapped"] = best
         return hits
 
     def search(self, q, return_info=False):

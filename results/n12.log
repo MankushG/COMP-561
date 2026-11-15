@@ -1,0 +1,14 @@
+(1) single-thread ms/query (dev queries, mu=0.05, no indels; 200 per length)
+   m= 30: v7  36.29 ms   BLAST word 7  2.20 ms
+   m= 50: v7  42.75 ms   BLAST word 7  2.64 ms
+   m=100: v7  17.83 ms   BLAST word 7  3.67 ms
+   m=200: v7  50.26 ms   BLAST word 7  6.01 ms
+(2) realised FPR on fresh nulls (threshold from devsets/null.npz)
+   fresh shuffled genomic   FPR 30/50/100/200: 0.0107  0.0140  0.0060  0.0180  mean 0.0122
+   uniform random           FPR 30/50/100/200: 0.0113  0.0213  0.0107  0.0193  mean 0.0157
+   reversed genomic         FPR 30/50/100/200: 0.0173  0.0180  0.0080  0.0300  mean 0.0183
+(3) ceiling: exhaustive glocal + null adjustment, no margin
+n12 exhaustive glocal + null-adjust (no margin) [dev   ] sens@1%FPR=0.9401 [0.9286,0.9499]  raw top1=0.9703  66.2 ms/q  thr={30: 8.01, 50: 8.7, 100: 15.46, 200: 16.52}
+   paired exhaustive ceiling vs v7 [dev]: 6 / 7  p=1  (delta -0.0005)
+   ceiling: {'30bp': [0.967, 0.908, 0.783, 0.508], '50bp': [1.0, 0.992, 0.992, 0.892], '100bp': [1.0, 1.0, 1.0, 1.0], '200bp': [1.0, 1.0, 1.0, 1.0]}
+   v7:      {'30bp': [0.983, 0.908, 0.783, 0.517], '50bp': [1.0, 0.992, 0.983, 0.892], '100bp': [1.0, 1.0, 1.0, 0.992], '200bp': [1.0, 1.0, 1.0, 1.0]}

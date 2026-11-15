@@ -152,23 +152,35 @@ def sw_align(S, q, go, ge):
     return best, i, bi, j, bj
 
 
+@njit(cache=True)
+def _dedupe_keep(gs, ge, strand, frac):
+    """Greedy pass over hits already sorted by score (desc): indices of the hits to keep."""
+    n = len(gs)
+    keep = np.empty(n, dtype=np.int64)
+    nk = 0
+    for i in range(n):
+        ok = True
+        for t in range(nk):
+            k = keep[t]
+            if strand[k] == strand[i]:
+                ov = min(ge[k], ge[i]) - max(gs[k], gs[i])
+                if ov > frac * min(ge[k] - gs[k], ge[i] - gs[i]):
+                    ok = False
+                    break
+        if ok:
+            keep[nk] = i
+            nk += 1
+    return keep[:nk]
+
+
 def dedupe(hits, frac=0.5):
     """Sort by score (desc); drop hits overlapping a better same-strand hit by > frac of the shorter."""
     if len(hits) == 0:
         return hits
     hits = hits[np.argsort(-hits["score"], kind="stable")]
-    keep = []
-    for h in hits:
-        ok = True
-        for k in keep:
-            if k["strand"] == h["strand"]:
-                ov = min(k["gend"], h["gend"]) - max(k["gstart"], h["gstart"])
-                if ov > frac * min(k["gend"] - k["gstart"], h["gend"] - h["gstart"]):
-                    ok = False
-                    break
-        if ok:
-            keep.append(h)
-    return np.array(keep, dtype=HIT_DTYPE)
+    keep = _dedupe_keep(np.ascontiguousarray(hits["gstart"]), np.ascontiguousarray(hits["gend"]),
+                        np.ascontiguousarray(hits["strand"]), frac)
+    return hits[keep]
 
 
 def window_for_end(end, m, L):
