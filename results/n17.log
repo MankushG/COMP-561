@@ -1,0 +1,20 @@
+v7-fast [old sim]                            [dev   ] sens@1%FPR=0.9406 [0.9291,0.9503]  raw top1=0.9583  2.3 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+v7-fast [old sim]                            [devval] sens@1%FPR=0.9454 [0.9386,0.9515]  raw top1=0.9631  2.2 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+v7-fast [old sim]                            [chim30] sens@1%FPR=0.9300 [0.9102,0.9457]  raw top1=0.9750  1.8 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+v7-fast [old sim]                            [chim50] sens@1%FPR=0.1000 [0.0811,0.1227]  raw top1=0.9500  2.6 ms/q  thr={30: 9.47, 50: 13.17, 100: 24.47, 200: 36.71}
+abl7 [old sim] - glocal re-rank (local scores) [dev   ] sens@1%FPR=0.9094 [0.8957,0.9214]  raw top1=0.9406  7.3 ms/q  thr={30: 5.9, 50: 5.9, 100: 6.28, 200: 7.65}
+abl7 [old sim] - glocal re-rank (local scores) [devval] sens@1%FPR=0.9115 [0.9031,0.9192]  raw top1=0.9483  6.9 ms/q  thr={30: 5.9, 50: 5.9, 100: 6.28, 200: 7.65}
+abl7 [old sim] - glocal re-rank (local scores) [chim30] sens@1%FPR=0.9600 [0.9441,0.9715]  raw top1=0.9762  1.8 ms/q  thr={30: 5.9, 50: 5.9, 100: 6.28, 200: 7.65}
+abl7 [old sim] - glocal re-rank (local scores) [chim50] sens@1%FPR=0.9400 [0.9213,0.9544]  raw top1=0.9738  3.0 ms/q  thr={30: 5.9, 50: 5.9, 100: 6.28, 200: 7.65}
+n17 hybrid glocal/local                      [dev   ] sens@1%FPR=0.9370 [0.9252,0.9470]  raw top1=0.9552  5.8 ms/q  thr={30: 1.13, 50: 1.04, 100: 1.73, 200: 1.42}
+n17 hybrid glocal/local                      [devval] sens@1%FPR=0.9398 [0.9327,0.9462]  raw top1=0.9613  7.7 ms/q  thr={30: 1.13, 50: 1.04, 100: 1.73, 200: 1.42}
+n17 hybrid glocal/local                      [chim30] sens@1%FPR=0.9637 [0.9484,0.9746]  raw top1=0.9788  4.4 ms/q  thr={30: 1.13, 50: 1.04, 100: 1.73, 200: 1.42}
+n17 hybrid glocal/local                      [chim50] sens@1%FPR=0.9275 [0.9074,0.9435]  raw top1=0.9738  8.3 ms/q  thr={30: 1.13, 50: 1.04, 100: 1.73, 200: 1.42}
+   paired hybrid vs v7 [dev]: 2 / 9  p=0.0654  (delta -0.0036)
+   paired hybrid vs local [dev]: 57 / 4  p=4.85e-13  (delta +0.0276)
+   paired hybrid vs v7 [devval]: 5 / 32  p=7.43e-06  (delta -0.0056)
+   paired hybrid vs local [devval]: 139 / 3  p=1.71e-37  (delta +0.0283)
+   paired hybrid vs v7 [chim30]: 27 / 0  p=1.49e-08  (delta +0.0337)
+   paired hybrid vs local [chim30]: 4 / 1  p=0.375  (delta +0.0038)
+   paired hybrid vs v7 [chim50]: 662 / 0  p=1.05e-199  (delta +0.8275)
+   paired hybrid vs local [chim50]: 0 / 10  p=0.00195  (delta -0.0125)
