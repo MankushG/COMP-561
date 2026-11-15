@@ -1,0 +1,68 @@
+"""Evaluation harness. A method is `run(queries) -> list of HIT arrays` (score = ranking score).
+Primary score = top-1 sensitivity at 1% FPR (threshold calibrated on devsets/null.npz); see probalign/metric.py."""
+import json, time
+import numpy as np
+from probalign import evaluate as ev, metric, simulate
+from common import ROOT, RES, dev, dev_subset, subset, run_searcher
+
+ALPHA = 0.01
+_sets = {}
+def qset(name):
+    if name not in _sets:
+        if name == "dev":
+            _sets[name] = subset(dev(), dev_subset(60))
+        else:
+            _sets[name] = simulate.load_queryset(ROOT / "devsets" / f"{name}.npz")
+    return _sets[name]
+
+def searcher_run(se):
+    return lambda queries: run_searcher(se, queries)[0]
+
+def evaluate_method(name, run, sets=("dev",), force=False):
+    """Returns {set: per-query sensitivity array}; caches in results/loop/."""
+    out = {}
+    D = RES / "loop"
+    D.mkdir(exist_ok=True)
+    tag = name.replace(" ", "_").replace("/", "-")
+    fn = D / f"{tag}__null.npz"
+    if fn.exists() and not force:
+        z = np.load(fn)
+        Ls, th = z["Ls"], z["th"]
+        fpr = float(z["fpr"])
+    else:
+        nq = qset("null")
+        nh = run(nq["queries"])
+        tops = {}
+        for h, m in zip(nh, nq["length"]):
+            tops.setdefault(int(m), []).append(h["score"].max() if len(h) else -np.inf)
+        Ls, th = metric.calibrate_thresholds(tops, ALPHA)
+        fpr = metric.false_positive_rate(nh, nq["queries"], Ls, th)
+        np.savez(fn, Ls=Ls, th=th, fpr=fpr)
+    summ = {"thresholds": dict(zip(Ls.astype(int).tolist(), np.round(th, 2).tolist())), "null_fpr": fpr}
+    for s in sets:
+        f = D / f"{tag}__{s}.npz"
+        if f.exists() and not force:
+            z = np.load(f)
+            sens, raw, ms = z["sens"], z["raw"], float(z["ms"])
+        else:
+            qs = qset(s)
+            t = time.perf_counter()
+            hits = run(qs["queries"])
+            ms = (time.perf_counter() - t) / len(hits) * 1e3
+            sens = metric.sensitivity_at_fpr(hits, qs["queries"], qs, Ls, th)
+            raw = np.array([p["top1"] for p in ev.evaluate(hits, qs)[1]])
+            np.savez(f, sens=sens, raw=raw, ms=ms)
+        out[s] = sens
+        summ[s] = dict(sens=float(sens.mean()), ci=ev.wilson_ci(sens.sum(), len(sens)), raw_top1=float(raw.mean()), ms=ms)
+        print(f"{name:44s} [{s:6s}] sens@1%FPR={sens.mean():.4f} [{summ[s]['ci'][0]:.4f},{summ[s]['ci'][1]:.4f}]  raw top1={raw.mean():.4f}  {ms:.1f} ms/q  thr={summ['thresholds']}", flush=True)
+    (D / f"{tag}.json").write_text(json.dumps(summ, default=float))
+    return out
+
+def compare(a, b, label=""):
+    r = ev.mcnemar(a, b)
+    print(f"   paired {label}: {r[0]} / {r[1]}  p={r[2]:.3g}  (delta {a.mean() - b.mean():+.4f})", flush=True)
+    return r
+
+def breakdown(sens, s="dev"):
+    qs = qset(s)
+    return {f"{int(L)}bp": [round(float(sens[(qs['length'] == L) & (qs['mu'] == u)].mean()), 3) for u in (0, .05, .1, .2)] for L in (30, 50, 100, 200)}
