@@ -1,0 +1,36 @@
+BLAST-w7                               sens@1%FPR=0.8248 [0.8181,0.8313]  raw top1=0.8870  fresh-null FPR=0.0085  (1559s)
+control (ML sequence, k=7, local)      sens@1%FPR=0.8339 [0.8273,0.8402]  raw top1=0.8932  fresh-null FPR=0.0103  (47s)
+v1 (marginal, adaptive seeds, local)   sens@1%FPR=0.8714 [0.8655,0.8771]  raw top1=0.9181  fresh-null FPR=0.0115  (53s)
+v2 (+ glocal re-rank)                  sens@1%FPR=0.8945 [0.8891,0.8997]  raw top1=0.9325  fresh-null FPR=0.0127  (56s)
+v3 (+ uniqueness margin)               sens@1%FPR=0.9024 [0.8971,0.9074]  raw top1=0.9325  fresh-null FPR=0.0097  (56s)
+v5 (+ composition-aware null)          sens@1%FPR=0.9105 [0.9055,0.9154]  raw top1=0.9325  fresh-null FPR=0.0083  (56s)
+v6 (+ short-query candidates)          sens@1%FPR=0.9172 [0.9123,0.9218]  raw top1=0.9495  fresh-null FPR=0.0088  (73s)
+v7 (- margin) PRIMARY                  sens@1%FPR=0.9238 [0.9191,0.9283]  raw top1=0.9495  fresh-null FPR=0.0100  (53s)
+v7 - null adjustment                   sens@1%FPR=0.8966 [0.8912,0.9018]  raw top1=0.9496  fresh-null FPR=0.0112  (73s)
+v7 - glocal re-rank (local scores)     sens@1%FPR=0.8859 [0.8803,0.8913]  raw top1=0.9279  fresh-null FPR=0.0105  (72s)
+v7 - short-query candidates            sens@1%FPR=0.9124 [0.9074,0.9172]  raw top1=0.9325  fresh-null FPR=0.0092  (58s)
+v7 - adaptive wildcard                 sens@1%FPR=0.9188 [0.9140,0.9234]  raw top1=0.9442  fresh-null FPR=0.0127  (71s)
+v7 - uncertainty model (ML scores)     sens@1%FPR=0.8984 [0.8931,0.9036]  raw top1=0.9327  fresh-null FPR=0.0120  (70s)
+hybrid glocal/local (robust mode)      sens@1%FPR=0.9177 [0.9128,0.9223]  raw top1=0.9454  fresh-null FPR=0.0103  (119s)
+
+paired McNemar, primary vs each (primary-only wins / other-only wins):
+   v7 vs BLAST-w7                               1339 /   12  p=0  delta=+0.0990
+   v7 vs control (ML sequence, k=7, local)      1217 /   12  p=0  delta=+0.0900
+   v7 vs v1 (marginal, adaptive seeds, local)    683 /   12  p=2.98e-184  delta=+0.0524
+   v7 vs v2 (+ glocal re-rank)                   393 /   17  p=4.15e-94  delta=+0.0293
+   v7 vs v3 (+ uniqueness margin)                301 /   26  p=1.71e-60  delta=+0.0214
+   v7 vs v5 (+ composition-aware null)           203 /   33  p=4.81e-31  delta=+0.0133
+   v7 vs v6 (+ short-query candidates)           100 /   15  p=1.35e-16  delta=+0.0066
+   v7 vs v7 - null adjustment                    365 /   16  p=2.91e-87  delta=+0.0272
+   v7 vs v7 - glocal re-rank (local scores)      505 /   20  p=1.37e-122  delta=+0.0379
+   v7 vs v7 - short-query candidates             162 /   16  p=1.4e-31  delta=+0.0114
+   v7 vs v7 - adaptive wildcard                  103 /   39  p=7.57e-08  delta=+0.0050
+   v7 vs v7 - uncertainty model (ML scores)      367 /   42  p=6.76e-66  delta=+0.0254
+   v7 vs hybrid glocal/local (robust mode)        83 /    4  p=3.02e-20  delta=+0.0062
+
+per-cell sensitivity (rows: length; columns: mu = 0, .05, .1, .2)
+   BLAST-w7: {'30bp': [0.8431, 0.6806, 0.4869, 0.1575], '50bp': [0.9625, 0.9337, 0.84, 0.4775], '100bp': [0.9956, 0.9888, 0.9844, 0.855], '200bp': [1.0, 1.0, 0.9988, 0.9925]}
+   v3 (+ uniqueness margin): {'30bp': [0.935, 0.8612, 0.6925, 0.3131], '50bp': [0.9912, 0.9825, 0.9563, 0.7425], '100bp': [1.0, 0.9988, 0.9988, 0.9675], '200bp': [1.0, 1.0, 0.9988, 1.0]}
+   v7 (- margin) PRIMARY: {'30bp': [0.9525, 0.9012, 0.7538, 0.42], '50bp': [0.9938, 0.99, 0.975, 0.8275], '100bp': [1.0, 0.9988, 0.9988, 0.9712], '200bp': [1.0, 1.0, 0.9988, 1.0]}
+done
+exit=0
