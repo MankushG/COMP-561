@@ -14,6 +14,12 @@ if dry:
     sets = {f: tc.qset(FAMS[f]["sets"][0]) for f in FAMS}
     a, b = tc.qset("nullval"), tc.qset("nullrev")
     nullq = {"shuffled": a["queries"], "reversed": b["queries"]}
+    if len(sys.argv) > 2:  # quick smoke test: N random queries per set (dry run only)
+        from common import subset
+        N = int(sys.argv[2])
+        r = np.random.default_rng(0)
+        sets = {f: subset(q, np.sort(r.choice(len(q["queries"]), N, replace=False))) for f, q in sets.items()}
+        nullq = {k: [v[i] for i in r.choice(len(v), N, replace=False)] for k, v in nullq.items()}
 else:
     lock = H4 / "FINAL_EVAL.lock"
     if lock.exists():
