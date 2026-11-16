@@ -97,8 +97,10 @@ def _work(span):
     a, b = span
     return [_FN(q) for q in _QS[a:b]]
 
-def parallel_run(fn, nproc=10, chunk=40):
+def parallel_run(fn, nproc=None, chunk=40):
     """fn(query) -> HIT array. Returns run(queries) that evaluates fn over queries in forked workers."""
+    import os
+    nproc = nproc or int(os.environ.get("TEAM_NPROC", 10))  # cap worker count if TEAM_NPROC is set
     def run(queries):
         global _FN, _QS
         _FN, _QS = fn, queries
