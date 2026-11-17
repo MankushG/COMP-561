@@ -12,7 +12,8 @@ def qset(name):
         if name == "dev":
             _sets[name] = subset(dev(), dev_subset(60))
         else:
-            _sets[name] = simulate.load_queryset(ROOT / "devsets" / f"{name}.npz")
+            from probalign import qio
+            _sets[name] = qio.load_queryset(ROOT / "devsets" / f"{name}.npz")
     return _sets[name]
 
 def searcher_run(se):

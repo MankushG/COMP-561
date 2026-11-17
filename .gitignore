@@ -6,3 +6,6 @@ __pycache__/
 results/blastdb/
 .DS_Store
 .graphenv/
+results/graph/
+team/queue/
+results/team/*/*.pkl

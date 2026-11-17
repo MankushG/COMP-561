@@ -1,8 +1,8 @@
 """Evaluate registered methods and baselines on heldout4/."""
 import hashlib, json, os, sys, time
-os.environ.setdefault("TEAM_NPROC", "10")
+os.environ.setdefault("TEAM_NPROC", "4")
 import numpy as np
-from probalign import evaluate as ev, metric, simulate
+from probalign import evaluate as ev, metric, simulate, qio
 from common import ROOT, RES
 import team_common as tc, final_method as fm
 
@@ -30,8 +30,8 @@ else:
     H4.chmod(0o755)
     lock.write_text(f"started {time.ctime()} sha256 verified\n")
     out = RES / "final4"
-    sets = {f: simulate.load_queryset(H4 / f"{f}.npz") for f in FAMS}
-    nz = simulate.load_queryset(H4 / "null.npz")
+    sets = {f: qio.load_queryset(H4 / f"{f}.npz") for f in FAMS}
+    nz = qio.load_queryset(H4 / "null.npz")
     nullq = {k: [q for q, t in zip(nz["queries"], nz["nullkind"]) if t == i] for i, k in enumerate(("shuffled", "reversed"))}
 out.mkdir(exist_ok=True)
 METHODS = {fm.FINAL_NAME: (fm.FINAL, False), **{k: (v, False) for k, v in fm.ablations().items()},

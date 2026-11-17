@@ -50,7 +50,8 @@ def get_stats(scheme, mu_s, go, ge, n_per=200, seed=12345):
 
 @lru_cache(maxsize=None)
 def dev():
-    return simulate.load_queryset(ROOT / "devsets" / "dev.npz")
+    from probalign import qio
+    return qio.load_queryset(ROOT / "devsets" / "dev.npz")
 
 
 def dev_subset(per_cell, seed=0):

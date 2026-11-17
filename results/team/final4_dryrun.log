@@ -1,0 +1,102 @@
+FINAL = v7 (no accepted change yet)          [orig] sens@1%FPR=0.9367 [0.9032,0.9591] raw=0.9467 FPR shuffled/reversed=0.0033/0.0267 (5s)
+FINAL = v7 (no accepted change yet)          [real] sens@1%FPR=0.9467 [0.9151,0.9669] raw=0.9533 FPR shuffled/reversed=0.0067/0.0200 (4s)
+FINAL = v7 (no accepted change yet)          [sim3] sens@1%FPR=0.9333 [0.8993,0.9564] raw=0.9467 FPR shuffled/reversed=0.0067/0.0200 (5s)
+FINAL = v7 (no accepted change yet)          [chim] sens@1%FPR=0.8767 [0.8346,0.9092] raw=0.9633 FPR shuffled/reversed=0.0033/0.0267 (1s)
+FINAL - glocal re-rank (local scores)        [orig] sens@1%FPR=0.9133 [0.8760,0.9402] raw=0.9333 FPR shuffled/reversed=0.0167/0.0400 (5s)
+FINAL - glocal re-rank (local scores)        [real] sens@1%FPR=0.9167 [0.8799,0.9429] raw=0.9467 FPR shuffled/reversed=0.0267/0.0467 (4s)
+FINAL - glocal re-rank (local scores)        [sim3] sens@1%FPR=0.9300 [0.8954,0.9538] raw=0.9433 FPR shuffled/reversed=0.0267/0.0467 (5s)
+FINAL - glocal re-rank (local scores)        [chim] sens@1%FPR=0.9600 [0.9314,0.9770] raw=0.9800 FPR shuffled/reversed=0.0167/0.0400 (2s)
+FINAL - composition-aware null               [orig] sens@1%FPR=0.9233 [0.8876,0.9484] raw=0.9467 FPR shuffled/reversed=0.0233/0.0133 (6s)
+FINAL - composition-aware null               [real] sens@1%FPR=0.9200 [0.8837,0.9457] raw=0.9533 FPR shuffled/reversed=0.0233/0.0133 (4s)
+FINAL - composition-aware null               [sim3] sens@1%FPR=0.9233 [0.8876,0.9484] raw=0.9467 FPR shuffled/reversed=0.0267/0.0133 (4s)
+FINAL - composition-aware null               [chim] sens@1%FPR=0.7733 [0.7227,0.8171] raw=0.9633 FPR shuffled/reversed=0.0233/0.0133 (1s)
+FINAL - uncertainty model (ML scores)        [orig] sens@1%FPR=0.9167 [0.8799,0.9429] raw=0.9400 FPR shuffled/reversed=0.0100/0.0300 (6s)
+FINAL - uncertainty model (ML scores)        [real] sens@1%FPR=0.9233 [0.8876,0.9484] raw=0.9433 FPR shuffled/reversed=0.0100/0.0300 (6s)
+FINAL - uncertainty model (ML scores)        [sim3] sens@1%FPR=0.9167 [0.8799,0.9429] raw=0.9400 FPR shuffled/reversed=0.0100/0.0300 (7s)
+FINAL - uncertainty model (ML scores)        [chim] sens@1%FPR=0.8900 [0.8495,0.9206] raw=0.9567 FPR shuffled/reversed=0.0100/0.0300 (2s)
+FINAL - evolutionary model (Jukes-Cantor)    [real] sens@1%FPR=0.9233 [0.8876,0.9484] raw=0.9567 FPR shuffled/reversed=0.0033/0.0267 (5s)
+FINAL - evolutionary model (Jukes-Cantor)    [sim3] sens@1%FPR=0.9367 [0.9032,0.9591] raw=0.9533 FPR shuffled/reversed=0.0033/0.0267 (4s)
+FINAL - short-query candidates               [orig] sens@1%FPR=0.9267 [0.8915,0.9511] raw=0.9367 FPR shuffled/reversed=0.0100/0.0200 (4s)
+FINAL - short-query candidates               [real] sens@1%FPR=0.9200 [0.8837,0.9457] raw=0.9233 FPR shuffled/reversed=0.0033/0.0233 (4s)
+FINAL - short-query candidates               [sim3] sens@1%FPR=0.9233 [0.8876,0.9484] raw=0.9367 FPR shuffled/reversed=0.0033/0.0233 (4s)
+FINAL - short-query candidates               [chim] sens@1%FPR=0.8867 [0.8458,0.9178] raw=0.9600 FPR shuffled/reversed=0.0100/0.0200 (1s)
+FINAL - adaptive wildcard                    [orig] sens@1%FPR=0.9367 [0.9032,0.9591] raw=0.9467 FPR shuffled/reversed=0.0100/0.0233 (6s)
+FINAL - adaptive wildcard                    [real] sens@1%FPR=0.9500 [0.9192,0.9695] raw=0.9567 FPR shuffled/reversed=0.0100/0.0200 (5s)
+FINAL - adaptive wildcard                    [sim3] sens@1%FPR=0.9267 [0.8915,0.9511] raw=0.9367 FPR shuffled/reversed=0.0100/0.0200 (4s)
+FINAL - adaptive wildcard                    [chim] sens@1%FPR=0.8800 [0.8383,0.9120] raw=0.9667 FPR shuffled/reversed=0.0100/0.0233 (1s)
+v7                                           [orig] sens@1%FPR=0.9367 [0.9032,0.9591] raw=0.9467 FPR shuffled/reversed=0.0033/0.0267 (6s)
+v7                                           [real] sens@1%FPR=0.9467 [0.9151,0.9669] raw=0.9533 FPR shuffled/reversed=0.0067/0.0200 (4s)
+v7                                           [sim3] sens@1%FPR=0.9333 [0.8993,0.9564] raw=0.9467 FPR shuffled/reversed=0.0067/0.0200 (4s)
+v7                                           [chim] sens@1%FPR=0.8767 [0.8346,0.9092] raw=0.9633 FPR shuffled/reversed=0.0033/0.0267 (1s)
+v3 (JC, glocal + margin)                     [orig] sens@1%FPR=0.9200 [0.8837,0.9457] raw=0.9367 FPR shuffled/reversed=0.0200/0.0133 (4s)
+v3 (JC, glocal + margin)                     [real] sens@1%FPR=0.8933 [0.8533,0.9234] raw=0.9217 FPR shuffled/reversed=0.0200/0.0133 (4s)
+v3 (JC, glocal + margin)                     [sim3] sens@1%FPR=0.9133 [0.8760,0.9402] raw=0.9400 FPR shuffled/reversed=0.0200/0.0133 (5s)
+v3 (JC, glocal + margin)                     [chim] sens@1%FPR=0.7967 [0.7475,0.8383] raw=0.9600 FPR shuffled/reversed=0.0200/0.0133 (1s)
+control (ML sequence, k=7, local)            [orig] sens@1%FPR=0.8883 [0.8477,0.9192] raw=0.9117 FPR shuffled/reversed=0.0200/0.0233 (4s)
+control (ML sequence, k=7, local)            [real] sens@1%FPR=0.8544 [0.8101,0.8899] raw=0.8978 FPR shuffled/reversed=0.0200/0.0233 (4s)
+control (ML sequence, k=7, local)            [sim3] sens@1%FPR=0.8711 [0.8285,0.9044] raw=0.9094 FPR shuffled/reversed=0.0200/0.0233 (6s)
+control (ML sequence, k=7, local)            [chim] sens@1%FPR=0.9256 [0.8902,0.9502] raw=0.9556 FPR shuffled/reversed=0.0200/0.0233 (1s)
+NCBI blastn word 7                           [orig] sens@1%FPR=0.8867 [0.8458,0.9178] raw=0.9128 FPR shuffled/reversed=0.0133/0.0333 (66s)
+NCBI blastn word 7                           [real] sens@1%FPR=0.8533 [0.8088,0.8889] raw=0.8994 FPR shuffled/reversed=0.0133/0.0333 (30s)
+NCBI blastn word 7                           [sim3] sens@1%FPR=0.8511 [0.8064,0.8869] raw=0.8936 FPR shuffled/reversed=0.0133/0.0333 (30s)
+NCBI blastn word 7                           [chim] sens@1%FPR=0.9100 [0.8722,0.9374] raw=0.9533 FPR shuffled/reversed=0.0133/0.0333 (21s)
+
+paired McNemar, FINAL vs each (FINAL-only / other-only):
+   [orig] FINAL vs FINAL - glocal re-rank (local scores)           7 /    0  p=0.0156  delta=+0.0233
+   [real] FINAL vs FINAL - glocal re-rank (local scores)          10 /    1  p=0.0117  delta=+0.0300
+   [sim3] FINAL vs FINAL - glocal re-rank (local scores)           4 /    3  p=1  delta=+0.0033
+   [chim] FINAL vs FINAL - glocal re-rank (local scores)           0 /   25  p=5.96e-08  delta=-0.0833
+   [orig] FINAL vs FINAL - composition-aware null                  4 /    0  p=0.125  delta=+0.0133
+   [real] FINAL vs FINAL - composition-aware null                  8 /    0  p=0.00781  delta=+0.0267
+   [sim3] FINAL vs FINAL - composition-aware null                  3 /    0  p=0.25  delta=+0.0100
+   [chim] FINAL vs FINAL - composition-aware null                 31 /    0  p=9.31e-10  delta=+0.1033
+   [orig] FINAL vs FINAL - uncertainty model (ML scores)           6 /    0  p=0.0312  delta=+0.0200
+   [real] FINAL vs FINAL - uncertainty model (ML scores)           8 /    1  p=0.0391  delta=+0.0233
+   [sim3] FINAL vs FINAL - uncertainty model (ML scores)           8 /    3  p=0.227  delta=+0.0167
+   [chim] FINAL vs FINAL - uncertainty model (ML scores)           6 /   10  p=0.454  delta=-0.0133
+   [real] FINAL vs FINAL - evolutionary model (Jukes-Cantor)       9 /    2  p=0.0654  delta=+0.0233
+   [sim3] FINAL vs FINAL - evolutionary model (Jukes-Cantor)       3 /    4  p=1  delta=-0.0033
+   [orig] FINAL vs FINAL - short-query candidates                  3 /    0  p=0.25  delta=+0.0100
+   [real] FINAL vs FINAL - short-query candidates                  8 /    0  p=0.00781  delta=+0.0267
+   [sim3] FINAL vs FINAL - short-query candidates                  3 /    0  p=0.25  delta=+0.0100
+   [chim] FINAL vs FINAL - short-query candidates                  0 /    3  p=0.25  delta=-0.0100
+   [orig] FINAL vs FINAL - adaptive wildcard                       0 /    0  p=1  delta=+0.0000
+   [real] FINAL vs FINAL - adaptive wildcard                       0 /    1  p=1  delta=-0.0033
+   [sim3] FINAL vs FINAL - adaptive wildcard                       2 /    0  p=0.5  delta=+0.0067
+   [chim] FINAL vs FINAL - adaptive wildcard                       0 /    1  p=1  delta=-0.0033
+   [orig] FINAL vs v7                                              0 /    0  p=1  delta=+0.0000
+   [real] FINAL vs v7                                              0 /    0  p=1  delta=+0.0000
+   [sim3] FINAL vs v7                                              0 /    0  p=1  delta=+0.0000
+   [chim] FINAL vs v7                                              0 /    0  p=1  delta=+0.0000
+   [orig] FINAL vs v3 (JC, glocal + margin)                        5 /    0  p=0.0625  delta=+0.0167
+   [real] FINAL vs v3 (JC, glocal + margin)                       17 /    1  p=0.000145  delta=+0.0533
+   [sim3] FINAL vs v3 (JC, glocal + margin)                        9 /    3  p=0.146  delta=+0.0200
+   [chim] FINAL vs v3 (JC, glocal + margin)                       25 /    1  p=8.05e-07  delta=+0.0800
+   [orig] FINAL vs control (ML sequence, k=7, local)              16 /    0  p=3.05e-05  delta=+0.0483
+   [real] FINAL vs control (ML sequence, k=7, local)              29 /    1  p=5.77e-08  delta=+0.0922
+   [sim3] FINAL vs control (ML sequence, k=7, local)              22 /    3  p=0.000157  delta=+0.0622
+   [chim] FINAL vs control (ML sequence, k=7, local)               7 /   19  p=0.029  delta=-0.0489
+   [orig] FINAL vs NCBI blastn word 7                             16 /    0  p=3.05e-05  delta=+0.0500
+   [real] FINAL vs NCBI blastn word 7                             29 /    1  p=5.77e-08  delta=+0.0933
+   [sim3] FINAL vs NCBI blastn word 7                             27 /    2  p=1.62e-06  delta=+0.0822
+   [chim] FINAL vs NCBI blastn word 7                              9 /   16  p=0.23  delta=-0.0333
+done
+     2639.98 real      6825.78 user        84.78 sys
+           715821056  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             9605741  page reclaims
+                2072  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                7594  voluntary context switches
+             5060351  involuntary context switches
+        266359215690  instructions retired
+        160798445009  cycles elapsed
+           364883968  peak memory footprint
+exit=0

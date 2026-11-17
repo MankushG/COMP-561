@@ -2,11 +2,11 @@
 import hashlib, json, os, time
 from functools import lru_cache
 import numpy as np
-from probalign import evaluate as ev, metric, simulate, regions
+from probalign import evaluate as ev, metric, simulate, regions, qio
 from common import ROOT, RES, load, dev, dev_subset, subset
 from loop_common import parallel_run
 
-NPROC = int(os.environ.get("TEAM_NPROC", "3"))
+NPROC = min(4, int(os.environ.get("TEAM_NPROC", "4")))
 os.environ["TEAM_NPROC"] = str(NPROC)
 ALPHA = 0.01
 RESV = np.load(ROOT / "devsets" / "reserved4.npy")
@@ -33,7 +33,7 @@ def qset(name):
     """Clean query set by name. Old sets are filtered to drop origins overlapping the reserved chunks."""
     if name not in _NEW + _OLD:
         raise ValueError(f"unknown or forbidden set {name!r} (held-out sets cannot be loaded here)")
-    qs = subset(dev(), dev_subset(60)) if name == "dev" else simulate.load_queryset(ROOT / "devsets" / f"{name}.npz")
+    qs = subset(dev(), dev_subset(60)) if name == "dev" else qio.load_queryset(ROOT / "devsets" / f"{name}.npz")
     if name in _OLD:
         keep = np.nonzero(~regions.overlaps(RESV, qs["start"], qs["end"]))[0]
         qs = subset(qs, keep)

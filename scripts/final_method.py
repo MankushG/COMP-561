@@ -30,4 +30,4 @@ def references():
 def blast_runner(fam=None):
     from probalign import blast
     db = blast.make_db(load()[0])
-    return lambda qs: blast.run_blast(db, qs, task="blastn-w7", evalue=1000.0, threads=10)
+    return lambda qs: blast.run_blast(db, qs, task="blastn-w7", evalue=1000.0, threads=4)

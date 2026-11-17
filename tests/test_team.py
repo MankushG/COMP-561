@@ -41,3 +41,18 @@ def test_compare_and_breakdown():
     s = "devchim"
     x = np.ones(len(tc.qset(s)["queries"]))
     assert all(v == 1.0 for v in tc.breakdown(x, s, by=("hom", "flank")).values())
+
+
+def test_qio_matches_frozen_loader(tmp_path):
+    from probalign import qio, simulate
+    rng = np.random.default_rng(0)
+    qs = {"queries": [rng.integers(0, 4, n).astype(np.uint8) for n in (30, 50, 7, 200)], "start": np.arange(4), "end": np.arange(4) + 9,
+          "strand": np.array([1, -1, 1, -1], dtype=np.int8), "mu": np.array([0, .1, .2, .05])}
+    simulate.save_queryset(tmp_path / "x.npz", qs, {"a": 1})
+    a, b = simulate.load_queryset(tmp_path / "x.npz"), qio.load_queryset(tmp_path / "x.npz")
+    assert set(a) == set(b) and a["meta"] == b["meta"]
+    for k in a:
+        if k == "queries":
+            assert all((x == y).all() and y.base is None for x, y in zip(a[k], b[k]))
+        elif k != "meta":
+            assert (a[k] == b[k]).all()
