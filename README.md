@@ -4,13 +4,14 @@ BLAST-style aligner for mapping short DNA queries against a probabilistic ancest
 
 ## Setup
 
-Create the Python environment (conda is needed for numba on macOS):
+Create and activate the conda environment from the repo root (conda makes installing `numba` much easier on macOS):
 
 ```bash
 conda create -p .env -c conda-forge python=3.12 numpy numba scipy matplotlib pytest
+conda activate ./.env
 ```
 
-Optional (for running NCBI BLAST baselines):
+If you also want to run the NCBI BLAST baselines, install `blast` into `.blastenv/` (which `probalign/blast.py` expects):
 
 ```bash
 conda create -p .blastenv -c bioconda -c conda-forge blast
