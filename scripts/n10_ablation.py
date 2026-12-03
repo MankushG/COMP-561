@@ -1,4 +1,4 @@
-"""Item 5: leave-one-out ablation of v6 on both simulators (dev + validation sets), sensitivity at 1% FPR."""
+"""Leave-one-out ablation of v6 on both simulators (dev + validation sets), sensitivity at 1% FPR."""
 import json, numpy as np
 import v6
 from common import RES, save

@@ -1,5 +1,4 @@
-"""Second held-out query set (see RESEARCH.md §6): same region and grid as heldout/, new seed.
-Generated ONCE, before any research-phase prototype. Refuses to overwrite."""
+"""Generate the second held-out query set (same region and grid as heldout/, new seed)."""
 import hashlib, sys
 import numpy as np
 from probalign import genome, simulate
