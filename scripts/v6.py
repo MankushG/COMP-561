@@ -100,6 +100,8 @@ def build(scheme="marginal", short=True, margin=0.5, rescore="glocal", wildcard=
                        tu_short=tu_short, tu_long=tu_long, mg_short=mg_short, mg_long=mg_long)
     if not nulladj:
         return se
+    # NOTE (audit A1): this cache key does not include use_banded or prune, so variants differing only in those reuse
+    # the same fitted null. Fine for v9 (banded gives identical top hits, EXT-8); add them to the key if that changes.
     key = f"{scheme}|{short}|{margin}|{rescore}|{wildcard}"
     if clip is not None:
         ctag = f"{clip[0]:g}+{clip[1]:g}lg" if isinstance(clip, tuple) else f"{clip:g}"

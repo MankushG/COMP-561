@@ -40,6 +40,15 @@ PYTHONPATH=.. ../.env/bin/python make_figures3.py           # heldout4 & D1-D3 f
 PYTHONPATH=.. ../.env/bin/python make_figures_extra.py      # pipeline, real human, calibration & profiling figures
 ```
 
+## Results and caveats
+
+The final method is `v9` (`scripts/final_method.py`), evaluated once on `heldout4/`
+(`results/final4/summary.json`). When quoting results:
+- take numbers from the files in `results/`;
+- report false-positive rates on both shuffled and reversed-genome nulls;
+- use `results/team/diag/d3_timing_mem.json` for speed;
+- do not describe the likelihood-ratio references (U1, X12/X16) as upper bounds, because `v9` exceeds them.
+
 To call the final aligner (`v9`) directly in Python:
 
 ```python

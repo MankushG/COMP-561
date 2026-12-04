@@ -141,7 +141,9 @@ def evaluate(name, factory, fams=("orig", "real", "sim3", "chim"), which=(0, 1),
 
 
 def realised_fpr(name, factory, fams=("orig",), owner="lead", batch=False, null_key=None):
-    """Realised FPR on nulls never used for calibration: nullval (shuffled) and nullrev (reversed genomic)."""
+    """Realised FPR on nulls never used for calibration: nullval (shuffled) and nullrev (reversed genomic).
+    NOTE (audit A1): this only prints and returns; callers must save the result (see scripts/a1_x10_fpr.py), and any
+    comparison must use the same nulls for both methods."""
     F = families()
     out = {}
     for fname in fams:
