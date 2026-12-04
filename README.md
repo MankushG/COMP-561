@@ -37,7 +37,7 @@ PYTHONPATH=.. ../.env/bin/python r2_real_human_chimera.py   # real human inserti
 PYTHONPATH=.. ../.env/bin/python r3_real_human_indels_and_bursts.py  # empirical calibration & indel enrichment
 PYTHONPATH=.. ../.env/bin/python x13_calibrated_evalue_mapq.py       # POT right-tail E-values & MAPQ
 PYTHONPATH=.. ../.env/bin/python make_figures3.py           # heldout4 & D1-D3 figures
-PYTHONPATH=.. ../.env/bin/python make_figures_extra.py      # pipeline, real human, bounds & profiling figures
+PYTHONPATH=.. ../.env/bin/python make_figures_extra.py      # pipeline, real human, calibration & profiling figures
 ```
 
 To call the final aligner (`v9`) directly in Python:

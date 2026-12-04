@@ -1,7 +1,7 @@
 """Generate additional publication-grade figures (vector PDF + 240-DPI PNG):
   1. fig_pipeline: architectural schematic of the v9 probabilistic aligner.
   2. fig_real_human: 3-panel real human chr22 validation (R1 confidence strata, R2 primate-insertion chimeras, R3 empirical calibration & 3x indel enrichment).
-  3. fig_bound_and_stages (optional once x12+x17 finish): composition-conditioned indel LR upper bound & stage-by-stage runtime breakdown.
+  3. fig_calibration_and_profiling: MAPQ / POT E-value calibration & stage-by-stage runtime breakdown.
 """
 import json
 from pathlib import Path
@@ -185,7 +185,7 @@ def fig_real_human():
     b.set_xticklabels(clabs, fontsize=7.4)
     b.set_ylim(0.0, 0.80)
     b.set_ylabel("Sensitivity @ 1% FPR")
-    b.set_xlabel("Conserved core + primate insertion (bp)")
+    b.set_xlabel("Conserved core + human-lineage insertion (bp)")
     b.set_title("B. Real insertion junctions (R2, n=808)", loc="left")
     b.legend(fontsize=7.0, loc="upper right", frameon=True, facecolor="white", edgecolor="#dddddd", framealpha=0.95)
     b.grid(axis="x", visible=False)
@@ -214,7 +214,7 @@ def fig_real_human():
     c2.set_ylabel("Empirical gap opens / kb", color=C_ACC)
     c2.set_ylim(0, 35)
     c2.grid(False)
-    c.set_title("C. Calibration & 3× indel enrichment (R3)", loc="left")
+    c.set_title("C. Mismatch & indel rate by confidence (R3)", loc="left")
     lines = l1 + l2 + [l3]
     c.legend(lines, [l.get_label() for l in lines], fontsize=6.7, loc="upper right",
              frameon=True, facecolor="white", edgecolor="#dddddd", framealpha=0.92)
@@ -223,39 +223,15 @@ def fig_real_human():
     savefig(fig, "fig_real_human")
 
 
-def fig_bounds_and_calibration():
-    """3-panel deep-dive: (A) composition-conditioned indel LR upper bound,
-    (B) calibrated MAPQ reliability diagram & POT E-values, (C) v9 stage-by-stage runtime breakdown."""
-    x16 = json.loads((RES / "team" / "diag" / "x16_bound_and_r1_strata.json").read_text())
+def fig_calibration_and_profiling():
+    """2-panel figure: (A) calibrated MAPQ reliability diagram & POT E-values, (B) v9 stage-by-stage runtime breakdown.
+    The former indel "LR oracle" panel (X12/X16) was removed: it is not a valid upper bound (EXPERIMENTS.md A1)."""
     x13 = json.loads((RES / "team" / "diag" / "x13_calibrated_stats.json").read_text())
     x17 = json.loads((RES / "team" / "diag" / "x17_stage_profiling.json").read_text())
 
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(11.2, 3.3))
+    fig, (b, c) = plt.subplots(1, 2, figsize=(7.8, 3.3))
 
-    # Panel A: 30-bp indel=0.02 sensitivity vs composition-conditioned & unconditioned genome-wide LR bounds (orig & sim3)
-    mus = [0.0, 0.05, 0.1, 0.2]
-    xs = np.arange(len(mus))
-    for fname, ls, mk_v, col_v, col_b, lab_p in [
-        ("orig", "-", "o", C_V9, C_DARK, "orig"),
-        ("sim3", "--", "^", C_ACC, "#775533", "sim3"),
-    ]:
-        cells = { (r["L"], r["mu"], r["indel"]): r for r in x16["bound_comparison"][f"{fname}_cells"] }
-        y_adj = [cells[(30, m, 0.02)]["bound_comp_adj"] for m in mus]
-        y_v9 = [cells[(30, m, 0.02)]["v9"] for m in mus]
-        a.plot(xs, y_adj, ls, color=col_b, lw=1.3, alpha=0.85, label=f"{lab_p} comp-adj oracle")
-        a.plot(xs, y_v9, ls, marker=mk_v, color=col_v, lw=1.8, markersize=5, label=f"{lab_p} v9 (indel=0.02)")
-    cells_o = { (r["L"], r["mu"], r["indel"]): r for r in x16["bound_comparison"]["orig_cells"] }
-    y_unadj = [cells_o[(30, m, 0.02)]["bound_unadj"] for m in mus]
-    a.plot(xs, y_unadj, ":", color=C_CTRL, lw=1.5, label="orig unadj oracle")
-    a.set_xticks(xs)
-    a.set_xticklabels([f"{m:g}" for m in mus])
-    a.set_xlabel(r"Substitution rate $\mu$ (30 bp, indel = 0.02)")
-    a.set_ylabel("Sensitivity @ 1% FPR")
-    a.set_ylim(0.28, 1.04)
-    a.set_title("A. Indel sensitivity vs. LR oracle (X12)", loc="left")
-    a.legend(fontsize=6.6, loc="lower left", frameon=True, facecolor="white", edgecolor="#dddddd", framealpha=0.92)
-
-    # Panel B: MAPQ reliability diagram (devval) + POT E-value callout
+    # Panel A: MAPQ reliability diagram (devval) + POT E-value callout
     b.plot([0, 1], [0, 1], "--", color="#888888", lw=1.0, label="Perfect calibration")
     for key, lab, col, mk in [
         ("logistic_score_margin", f"v9 logistic MAPQ (ECE={x13['posterior_devval']['logistic_score_margin']['ece']:.4f})", C_V9, "o"),
@@ -266,19 +242,20 @@ def fig_bounds_and_calibration():
         py = [d["emp"] for d in bins if d["n"] >= 5]
         b.plot(px, py, marker=mk, color=col, lw=1.7, markersize=4.8, label=lab)
     pot = x13["pot_evalue_check"]["nullval"]
-    txt = (f"POT E-value (nullval):\n"
-           f"E≤0.01: {pot['0.01']['ratio']:.2f}× | E≤0.05: {pot['0.05']['ratio']:.2f}×\n"
-           f"E≤0.10: {pot['0.1']['ratio']:.2f}× | E≤0.50: {pot['0.5']['ratio']:.2f}×")
+    rev = x13["pot_evalue_check"]["nullrev"]
+    txt = (f"POT E-value, observed/expected\n"
+           f"shuffled:  E≤0.01 {pot['0.01']['ratio']:.2f}×, E≤0.10 {pot['0.1']['ratio']:.2f}×\n"
+           f"reversed:  E≤0.01 {rev['0.01']['ratio']:.2f}×, E≤0.10 {rev['0.1']['ratio']:.2f}×")
     b.text(0.03, 0.77, txt, transform=b.transAxes, ha="left", va="top", fontsize=6.0,
            bbox=dict(boxstyle="round,pad=0.25", facecolor="#f8f9fa", edgecolor="#cccccc", lw=0.8))
     b.set_xlim(-0.02, 1.03)
     b.set_ylim(-0.02, 1.03)
     b.set_xlabel("Predicted P(top-1 hit is correct)")
     b.set_ylabel("Empirical accuracy (devval)")
-    b.set_title("B. Calibrated MAPQ & POT E-values (X13)", loc="left")
+    b.set_title("A. MAPQ & POT E-values (X13)", loc="left")
     b.legend(fontsize=6.6, loc="upper left", frameon=True, facecolor="white", edgecolor="#dddddd", framealpha=0.92)
 
-    # Panel C: Stage-by-stage single-thread runtime breakdown (orig vs sim3)
+    # Panel B: Stage-by-stage single-thread runtime breakdown (orig vs sim3)
     Ls = ["30", "50", "100", "200"]
     labels = ["30\norig", "30\nsim3", "50\norig", "50\nsim3", "100\norig", "100\nsim3", "200\norig", "200\nsim3"]
     x3 = np.arange(len(labels))
@@ -298,17 +275,17 @@ def fig_bounds_and_calibration():
     c.set_ylabel("Single-thread latency (ms / query)")
     c.set_xlabel("Query length (bp) & family")
     c.set_ylim(0, 24.5)
-    c.set_title("C. Single-thread stage profiling (X17)", loc="left")
+    c.set_title("B. Single-thread stage profiling (X17)", loc="left")
     c.legend(fontsize=6.8, loc="upper left", frameon=True, facecolor="white", edgecolor="#dddddd", framealpha=0.92)
     c.grid(axis="x", visible=False)
 
     fig.tight_layout(w_pad=1.2)
-    savefig(fig, "fig_bounds_and_calibration")
+    savefig(fig, "fig_calibration_and_profiling")
 
 
 if __name__ == "__main__":
     fig_pipeline()
     fig_real_human()
-    if all((RES / "team" / "diag" / f).exists() for f in ("x16_bound_and_r1_strata.json", "x13_calibrated_stats.json", "x17_stage_profiling.json")):
-        fig_bounds_and_calibration()
-    print("Generated fig_pipeline, fig_real_human, and fig_bounds_and_calibration in report/figures/ and figures/.")
+    if all((RES / "team" / "diag" / f).exists() for f in ("x13_calibrated_stats.json", "x17_stage_profiling.json")):
+        fig_calibration_and_profiling()
+    print("Generated fig_pipeline, fig_real_human, and fig_calibration_and_profiling in report/figures/ and figures/.")

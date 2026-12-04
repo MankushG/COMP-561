@@ -226,12 +226,13 @@ def fig_bound_and_timing():
     final = "v9 (Bayesian clip + Markov burst + banded)"
     fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.2))
 
-    # Panel A: 30-bp indel-free heldout4/orig vs Neyman-Pearson bound
+    # Panel A: 30-bp indel-free heldout4/orig vs the U1 ungapped LR reference. Not an upper bound for v9: v9 exceeds it
+    # at mu >= 0.05 (per-query composition null vs U1's single threshold from 300 nulls; different query sets). See A1.
     mus = (0.0, 0.05, 0.1, 0.2)
     z_v9 = np.load(f_dir / f"{tag(final)}__orig.npz")
     z_v3 = np.load(f_dir / f"{tag('v3 (JC, glocal + margin)')}__orig.npz")
     z_bl = np.load(f_dir / f"{tag('NCBI blastn word 7')}__orig.npz")
-    a.plot(range(4), [bnd[f"30,{u}"]["genome_wide"] for u in mus], "--", color=C_DARK, lw=1.5, label="Genome-wide LR bound")
+    a.plot(range(4), [bnd[f"30,{u}"]["genome_wide"] for u in mus], "--", color=C_DARK, lw=1.5, label="Ungapped LR reference (U1, dev-region queries)")
     for z, lab, col, mk in ((z_v9, "v9 (final)", C_V9, "o"), (z_v3, "v3", C_V7, "s"), (z_bl, "BLAST (w=7)", C_BLAST, "D")):
         ys = [z["sens"][(z["length"] == 30) & (z["indel"] == 0) & np.isclose(z["mu"], u)].mean() for u in mus]
         a.plot(range(4), ys, marker=mk, color=col, lw=1.8, markersize=5, label=lab)
@@ -239,7 +240,7 @@ def fig_bound_and_timing():
     a.set_xticklabels([f"{u:g}" for u in mus])
     a.set_xlabel(r"Substitution rate $\mu$ (30 bp, indel-free, heldout4/orig)")
     a.set_ylabel("Sensitivity @ 1% FPR")
-    a.set_title("A. Short-query sensitivity vs. LR bound", loc="left")
+    a.set_title("A. Short-query sensitivity vs. LR reference", loc="left")
     a.legend(fontsize=7.5, loc="lower left")
 
     # Panel B: single-thread runtime vs query length (log scale so both BLAST regimes and v9 vs v7 are clear)
