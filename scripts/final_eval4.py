@@ -39,9 +39,9 @@ METHODS = {fm.FINAL_NAME: (fm.FINAL, False), **{k: (v, False) for k, v in fm.abl
 summ, SENS, fprc = {}, {}, {}
 for name, (factory, batch) in METHODS.items():
     for f, fam in FAMS.items():
-        if "evolutionary" in name and fam["scheme"] == "marginal":
+        if "FINAL - evolutionary" in name and fam["scheme"] == "marginal":
             continue  # ablation undefined for JC families
-        if "Markov burst" in name and fam.get("burst_alpha", 0.0) == 0.0:
+        if "FINAL - Markov burst" in name and fam.get("burst_alpha", 0.0) == 0.0:
             continue  # ablation undefined when alpha_hat == 0
         nk = "blast" if batch else ("fixed" if any(k in name for k in ("uncertainty", "v3", "control")) else None)
         Ls, th, runner = tc.calibrate(name, factory, fam, owner="final4_dry" if dry else "final4", batch=batch, null_key=nk)
