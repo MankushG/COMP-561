@@ -1,0 +1,15 @@
+
+=== REAL HUMAN CHR22 EMPIRICAL CALIBRATION & INDEL ENRICHMENT (aligned cols=440,737, gaps=5,132) ===
+  conf <0.70     : n=  34294  mean_c=0.549  obs_mm=0.4388 (pred=0.4852)  gap_open=26.74/kb  gap_cols= 9.84%
+  conf 0.70-0.90 : n=  46474  mean_c=0.832  obs_mm=0.2533 (pred=0.2351)  gap_open=20.38/kb  gap_cols= 8.48%
+  conf 0.90-0.99 : n= 181319  mean_c=0.979  obs_mm=0.0952 (pred=0.1048)  gap_open= 8.66/kb  gap_cols= 3.42%
+  conf >=0.99    : n= 178650  mean_c=0.993  obs_mm=0.0859 (pred=0.0919)  gap_open= 9.50/kb  gap_cols= 3.43%
+
+=== REAL HUMAN CHR22 MISMATCH AUTOCORRELATION (lags 1..5) ===
+  lag 1: residual_r=+0.0441  raw_mm_r=+0.0348  uncertain(c<0.95)_res_r=+0.0627
+  lag 2: residual_r=+0.0234  raw_mm_r=-0.0006  uncertain(c<0.95)_res_r=+0.0898
+  lag 3: residual_r=+0.0188  raw_mm_r=-0.0049  uncertain(c<0.95)_res_r=+0.0753
+  lag 4: residual_r=+0.0140  raw_mm_r=-0.0088  uncertain(c<0.95)_res_r=+0.0664
+  lag 5: residual_r=+0.0132  raw_mm_r=-0.0106  uncertain(c<0.95)_res_r=+0.0705
+
+wrote /Users/Maaluv/Documents/comp561-project2/results/team/diag/r3_real_human_empirical.json

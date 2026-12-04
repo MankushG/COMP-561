@@ -164,6 +164,29 @@ def main():
     lag_unc_num = np.zeros(5)
     lag_unc_den = np.zeros(5)
 
+    def flush(run_mm, run_c):
+        """Add one gap-free run of aligned columns to the lag-1..5 autocorrelation sums."""
+        if len(run_mm) > 6:
+            arr_m = np.array(run_mm, dtype=np.float64)
+            arr_c = np.array(run_c, dtype=np.float64)
+            # Expected mismatch probability under mu=0.0843 and independent ancestral error:
+            # p_match = c*(1-mu) + (1-c)*mu/3  => p_mm = 1 - p_match
+            mu0 = 0.0843
+            exp_mm = 1.0 - (arr_c * (1.0 - mu0) + (1.0 - arr_c) * (mu0 / 3.0))
+            res = arr_m - exp_mm
+            for lag in range(1, 6):
+                lag_num[lag - 1] += float(np.sum(res[:-lag] * res[lag:]))
+                lag_den[lag - 1] += float(np.sqrt(np.sum(res[:-lag] ** 2) * np.sum(res[lag:] ** 2)))
+                # Raw mismatch correlation
+                rm = arr_m - arr_m.mean()
+                lag_raw_num[lag - 1] += float(np.sum(rm[:-lag] * rm[lag:]))
+                lag_raw_den[lag - 1] += float(np.sqrt(np.sum(rm[:-lag] ** 2) * np.sum(rm[lag:] ** 2)))
+                # Conditional on both sites uncertain (c < 0.95)
+                u = (arr_c[:-lag] < 0.95) & (arr_c[lag:] < 0.95)
+                if u.sum() >= 2:
+                    lag_unc_num[lag - 1] += float(np.sum(res[:-lag][u] * res[lag:][u]))
+                    lag_unc_den[lag - 1] += float(np.sum(res[:-lag][u] ** 2) + np.sum(res[lag:][u] ** 2)) * 0.5
+
     # Also measure real empirical mu at c>=0.99 first
     all_aligned_cols = 0
     total_gaps = 0
@@ -212,27 +235,10 @@ def main():
                     total_gaps += 1
                     in_gap = True
                 # flush ungapped run for autocorrelation
-                if len(run_mm) > 6:
-                    arr_m = np.array(run_mm, dtype=np.float64)
-                    arr_c = np.array(run_c, dtype=np.float64)
-                    # Expected mismatch probability under mu=0.0843 and independent ancestral error:
-                    # p_match = c*(1-mu) + (1-c)*mu/3  => p_mm = 1 - p_match
-                    mu0 = 0.0843
-                    exp_mm = 1.0 - (arr_c * (1.0 - mu0) + (1.0 - arr_c) * (mu0 / 3.0))
-                    res = arr_m - exp_mm
-                    for lag in range(1, 6):
-                        lag_num[lag - 1] += float(np.sum(res[:-lag] * res[lag:]))
-                        lag_den[lag - 1] += float(np.sqrt(np.sum(res[:-lag] ** 2) * np.sum(res[lag:] ** 2)))
-                        # Raw mismatch correlation
-                        rm = arr_m - arr_m.mean()
-                        lag_raw_num[lag - 1] += float(np.sum(rm[:-lag] * rm[lag:]))
-                        lag_raw_den[lag - 1] += float(np.sqrt(np.sum(rm[:-lag] ** 2) * np.sum(rm[lag:] ** 2)))
-                        # Conditional on both sites uncertain (c < 0.95)
-                        u = (arr_c[:-lag] < 0.95) & (arr_c[lag:] < 0.95)
-                        if u.sum() >= 2:
-                            lag_unc_num[lag - 1] += float(np.sum(res[:-lag][u] * res[lag:][u]))
-                            lag_unc_den[lag - 1] += float(np.sum(res[:-lag][u] ** 2) + np.sum(res[lag:][u] ** 2)) * 0.5
+                flush(run_mm, run_c)
                 run_mm, run_c = [], []
+        # the last gap-free run of each anchor ends without a gap; flush it too (bug fix 2026-12-04, A1)
+        flush(run_mm, run_c)
 
     print(f"\n=== REAL HUMAN CHR22 EMPIRICAL CALIBRATION & INDEL ENRICHMENT (aligned cols={all_aligned_cols:,}, gaps={total_gaps:,}) ===")
     bin_rows = []

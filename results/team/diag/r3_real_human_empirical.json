@@ -45,29 +45,29 @@
   ],
   "autocorr": {
     "lag1": {
-      "residual_r": 0.0451,
-      "raw_r": 0.0351,
-      "uncertain_res_r": 0.0578
+      "residual_r": 0.0441,
+      "raw_r": 0.0348,
+      "uncertain_res_r": 0.0627
     },
     "lag2": {
-      "residual_r": 0.0249,
-      "raw_r": 0.0001,
-      "uncertain_res_r": 0.0867
+      "residual_r": 0.0234,
+      "raw_r": -0.0006,
+      "uncertain_res_r": 0.0898
     },
     "lag3": {
-      "residual_r": 0.018,
-      "raw_r": -0.0074,
-      "uncertain_res_r": 0.0724
+      "residual_r": 0.0188,
+      "raw_r": -0.0049,
+      "uncertain_res_r": 0.0753
     },
     "lag4": {
-      "residual_r": 0.0136,
-      "raw_r": -0.011,
-      "uncertain_res_r": 0.0609
+      "residual_r": 0.014,
+      "raw_r": -0.0088,
+      "uncertain_res_r": 0.0664
     },
     "lag5": {
-      "residual_r": 0.0111,
-      "raw_r": -0.0138,
-      "uncertain_res_r": 0.0617
+      "residual_r": 0.0132,
+      "raw_r": -0.0106,
+      "uncertain_res_r": 0.0705
     }
   }
 }
