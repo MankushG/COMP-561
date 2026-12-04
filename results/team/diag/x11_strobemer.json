@@ -1,0 +1,106 @@
+{
+ "ML k=10": {
+  "rnd_hits_100bp": 105.9,
+  "orig_all": 0.8518,
+  "orig_indel": 0.8482,
+  "sim3_all": 0.8411,
+  "sim3_indel": 0.8427,
+  "sim3_30bp": 0.6687
+ },
+ "ML k=9": {
+  "rnd_hits_100bp": 426.6,
+  "orig_all": 0.8863,
+  "orig_indel": 0.8874,
+  "sim3_all": 0.875,
+  "sim3_indel": 0.876,
+  "sim3_30bp": 0.7208
+ },
+ "ML k=8": {
+  "rnd_hits_100bp": 1713.0,
+  "orig_all": 0.9298,
+  "orig_indel": 0.929,
+  "sim3_all": 0.9172,
+  "sim3_indel": 0.9167,
+  "sim3_30bp": 0.7958
+ },
+ "adapt-k9 (g=1)": {
+  "rnd_hits_100bp": 421.7,
+  "orig_all": 0.9087,
+  "orig_indel": 0.9094,
+  "sim3_all": 0.8901,
+  "sim3_indel": 0.8927,
+  "sim3_30bp": 0.7625
+ },
+ "fam-w9 (8 spaced)": {
+  "rnd_hits_100bp": 406.7,
+  "orig_all": 0.9341,
+  "orig_indel": 0.9241,
+  "sim3_all": 0.9104,
+  "sim3_indel": 0.9062,
+  "sim3_30bp": 0.7792
+ },
+ "fixed-pair ks=5 o=8": {
+  "rnd_hits_100bp": 101.4,
+  "orig_all": 0.8687,
+  "orig_indel": 0.8556,
+  "sim3_all": 0.8531,
+  "sim3_indel": 0.8406,
+  "sim3_30bp": 0.675
+ },
+ "randstrobe ks=5 [6,13]": {
+  "rnd_hits_100bp": 800.5,
+  "orig_all": 0.8802,
+  "orig_indel": 0.8813,
+  "sim3_all": 0.8766,
+  "sim3_indel": 0.8677,
+  "sim3_30bp": 0.7063
+ },
+ "confstrobe ks=5 [6,13]": {
+  "rnd_hits_100bp": 791.2,
+  "orig_all": 0.8887,
+  "orig_indel": 0.8874,
+  "sim3_all": 0.8693,
+  "sim3_indel": 0.8573,
+  "sim3_30bp": 0.6937
+ },
+ "randstrobe ks=5 [6,17]": {
+  "rnd_hits_100bp": 1180.9,
+  "orig_all": 0.8814,
+  "orig_indel": 0.8813,
+  "sim3_all": 0.8844,
+  "sim3_indel": 0.8802,
+  "sim3_30bp": 0.725
+ },
+ "confstrobe ks=5 [6,17]": {
+  "rnd_hits_100bp": 1161.8,
+  "orig_all": 0.8754,
+  "orig_indel": 0.8715,
+  "sim3_all": 0.8474,
+  "sim3_indel": 0.8292,
+  "sim3_30bp": 0.6479
+ },
+ "randstrobe ks=4 [5,12]": {
+  "rnd_hits_100bp": 13050.6,
+  "orig_all": 0.9583,
+  "orig_indel": 0.9547,
+  "sim3_all": 0.949,
+  "sim3_indel": 0.9396,
+  "sim3_30bp": 0.8688
+ },
+ "confstrobe ks=4 [5,12]": {
+  "rnd_hits_100bp": 13021.8,
+  "orig_all": 0.9607,
+  "orig_indel": 0.9596,
+  "sim3_all": 0.9458,
+  "sim3_indel": 0.9396,
+  "sim3_30bp": 0.8479
+ },
+ "adapt-k7 (g=1)": {
+  "rnd_hits_100bp": 6872.7,
+  "orig_all": 0.9722,
+  "orig_indel": 0.9718,
+  "sim3_all": 0.9583,
+  "sim3_indel": 0.9552,
+  "sim3_30bp": 0.8896
+ }
+}

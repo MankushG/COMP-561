@@ -1,0 +1,73 @@
+{
+  "n_anchors": 1167,
+  "aligned_cols": 440737,
+  "total_gaps": 5132,
+  "total_gap_len": 19642,
+  "mean_gap_len": 3.83,
+  "mu_high_conf": 0.0859,
+  "conf_bins": [
+    {
+      "bin": "<0.70",
+      "n_sites": 34294,
+      "mean_conf": 0.549,
+      "obs_mm": 0.4388,
+      "pred_mm": 0.4852,
+      "gap_open_per_kb": 26.74,
+      "gap_cols_pct": 9.84
+    },
+    {
+      "bin": "0.70-0.90",
+      "n_sites": 46474,
+      "mean_conf": 0.8316,
+      "obs_mm": 0.2533,
+      "pred_mm": 0.2351,
+      "gap_open_per_kb": 20.38,
+      "gap_cols_pct": 8.48
+    },
+    {
+      "bin": "0.90-0.99",
+      "n_sites": 181319,
+      "mean_conf": 0.9787,
+      "obs_mm": 0.0952,
+      "pred_mm": 0.1048,
+      "gap_open_per_kb": 8.66,
+      "gap_cols_pct": 3.42
+    },
+    {
+      "bin": ">=0.99",
+      "n_sites": 178650,
+      "mean_conf": 0.9932,
+      "obs_mm": 0.0859,
+      "pred_mm": 0.0919,
+      "gap_open_per_kb": 9.5,
+      "gap_cols_pct": 3.43
+    }
+  ],
+  "autocorr": {
+    "lag1": {
+      "residual_r": 0.0451,
+      "raw_r": 0.0351,
+      "uncertain_res_r": 0.0578
+    },
+    "lag2": {
+      "residual_r": 0.0249,
+      "raw_r": 0.0001,
+      "uncertain_res_r": 0.0867
+    },
+    "lag3": {
+      "residual_r": 0.018,
+      "raw_r": -0.0074,
+      "uncertain_res_r": 0.0724
+    },
+    "lag4": {
+      "residual_r": 0.0136,
+      "raw_r": -0.011,
+      "uncertain_res_r": 0.0609
+    },
+    "lag5": {
+      "residual_r": 0.0111,
+      "raw_r": -0.0138,
+      "uncertain_res_r": 0.0617
+    }
+  }
+}

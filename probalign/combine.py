@@ -109,34 +109,38 @@ def null_features2(q, Sbar, Svar):
     return np.concatenate([f, p, f[2:7] ** 2, [f[2] * f[3], f[4] * f[6]]])
 
 
+def min_window_dent(q, w=20):
+    """Minimum dinucleotide entropy (bits, 0..4) over all length-w sliding windows of query q."""
+    m = len(q)
+    if m < 2:
+        return 0.0
+    di = q[:-1].astype(np.int64) * 4 + q[1:].astype(np.int64)
+    nw = min(w, m) - 1
+    counts = np.bincount(di[:nw], minlength=16)
+    p = counts[counts > 0] / nw
+    best = float(-(p * np.log2(p)).sum())
+    for i in range(nw, len(di)):
+        counts[di[i]] += 1
+        counts[di[i - nw]] -= 1
+        p = counts[counts > 0] / nw
+        e = float(-(p * np.log2(p)).sum())
+        if e < best:
+            best = e
+    return best
+
+
 def null_features_lc(q, Sbar, Svar, w=20):
     """null_features plus localized low-complexity / repeat features:
     minimum sliding-window dinucleotide entropy, log(longest homopolymer run), and 4-mer repeat fraction."""
     f = null_features(q, Sbar, Svar)
     m = len(q)
     best_run = max(1.0, f[6] * m)
-    # 4-mer self-repetition fraction (captures tandem repeats like ATAT.., GATA..)
     if m >= 4:
         k4 = (q[:-3].astype(np.int64) << 6) | (q[1:-2].astype(np.int64) << 4) | (q[2:-1].astype(np.int64) << 2) | q[3:].astype(np.int64)
         rep4 = 1.0 - np.count_nonzero(np.bincount(k4, minlength=256)) / (m - 3)
     else:
         rep4 = 0.0
-    # minimum window dinucleotide entropy (captures localized low-complexity patches in long queries)
-    if m <= w:
-        min_dent = f[5]
-    else:
-        di = q[:-1].astype(np.int64) * 4 + q[1:].astype(np.int64)
-        nw = w - 1
-        counts = np.bincount(di[:nw], minlength=16)
-        p = counts[counts > 0] / nw
-        min_dent = float(-(p * np.log2(p)).sum())
-        for i in range(nw, len(di)):
-            counts[di[i]] += 1
-            counts[di[i - nw]] -= 1
-            p = counts[counts > 0] / nw
-            e = float(-(p * np.log2(p)).sum())
-            if e < min_dent:
-                min_dent = e
+    min_dent = f[5] if m <= w else min_window_dent(q, w)
     return np.concatenate([f, [min_dent, np.log(best_run), rep4]])
 
 

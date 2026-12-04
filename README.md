@@ -30,9 +30,14 @@ Scripts are meant to be run from `scripts/` with the repo root on `PYTHONPATH`:
 
 ```bash
 cd scripts
-PYTHONPATH=.. ../.env/bin/python n13_fast.py       # v7 on dev/validation sets
-PYTHONPATH=.. ../.env/bin/python n11_ablation.py   # component ablations
-PYTHONPATH=.. ../.env/bin/python n12_v7_checks.py  # ceiling, FPR, and timing checks
+PYTHONPATH=.. ../.env/bin/python n13_fast.py                # v7 on dev/validation sets
+PYTHONPATH=.. ../.env/bin/python n11_ablation.py            # component ablations
+PYTHONPATH=.. ../.env/bin/python r1_real_human.py           # real human chr22 benchmark (hg19)
+PYTHONPATH=.. ../.env/bin/python r2_real_human_chimera.py   # real human insertion-junction chimeras
+PYTHONPATH=.. ../.env/bin/python r3_real_human_indels_and_bursts.py  # empirical calibration & indel enrichment
+PYTHONPATH=.. ../.env/bin/python x13_calibrated_evalue_mapq.py       # POT right-tail E-values & MAPQ
+PYTHONPATH=.. ../.env/bin/python make_figures3.py           # heldout4 & D1-D3 figures
+PYTHONPATH=.. ../.env/bin/python make_figures_extra.py      # pipeline, real human, bounds & profiling figures
 ```
 
 To call the final aligner (`v9`) directly in Python:

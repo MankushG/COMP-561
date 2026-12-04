@@ -79,3 +79,47 @@ class KAStats:
         ref = s.max()
         w = np.exp(self.lam * (s - ref))
         return w / (w.sum() + float(self.space(m)) * np.exp(-self.lam * ref))
+
+
+@dataclass
+class POTTailStats:
+    """Peaks-Over-Threshold right-tail exponential E-value model for composition-adjusted scores.
+    Avoids bulk left-tail truncation bias in full-sample Gumbel MLE when scores are soft-clipped or floor-truncated:
+    E(s) = exp(-lam * (s - mu_eff)) = p_tail * exp(-lam * (s - u))."""
+    lam: float     # right-tail decay rate (per bit)
+    mu_eff: float  # effective location where E(mu_eff) = 1.0
+    u: float       # exceedance threshold
+    p_tail: float  # tail fraction P(S > u) used for fitting
+
+    def evalue(self, score):
+        return np.exp(-self.lam * (np.asarray(score, dtype=np.float64) - self.mu_eff))
+
+    def pvalue(self, score):
+        return -np.expm1(-self.evalue(score))
+
+    def min_score(self, evalue=0.01):
+        return float(self.mu_eff - np.log(evalue) / self.lam)
+
+    def posterior(self, scores):
+        """Approximate multi-hit mapping posterior w_j / (sum_k w_k + E_null(ref))."""
+        s = np.asarray(scores, dtype=np.float64)
+        if len(s) == 0:
+            return s
+        ref = s.max()
+        w = np.exp(self.lam * (s - ref))
+        return w / (w.sum() + float(self.evalue(ref)))
+
+
+def fit_pot_tail(scores, p_tail=0.10):
+    """Fit POTTailStats from finite null maximum scores using the top `p_tail` quantile exceedances."""
+    xs = np.asarray(scores, dtype=np.float64)
+    xs = xs[np.isfinite(xs)]
+    if len(xs) < 20:
+        raise ValueError("need at least 20 finite null scores to fit POT right tail")
+    u = float(np.quantile(xs, 1.0 - p_tail))
+    exc = xs[xs > u] - u
+    if len(exc) < 5 or exc.mean() <= 0:
+        raise ValueError("insufficient positive exceedances above threshold u")
+    lam = 1.0 / float(exc.mean())
+    mu_eff = u + float(np.log(p_tail)) / lam
+    return POTTailStats(lam=lam, mu_eff=mu_eff, u=u, p_tail=float(p_tail))

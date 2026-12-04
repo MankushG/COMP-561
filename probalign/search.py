@@ -96,7 +96,7 @@ class Searcher:
     def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
                  band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0,
                  rescore_go=None, prune_frac=0.0, rescore_clip=None, rescore_go2=None, rescore_ge2=None, rescore_pad=8,
-                 rescore_one_sided=False, burst=None, use_banded=False):
+                 rescore_one_sided=False, burst=None, use_banded=False, rescore_clip_q=None):
         self.S, self.index = S, index
         self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
         self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
@@ -104,7 +104,8 @@ class Searcher:
         self.margin_w, self.margin_cap = margin_w, margin_cap
         self.prune_frac = prune_frac  # skip HSPs whose ungapped score < prune_frac * best gapped score so far
         self.rescore_go = go if rescore_go is None else rescore_go  # gap-open cost used by the glocal re-ranking
-        self.rescore_clip = rescore_clip  # optional flat penalty (bits) to soft-clip a query end during glocal re-ranking
+        self.rescore_clip = rescore_clip  # optional flat or m->bits penalty to soft-clip a query end
+        self.rescore_clip_q = rescore_clip_q  # optional callable(q) -> bits (complexity-aware clipping penalty)
         self.rescore_go2 = rescore_go2    # optional second affine piece (concave gap penalty for long indels)
         self.rescore_ge2 = rescore_ge2
         self.rescore_pad = rescore_pad
@@ -182,6 +183,7 @@ class Searcher:
         L, m = self.S.shape[0], len(q)
         hits = hits[: self.rescore_top].copy()
         rc = None
+        q_clip = float(self.rescore_clip_q(q)) if self.rescore_clip_q is not None else None
         for h in hits:
             if h["strand"] == 1:
                 qq = q
@@ -192,12 +194,12 @@ class Searcher:
             a, b = max(0, h["gstart"] - pad), min(L, h["gend"] + pad)
             if self.burst is not None:
                 S0, S1, bconf, alpha = self.burst
-                clip = 1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip))
+                clip = q_clip if q_clip is not None else (1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip)))
                 h["score"] = glocal_burst_window(S0[a:b], S1[a:b], bconf[a:b], qq, self.rescore_go, self.ge, alpha, clip)
-            elif self.rescore_clip is None and self.rescore_go2 is None:
+            elif q_clip is None and self.rescore_clip is None and self.rescore_go2 is None:
                 h["score"] = glocal_window(self.S[a:b], qq, self.rescore_go, self.ge)
             else:
-                clip = 1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip))
+                clip = q_clip if q_clip is not None else (1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip)))
                 go2 = 1e15 if self.rescore_go2 is None else self.rescore_go2
                 ge2 = 1e15 if self.rescore_ge2 is None else self.rescore_ge2
                 fn = glocal_clip1_window if self.rescore_one_sided else glocal_clip_window

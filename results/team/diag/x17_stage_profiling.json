@@ -1,0 +1,158 @@
+{
+  "stage_breakdown": {
+    "orig": {
+      "30": {
+        "n": 250,
+        "total_ms": 7.011,
+        "seed_ms": 1.501,
+        "sw_ms": 5.026,
+        "glocal_ms": 0.4,
+        "null_ms": 0.084,
+        "seed_pct": 21.4,
+        "sw_pct": 71.7,
+        "glocal_pct": 5.7,
+        "mean_seed_hits": 11844.9,
+        "mean_hsps": 775.8,
+        "mean_gapped": 117.7,
+        "mean_rescore": 20.0
+      },
+      "50": {
+        "n": 250,
+        "total_ms": 8.472,
+        "seed_ms": 3.247,
+        "sw_ms": 4.403,
+        "glocal_ms": 0.715,
+        "null_ms": 0.107,
+        "seed_pct": 38.3,
+        "sw_pct": 52.0,
+        "glocal_pct": 8.4,
+        "mean_seed_hits": 22473.4,
+        "mean_hsps": 1605.2,
+        "mean_gapped": 50.7,
+        "mean_rescore": 14.9
+      },
+      "100": {
+        "n": 250,
+        "total_ms": 5.525,
+        "seed_ms": 2.458,
+        "sw_ms": 1.976,
+        "glocal_ms": 0.968,
+        "null_ms": 0.123,
+        "seed_pct": 44.5,
+        "sw_pct": 35.8,
+        "glocal_pct": 17.5,
+        "mean_seed_hits": 12942.8,
+        "mean_hsps": 105.0,
+        "mean_gapped": 14.9,
+        "mean_rescore": 5.8
+      },
+      "200": {
+        "n": 250,
+        "total_ms": 12.641,
+        "seed_ms": 5.099,
+        "sw_ms": 4.406,
+        "glocal_ms": 2.973,
+        "null_ms": 0.162,
+        "seed_pct": 40.3,
+        "sw_pct": 34.9,
+        "glocal_pct": 23.5,
+        "mean_seed_hits": 26375.9,
+        "mean_hsps": 225.7,
+        "mean_gapped": 14.0,
+        "mean_rescore": 5.0
+      }
+    },
+    "sim3": {
+      "30": {
+        "n": 250,
+        "total_ms": 7.896,
+        "seed_ms": 1.562,
+        "sw_ms": 4.942,
+        "glocal_ms": 1.306,
+        "null_ms": 0.086,
+        "seed_pct": 19.8,
+        "sw_pct": 62.6,
+        "glocal_pct": 16.5,
+        "mean_seed_hits": 12639.6,
+        "mean_hsps": 902.0,
+        "mean_gapped": 115.8,
+        "mean_rescore": 20.0
+      },
+      "50": {
+        "n": 250,
+        "total_ms": 10.496,
+        "seed_ms": 3.157,
+        "sw_ms": 4.543,
+        "glocal_ms": 2.692,
+        "null_ms": 0.103,
+        "seed_pct": 30.1,
+        "sw_pct": 43.3,
+        "glocal_pct": 25.7,
+        "mean_seed_hits": 23553.8,
+        "mean_hsps": 1847.7,
+        "mean_gapped": 56.0,
+        "mean_rescore": 15.9
+      },
+      "100": {
+        "n": 250,
+        "total_ms": 8.046,
+        "seed_ms": 2.507,
+        "sw_ms": 1.848,
+        "glocal_ms": 3.571,
+        "null_ms": 0.119,
+        "seed_pct": 31.2,
+        "sw_pct": 23.0,
+        "glocal_pct": 44.4,
+        "mean_seed_hits": 13618.6,
+        "mean_hsps": 127.5,
+        "mean_gapped": 15.3,
+        "mean_rescore": 5.7
+      },
+      "200": {
+        "n": 250,
+        "total_ms": 21.015,
+        "seed_ms": 4.727,
+        "sw_ms": 4.135,
+        "glocal_ms": 12.013,
+        "null_ms": 0.14,
+        "seed_pct": 22.5,
+        "sw_pct": 19.7,
+        "glocal_pct": 57.2,
+        "mean_seed_hits": 28219.8,
+        "mean_hsps": 298.1,
+        "mean_gapped": 15.7,
+        "mean_rescore": 5.7
+      }
+    }
+  },
+  "genome_scaling": [
+    {
+      "L_genome": 150000,
+      "build_s": 0.161,
+      "index_mb": 2.44,
+      "ms_30bp": 4.98,
+      "ms_100bp": 3.48
+    },
+    {
+      "L_genome": 300000,
+      "build_s": 0.343,
+      "index_mb": 3.96,
+      "ms_30bp": 5.61,
+      "ms_100bp": 4.04
+    },
+    {
+      "L_genome": 450000,
+      "build_s": 0.488,
+      "index_mb": 5.33,
+      "ms_30bp": 6.01,
+      "ms_100bp": 4.03
+    },
+    {
+      "L_genome": 604466,
+      "build_s": 0.668,
+      "index_mb": 6.68,
+      "ms_30bp": 6.61,
+      "ms_100bp": 4.83
+    }
+  ]
+}
