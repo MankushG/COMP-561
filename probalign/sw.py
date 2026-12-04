@@ -667,3 +667,47 @@ def glocal_scan_top2(S, qcat, off, go, ge):
         res[k, 1] = b
         res[k, 2] = second
     return res
+
+
+@njit(cache=True)
+def glocal_burst_odds50(match_odds, error_odds, conf, query, go, ge, alpha, clip):
+    """Probability-domain burst recurrence for the calibrated 50-base sim3 model."""
+    m = len(query)
+    if m != 50:
+        raise ValueError("The odds kernel requires a 50-base query")
+    match = np.zeros(m + 1)
+    error = np.zeros(m + 1)
+    deletion = np.zeros(m + 1)
+    gap = np.empty(m + 1)
+    opening = 2.0 ** (-go - ge)
+    extending = 2.0 ** -ge
+    clipping = 2.0 ** -clip
+    gap[0] = 1.0
+    for j in range(1, m + 1):
+        gap[j] = max(opening * extending ** (j - 1), clipping)
+    best = opening * extending ** (m - 1)
+    previous_confidence = 0.9975
+    for i in range(len(conf)):
+        c = min(float(conf[i]), 0.9975)
+        e = 1 - c
+        t11 = (1 - alpha) * e + alpha * min(1.0, e / (1 - previous_confidence))
+        t01 = (1 - alpha) * e + alpha * max(0.0, (e - (1 - previous_confidence)) / previous_confidence)
+        diag_match, diag_error, diag_gap = 0.0, 0.0, 1.0
+        left, insertion = 1.0, 0.0
+        for j in range(1, m + 1):
+            up = max(match[j] + error[j], gap[j])
+            deletion[j] = max(up * opening, deletion[j] * extending)
+            insertion = max(left * opening, insertion * extending)
+            u = diag_match * (1 - t01) + diag_error * (1 - t11)
+            v = diag_match * t01 + diag_error * t11
+            if diag_gap >= u + v:
+                u, v = diag_gap * c, diag_gap * e
+            diag_match, diag_error, diag_gap = match[j], error[j], gap[j]
+            match[j] = u * match_odds[i, query[j - 1]]
+            error[j] = v * error_odds[i, query[j - 1]]
+            aligned = max(match[j] + error[j], deletion[j], insertion)
+            best = max(best, aligned if j == m else aligned * clipping)
+            gap[j] = max(deletion[j], insertion, clipping)
+            left = max(aligned, clipping)
+        previous_confidence = c
+    return np.log2(best)

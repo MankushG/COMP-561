@@ -191,7 +191,7 @@ def v8(fam, **kw):
     return v6.build(scheme, **a).search
 
 
-def v9(fam, **kw):
+def v9(fam, *, fast_sim3=False, **kw):
     """Final method: v7-fast + length-interpolated null (EXT-1) + Bayesian length-scaled soft-clipping C(m)=12+4*log2(m/50)
     (EXT-5) + self-estimated 2-state Markov burst-error DP (EXT-6) + banded Gotoh (EXT-8)."""
     import v6
@@ -202,7 +202,13 @@ def v9(fam, **kw):
         a["clip"] = None
         a["burst_alpha"] = 0.0
     scheme = a.pop("scheme", fam["scheme"])
-    return v6.build(scheme, **a).search
+    model = v6.build(scheme, **a)
+    if (fast_sim3 and not kw and fam.get("name") == "sim3"
+            and scheme == evo3() and a["burst_alpha"] == burst_alpha("sim3")):
+        searcher = model.base.pick(50)
+        if searcher.burst is not None:
+            searcher.burst_odds50 = tuple(np.exp2(scores.astype(float)) for scores in searcher.burst[:2])
+    return model.search
 
 
 def load_result(name, s, owner="lead"):

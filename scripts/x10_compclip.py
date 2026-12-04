@@ -27,15 +27,16 @@ def mk_compclip(beta=10.0, thr=2.4):
     return factory
 
 
-beta = float(sys.argv[1]) if len(sys.argv) > 1 else 10.0
-name = f"x10_cclip_b{beta:g}"
-fn = mk_compclip(beta=beta, thr=2.4)
-res = tc.evaluate(name, fn, owner="exp")
+if __name__ == "__main__":
+    beta = float(sys.argv[1]) if len(sys.argv) > 1 else 10.0
+    name = f"x10_cclip_b{beta:g}"
+    fn = mk_compclip(beta=beta, thr=2.4)
+    res = tc.evaluate(name, fn, owner="exp")
 
-# Compare against v9 dev/val (x6_clip_12_4 for orig/real/chim; x7_burst_a0.67_c12_4 for sim3)
-for fname, fam in tc.families().items():
-    ref = "x7_burst_a0.67_c12_4" if fname == "sim3" else "x6_clip_12_4"
-    for s in fam["sets"]:
-        b = tc.load_result(ref, s, owner="exp")
-        tc.compare(res[s], b, f"{name} vs v9 [{fname} {s}]")
-tc.realised_fpr(name, fn, fams=("orig", "real", "sim3"), owner="exp")
+    # Compare against v9 dev/val (x6_clip_12_4 for orig/real/chim; x7_burst_a0.67_c12_4 for sim3)
+    for fname, fam in tc.families().items():
+        ref = "x7_burst_a0.67_c12_4" if fname == "sim3" else "x6_clip_12_4"
+        for s in fam["sets"]:
+            b = tc.load_result(ref, s, owner="exp")
+            tc.compare(res[s], b, f"{name} vs v9 [{fname} {s}]")
+    tc.realised_fpr(name, fn, fams=("orig", "real", "sim3"), owner="exp")

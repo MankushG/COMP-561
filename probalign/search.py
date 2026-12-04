@@ -3,7 +3,7 @@ import numpy as np
 from numba import njit
 from .genome import revcomp
 from .evaluate import HIT_DTYPE
-from .sw import sw_align, sw_align_banded, dedupe, glocal_window, glocal_clip_window, glocal_clip1_window, glocal_burst_window
+from .sw import sw_align, sw_align_banded, dedupe, glocal_window, glocal_clip_window, glocal_clip1_window, glocal_burst_window, glocal_burst_odds50
 from .index import lookup
 
 
@@ -110,6 +110,7 @@ class Searcher:
         self.rescore_ge2 = rescore_ge2
         self.rescore_pad = rescore_pad
         self.rescore_one_sided = rescore_one_sided
+        self.burst_odds50 = None
         self.burst = burst  # optional (S0, S1, conf, alpha) for Markov ancestral-error-burst glocal re-ranking
         self.use_banded = use_banded
         self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
@@ -195,7 +196,12 @@ class Searcher:
             if self.burst is not None:
                 S0, S1, bconf, alpha = self.burst
                 clip = q_clip if q_clip is not None else (1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip)))
-                h["score"] = glocal_burst_window(S0[a:b], S1[a:b], bconf[a:b], qq, self.rescore_go, self.ge, alpha, clip)
+                if m == 50 and self.burst_odds50 is not None:
+                    match_odds, error_odds = self.burst_odds50
+                    h["score"] = glocal_burst_odds50(match_odds[a:b], error_odds[a:b], bconf[a:b], qq,
+                                                    self.rescore_go, self.ge, alpha, clip)
+                else:
+                    h["score"] = glocal_burst_window(S0[a:b], S1[a:b], bconf[a:b], qq, self.rescore_go, self.ge, alpha, clip)
             elif q_clip is None and self.rescore_clip is None and self.rescore_go2 is None:
                 h["score"] = glocal_window(self.S[a:b], qq, self.rescore_go, self.ge)
             else:

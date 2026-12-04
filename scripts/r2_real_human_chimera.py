@@ -56,7 +56,7 @@ def get_syntenic_anchors(seq, hseq_str):
     return syn
 
 
-def main():
+def junction_query_set():
     seq, conf = load()
     L_anc = len(seq)
     hdata = json.loads((ROOT / "data" / "real_chr22" / "hg19_chr22.json").read_text())
@@ -94,7 +94,7 @@ def main():
                         ja = wlo + s1
                         flank_s = hseq_str[jh:jh + 120]
                         if len(flank_s) == 120 and all(c in "ACGT" for c in flank_s):
-                            junctions.append(("left", jh, ja, h_gap, a_gap))
+                            junctions.append(("left", jh, ja, h_gap, a_gap, h_end))
             # Right junction: primate-specific insertion ending at (h_start, g02), followed by conserved ancestral block
             if h_start - 120 >= 0 and h_start + 80 <= len(hseq_str) and g02 - 60 >= 0 and g02 + 90 <= L_anc:
                 s_h = hseq_str[h_start - 80:h_start + 80]
@@ -107,7 +107,7 @@ def main():
                         ja = wlo + s0
                         flank_s = hseq_str[jh - 120:jh]
                         if len(flank_s) == 120 and all(c in "ACGT" for c in flank_s):
-                            junctions.append(("right", jh, ja, h_gap, a_gap))
+                            junctions.append(("right", jh, ja, h_gap, a_gap, h_end))
 
     # Deduplicate junctions within 50 bp on human coordinate
     dedup = []
@@ -121,8 +121,8 @@ def main():
     # Extract real contiguous human chimeric queries across each junction
     # Conditions: (core_bp, flank_bp) -> flank_frac = flank / (core + flank)
     configs = [(50, 50), (40, 60), (40, 100), (60, 100)]
-    P = {k: [] for k in ("queries", "start", "end", "strand", "length", "core", "flank")}
-    for side, jh, ja, h_gap, a_gap in junctions:
+    P = {k: [] for k in ("queries", "start", "end", "strand", "length", "core", "flank", "event", "junction")}
+    for side, jh, ja, h_gap, a_gap, event in junctions:
         for core, flank in configs:
             if flank > h_gap - 10:
                 continue
@@ -141,6 +141,8 @@ def main():
             P["end"].append(te)
             P["strand"].append(strand)
             P["length"].append(core + flank)
+            P["event"].append(event)
+            P["junction"].append(jh)
             P["core"].append(core)
             P["flank"].append(flank)
 
@@ -150,6 +152,11 @@ def main():
         m_c = (qs["core"] == core) & (qs["flank"] == flank)
         print(f"  core={core}bp + real_ins={flank}bp (flank={100*flank/(core+flank):.0f}%): n={int(m_c.sum())}", flush=True)
 
+    return qs, junctions, configs
+
+
+def main():
+    qs, junctions, configs = junction_query_set()
     # Reuse the exact real-human evolutionary parameters estimated on anc < 300 kb in R1
     r1_path = RES / "team" / "diag" / "r1_real_human.json"
     if r1_path.exists():

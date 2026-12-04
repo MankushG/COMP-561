@@ -63,3 +63,8 @@ aligner = v6.build("marginal", margin=0.0, prune=0.3, clean=True,
 q = genome.encode("ACGTACGTACGTACGTACGTACGTACGTAC")
 hits = aligner.search(q)
 ```
+
+For the frozen sim3 configuration, `team_common.v9(team_common.families()["sim3"], fast_sim3=True)`
+enables probability-domain burst rescoring on 50-base queries. The option precomputes
+two float64 odds tables (about 37 MiB for this reference). Other query lengths use the
+standard scorer. Candidate scores can differ slightly from the log-domain approximation.

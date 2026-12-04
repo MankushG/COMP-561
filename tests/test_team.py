@@ -78,3 +78,34 @@ def test_v9_wiring():
     assert se_noburst.pick(50).burst is None
     se_loc = tc.v9(f_sim3, rescore=None, nulladj=False).__self__
     assert se_loc.pick(50).rescore is None and se_loc.pick(50).rescore_clip is None and se_loc.pick(50).burst is None
+
+
+def test_fast_sim3_search_at_reporting_threshold():
+    import team_common as tc
+    from probalign import genome, metric
+
+    families = tc.families()
+    family = families["sim3"]
+    original = tc.v9(family)
+    fast = tc.v9(family, fast_sim3=True)
+    assert original.__self__.base.pick(50).burst_odds50 is None
+    assert fast.__self__.base.pick(50).burst_odds50 is not None
+    assert tc.v9(families["orig"], fast_sim3=True).__self__.base.pick(50).burst_odds50 is None
+    lengths, thresholds, _ = tc.calibrate("v9 (Bayesian clip + Markov burst + banded)",
+                                          tc.v9, family, owner="final4")
+    cutoff = metric.threshold_for(50, lengths, thresholds)
+    examples = [("GCCAGAGTCCTGTCCTCCGTCCTCGTCTGTTCTCGGACCTGAGGTCAATA", False),
+                ("CACTGCCACTGTGCGAAGGACCGACGTCTCACCCCTCCTGAGGCCCGGAG", True)]
+    for sequence, accepted in examples:
+        q = genome.encode(sequence)
+        hits = original(q)
+        assert abs(max(hits["score"]) - cutoff) < 0.15
+        calls = []
+        for result in (hits, fast(q)):
+            best = max(result["score"])
+            calls.append({(h["gstart"], h["gend"], h["strand"]) for h in result
+                          if h["score"] > cutoff and h["score"] >= best - 1e-9})
+        assert calls[0] == calls[1]
+        assert bool(calls[0]) == accepted
+        for other_length in (q[:-1], np.tile(q, 2)):
+            np.testing.assert_array_equal(original(other_length), fast(other_length))
