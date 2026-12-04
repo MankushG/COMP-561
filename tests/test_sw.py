@@ -188,3 +188,123 @@ def test_glocal_scan_agrees_with_window_and_top2():
     assert np.allclose(res[0], res[1]) and res[0, 1] == 1239 and abs(res[0, 0] - cm.max()) < 1e-3
     far = np.abs(np.arange(3000) - 1239) > 40
     assert abs(res[0, 2] - cm[far].max()) < 1e-3 and res[0, 2] < res[0, 0]
+
+
+def ref_glocal_clip(S, q, go, ge, clip, go2=1e15, ge2=1e15):
+    """Slow brute-force reference: max over all non-empty query substrings q[j0:j1] of
+    (two-piece affine glocal score of q[j0:j1] on S) - clip*(j0>0) - clip*(j1<m)."""
+    W, m = len(S), len(q)
+    NEG = -1e30
+
+    def two_piece_glocal(sub):
+        ms = len(sub)
+        H = [[0.0] * (ms + 1) for _ in range(W + 1)]
+        E1 = [[NEG] * (ms + 1) for _ in range(W + 1)]
+        E2 = [[NEG] * (ms + 1) for _ in range(W + 1)]
+        F1 = [[NEG] * (ms + 1) for _ in range(W + 1)]
+        F2 = [[NEG] * (ms + 1) for _ in range(W + 1)]
+        for i in range(W + 1):
+            for j in range(1, ms + 1):
+                F1[i][j] = max(H[i][j - 1] - go - ge, F1[i][j - 1] - ge)
+                F2[i][j] = max(H[i][j - 1] - go2 - ge2, F2[i][j - 1] - ge2)
+                if i == 0:
+                    H[i][j] = max(F1[i][j], F2[i][j])
+                    continue
+                E1[i][j] = max(H[i - 1][j] - go - ge, E1[i - 1][j] - ge)
+                E2[i][j] = max(H[i - 1][j] - go2 - ge2, E2[i - 1][j] - ge2)
+                H[i][j] = max(H[i - 1][j - 1] + float(S[i - 1][sub[j - 1]]), E1[i][j], E2[i][j], F1[i][j], F2[i][j])
+        return max(H[i][ms] for i in range(W + 1))
+
+    best = NEG
+    for j0 in range(m):
+        for j1 in range(j0 + 1, m + 1):
+            sc = two_piece_glocal(q[j0:j1]) - (clip if j0 > 0 else 0.0) - (clip if j1 < m else 0.0)
+            if sc > best:
+                best = sc
+    return best
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_glocal_clip_matches_bruteforce_and_limits(seed):
+    rng = np.random.default_rng(300 + seed)
+    S, q = rand_case(rng, W=int(rng.integers(10, 35)), m=int(rng.integers(4, 12)))
+    go, ge = float(rng.choice([2.0, 6.0])), float(rng.choice([1.0, 1.5]))
+    go2, ge2 = go + 4.0, 0.3
+    # Limit 1: large clip -> exact glocal
+    assert abs(sw.glocal_clip_window(S, q, go, ge) - sw.glocal_window(S, q, go, ge)) < 1e-3
+    # Limit 2: clip = 0 -> exact local sw_align (when positive)
+    loc = sw.sw_align(S, q, go, ge)[0]
+    if loc > 0:
+        assert abs(sw.glocal_clip_window(S, q, go, ge, clip=0.0) - loc) < 1e-3
+    # Finite clip + two-piece affine matches brute-force over all query substrings
+    for clip in (3.0, 10.0):
+        got = sw.glocal_clip_window(S, q, go, ge, clip=clip, go2=go2, ge2=ge2)
+        exp = ref_glocal_clip(S, q, go, ge, clip=clip, go2=go2, ge2=ge2)
+        assert abs(got - exp) < 1e-3
+        # One-sided clip: brute-force over substrings anchored at j0 == 0 or j1 == m
+        got1 = sw.glocal_clip1_window(S, q, go, ge, clip=clip, go2=go2, ge2=ge2)
+        exp1 = -1e30
+        m = len(q)
+        for j0 in range(m):
+            for j1 in range(j0 + 1, m + 1):
+                if j0 > 0 and j1 < m:
+                    continue
+                sc = ref_glocal_clip(S, q[j0:j1], go, ge, clip=1e15, go2=go2, ge2=ge2) - (clip if j0 > 0 else 0.0) - (clip if j1 < m else 0.0)
+                if sc > exp1:
+                    exp1 = sc
+        assert abs(got1 - exp1) < 1e-3
+        assert got1 <= got + 1e-3
+
+
+def test_glocal_burst_matches_glocal_at_alpha0_and_exact_2m_enumeration():
+    from probalign import submodel
+    rng = np.random.default_rng(42)
+    W, m = 25, 8
+    g = rng.integers(0, 4, W).astype(np.uint8)
+    conf = rng.uniform(0.5, 0.99, W)
+    M = submodel.k2p_matrix(0.1, 3.0)
+    S = submodel.pssm_evo(g, conf, M, cpg_factor=4.0)
+    S0, S1 = submodel.split_pssms(g, conf, M, cpg_factor=4.0)
+    q = rng.integers(0, 4, m).astype(np.uint8)
+    # 1. Exact reduction to glocal_clip_window at alpha = 0 (with gaps and clipping)
+    for clip in (1e15, 6.0, 12.0):
+        got = sw.glocal_burst_window(S0, S1, conf, q, 6.0, 1.5, alpha=0.0, clip=clip)
+        exp = sw.glocal_clip_window(S, q, 6.0, 1.5, clip=clip)
+        assert abs(got - exp) < 1e-3
+    # 2. Exact marginalization over ALL 2^m Markov error trajectories Z in {0,1}^m (ungapped, alpha = 0.7)
+    alpha = 0.7
+    got_b = sw.glocal_burst_window(S0[:m], S1[:m], conf[:m], q, 500.0, 500.0, alpha=alpha, clip=1e15)
+    tot = 0.0
+    c = np.minimum(conf[:m], model.C_MAX)
+    for mask in range(1 << m):
+        z = [(mask >> k) & 1 for k in range(m)]
+        p = (1.0 - c[0]) if z[0] else c[0]
+        sc = float(S1[0, q[0]] if z[0] else S0[0, q[0]])
+        for k in range(1, m):
+            ep, ei = 1.0 - c[k - 1], 1.0 - c[k]
+            t11 = (1.0 - alpha) * ei + alpha * min(1.0, ei / ep)
+            t01 = (1.0 - alpha) * ei + alpha * max(0.0, (ei - ep) / c[k - 1])
+            tr = (t11 if z[k] else 1.0 - t11) if z[k - 1] else (t01 if z[k] else 1.0 - t01)
+            p *= tr
+            sc += float(S1[k, q[k]] if z[k] else S0[k, q[k]])
+        tot += p * (2.0 ** sc)
+    exp_b = np.log2(tot)
+    assert abs(got_b - exp_b) < 1e-3
+
+
+def test_sw_align_banded_matches_full_sw():
+    rng = np.random.default_rng(99)
+    g = rng.integers(0, 4, 300).astype(np.uint8)
+    S = model.pssm_marginal(g, rng.uniform(0.6, 1.0, 300), 0.05)
+    # Plant a 10-bp deletion inside a 120-bp query around diagonal d0=80
+    q = np.concatenate([g[80:140], g[150:210]])
+    q[15] = (q[15] + 1) % 4
+    full = sw.sw_align(S, q, 8.0, 1.5)
+    banded = sw.sw_align_banded(S, q, 8.0, 1.5, d0=80, bw=24)
+    assert abs(banded[0] - full[0]) < 1e-3 and banded[1:] == full[1:]
+    # Also check random short matrices with wide band match sw_align identically
+    for seed in range(5):
+        S2, q2 = rand_case(np.random.default_rng(500 + seed), W=40, m=20)
+        f2 = sw.sw_align(S2, q2, 4.0, 1.0)
+        b2 = sw.sw_align_banded(S2, q2, 4.0, 1.0, d0=10, bw=40)
+        assert abs(b2[0] - f2[0]) < 1e-3 and b2[1:] == f2[1:]

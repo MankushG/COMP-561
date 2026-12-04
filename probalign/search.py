@@ -3,7 +3,7 @@ import numpy as np
 from numba import njit
 from .genome import revcomp
 from .evaluate import HIT_DTYPE
-from .sw import sw_align, dedupe, glocal_window
+from .sw import sw_align, sw_align_banded, dedupe, glocal_window, glocal_clip_window, glocal_clip1_window, glocal_burst_window
 from .index import lookup
 
 
@@ -94,7 +94,9 @@ class Searcher:
     For strand -1 hits, qstart/qend refer to the reverse-complemented query."""
 
     def __init__(self, S, index, go=8.0, ge=1.5, xdrop=12.0, t_ungapped=14.0, min_score=18.0,
-                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0, rescore_go=None, prune_frac=0.0):
+                 band=None, max_gapped=100, stats=None, rescore=None, rescore_top=10, margin_w=0.0, margin_cap=15.0,
+                 rescore_go=None, prune_frac=0.0, rescore_clip=None, rescore_go2=None, rescore_ge2=None, rescore_pad=8,
+                 rescore_one_sided=False, burst=None, use_banded=False):
         self.S, self.index = S, index
         self.go, self.ge, self.xdrop, self.t_ungapped = go, ge, xdrop, t_ungapped
         self.min_score, self.band, self.max_gapped, self.stats = min_score, band, max_gapped, stats
@@ -102,6 +104,13 @@ class Searcher:
         self.margin_w, self.margin_cap = margin_w, margin_cap
         self.prune_frac = prune_frac  # skip HSPs whose ungapped score < prune_frac * best gapped score so far
         self.rescore_go = go if rescore_go is None else rescore_go  # gap-open cost used by the glocal re-ranking
+        self.rescore_clip = rescore_clip  # optional flat penalty (bits) to soft-clip a query end during glocal re-ranking
+        self.rescore_go2 = rescore_go2    # optional second affine piece (concave gap penalty for long indels)
+        self.rescore_ge2 = rescore_ge2
+        self.rescore_pad = rescore_pad
+        self.rescore_one_sided = rescore_one_sided
+        self.burst = burst  # optional (S0, S1, conf, alpha) for Markov ancestral-error-burst glocal re-ranking
+        self.use_banded = use_banded
         self._diag = np.zeros(S.shape[0] + 4096, dtype=np.int32)
         self._touched = np.zeros(1 << 16, dtype=np.int64)
         self._out = np.zeros((1 << 14, 4), dtype=np.float64)
@@ -137,7 +146,10 @@ class Searcher:
             if any(min(h[1], g1) - max(h[0], g0) > 0.5 * (g1 - g0) and abs((h[0] - h[2]) - d) <= B for h in hits):
                 continue  # HSP already covered by a gapped alignment on a nearby diagonal
             a, b = max(0, d - B), min(L, d + m + B)
-            sc, w0, w1, q0, q1 = sw_align(S[a:b], q, self.go, self.ge)
+            if self.use_banded and m > 2 * B:
+                sc, w0, w1, q0, q1 = sw_align_banded(S[a:b], q, self.go, self.ge, d - a, B)
+            else:
+                sc, w0, w1, q0, q1 = sw_align(S[a:b], q, self.go, self.ge)
             info["gapped"] += 1
             if sc > best:
                 best = float(sc)
@@ -176,9 +188,20 @@ class Searcher:
             else:
                 rc = revcomp(q) if rc is None else rc
                 qq = rc
-            pad = m - (h["qend"] - h["qstart"]) + 8
+            pad = m - (h["qend"] - h["qstart"]) + self.rescore_pad
             a, b = max(0, h["gstart"] - pad), min(L, h["gend"] + pad)
-            h["score"] = glocal_window(self.S[a:b], qq, self.rescore_go, self.ge)
+            if self.burst is not None:
+                S0, S1, bconf, alpha = self.burst
+                clip = 1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip))
+                h["score"] = glocal_burst_window(S0[a:b], S1[a:b], bconf[a:b], qq, self.rescore_go, self.ge, alpha, clip)
+            elif self.rescore_clip is None and self.rescore_go2 is None:
+                h["score"] = glocal_window(self.S[a:b], qq, self.rescore_go, self.ge)
+            else:
+                clip = 1e15 if self.rescore_clip is None else (float(self.rescore_clip(m)) if callable(self.rescore_clip) else float(self.rescore_clip))
+                go2 = 1e15 if self.rescore_go2 is None else self.rescore_go2
+                ge2 = 1e15 if self.rescore_ge2 is None else self.rescore_ge2
+                fn = glocal_clip1_window if self.rescore_one_sided else glocal_clip_window
+                h["score"] = fn(self.S[a:b], qq, self.rescore_go, self.ge, clip, go2, ge2)
         order = np.argsort(-hits["score"], kind="stable")
         info["local_scores"] = info["local_scores"][: self.rescore_top][order]
         return hits[order]

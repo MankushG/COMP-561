@@ -1,0 +1,23 @@
+{
+ "orig": {
+  "train": "train1",
+  "queries_used": 700,
+  "pairs_used": 3449,
+  "mu_hat": 0.07256043489994989,
+  "alpha_hat": 0.007596646107644963
+ },
+ "real": {
+  "train": "train2",
+  "queries_used": 613,
+  "pairs_used": 2922,
+  "mu_hat": 0.0738567653513683,
+  "alpha_hat": 0.010165774309292991
+ },
+ "sim3": {
+  "train": "train3",
+  "queries_used": 648,
+  "pairs_used": 3264,
+  "mu_hat": 0.07496012759170653,
+  "alpha_hat": 0.6688144479314179
+ }
+}

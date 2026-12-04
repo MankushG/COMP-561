@@ -62,3 +62,18 @@ def test_null_features_and_adjustment():
     na = NullAdjusted(base, Sbar, Svar, coefs, np.array([30.0, 100.0]))
     hb, ha = base.search(q), na.search(q)
     assert np.isclose(ha["score"][0], hb["score"][0] - 3.0) and ha[0]["gstart"] == 7000 and na.predict(q) == 3.0
+    # Preserves ties and supports log-length interpolation across bins
+    coefs2 = np.zeros((2, 8))
+    coefs2[0, 0] = 2.0
+    coefs2[1, 0] = 6.0
+    na_i = NullAdjusted(base, Sbar, Svar, coefs2, np.array([25.0, 100.0]), interp=True)
+    assert np.isclose(na_i.predict(np.zeros(50, dtype=np.uint8)), 4.0)  # geometric midpoint of 25 and 100
+    assert np.allclose(na.search(q)["score"], hb["score"] - 3.0)
+    # Localized low-complexity features spot a 20-bp homopolymer patch inside a random 100-mer
+    from probalign.combine import null_features_lc
+    rng = np.random.default_rng(7)
+    r100 = rng.integers(0, 4, 100, dtype=np.uint8)
+    patch = r100.copy()
+    patch[40:60] = 0
+    f_r, f_p = null_features_lc(r100, Sbar, Svar), null_features_lc(patch, Sbar, Svar)
+    assert len(f_r) == 11 and f_p[8] == 0.0 and f_r[8] > 2.0 and f_p[9] > f_r[9] and f_p[10] > f_r[10]

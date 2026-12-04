@@ -4,21 +4,23 @@ import numpy as np
 import team_common as tc
 from common import load, make_searcher, SEEDINGS
 
-FINAL_NAME = "FINAL = v7 (no accepted change yet)"
+FINAL_NAME = "v9 (Bayesian clip + Markov burst + banded)"
 
 
 def FINAL(fam):
-    return tc.v7(fam)
+    return tc.v9(fam)
 
 
 def ablations():
     """Leave-one-out ablations of FINAL (name -> factory)."""
-    return {"FINAL - glocal re-rank (local scores)": lambda fam: tc.v7(fam, rescore=None),
-            "FINAL - composition-aware null": lambda fam: tc.v7(fam, nulladj=False),
-            "FINAL - uncertainty model (ML scores)": lambda fam: tc.v7(fam, scheme="ml"),
-            "FINAL - evolutionary model (Jukes-Cantor)": lambda fam: tc.v7(fam, scheme="marginal"),
-            "FINAL - short-query candidates": lambda fam: tc.v7(fam, short=False),
-            "FINAL - adaptive wildcard": lambda fam: tc.v7(fam, wildcard=False)}
+    return {"FINAL - Bayesian soft-clipping (pure glocal)": lambda fam: tc.v9(fam, clip=None),
+            "FINAL - Markov burst-error DP (indep. cols)": lambda fam: tc.v9(fam, burst_alpha=0.0),
+            "FINAL - glocal re-rank (local scores)": lambda fam: tc.v9(fam, rescore=None),
+            "FINAL - composition-aware null": lambda fam: tc.v9(fam, nulladj=False),
+            "FINAL - uncertainty model (ML scores)": lambda fam: tc.v9(fam, scheme="ml", burst_alpha=0.0),
+            "FINAL - evolutionary model (Jukes-Cantor)": lambda fam: tc.v9(fam, scheme="marginal"),
+            "FINAL - short-query candidates": lambda fam: tc.v9(fam, short=False),
+            "FINAL - adaptive wildcard": lambda fam: tc.v9(fam, wildcard=False)}
 
 
 def references():

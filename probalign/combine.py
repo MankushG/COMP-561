@@ -109,22 +109,60 @@ def null_features2(q, Sbar, Svar):
     return np.concatenate([f, p, f[2:7] ** 2, [f[2] * f[3], f[4] * f[6]]])
 
 
+def null_features_lc(q, Sbar, Svar, w=20):
+    """null_features plus localized low-complexity / repeat features:
+    minimum sliding-window dinucleotide entropy, log(longest homopolymer run), and 4-mer repeat fraction."""
+    f = null_features(q, Sbar, Svar)
+    m = len(q)
+    best_run = max(1.0, f[6] * m)
+    # 4-mer self-repetition fraction (captures tandem repeats like ATAT.., GATA..)
+    if m >= 4:
+        k4 = (q[:-3].astype(np.int64) << 6) | (q[1:-2].astype(np.int64) << 4) | (q[2:-1].astype(np.int64) << 2) | q[3:].astype(np.int64)
+        rep4 = 1.0 - np.count_nonzero(np.bincount(k4, minlength=256)) / (m - 3)
+    else:
+        rep4 = 0.0
+    # minimum window dinucleotide entropy (captures localized low-complexity patches in long queries)
+    if m <= w:
+        min_dent = f[5]
+    else:
+        di = q[:-1].astype(np.int64) * 4 + q[1:].astype(np.int64)
+        nw = w - 1
+        counts = np.bincount(di[:nw], minlength=16)
+        p = counts[counts > 0] / nw
+        min_dent = float(-(p * np.log2(p)).sum())
+        for i in range(nw, len(di)):
+            counts[di[i]] += 1
+            counts[di[i - nw]] -= 1
+            p = counts[counts > 0] / nw
+            e = float(-(p * np.log2(p)).sum())
+            if e < min_dent:
+                min_dent = e
+    return np.concatenate([f, [min_dent, np.log(best_run), rep4]])
+
+
 class NullAdjusted:
     """Subtract a per-query prediction of the chance-maximum score (a linear model per length bin fitted on null
-    queries) from the best hit's score, so that the threshold adapts to the query's composition."""
+    queries) from hit scores, so that the threshold adapts to the query's composition.
+    With interp=True, predictions are linearly interpolated in log(len(q)) across adjacent length bins."""
 
-    def __init__(self, base, Sbar, Svar, coefs, bins, feats=null_features):
+    def __init__(self, base, Sbar, Svar, coefs, bins, feats=null_features, interp=False):
         self.base, self.Sbar, self.Svar, self.coefs, self.bins, self.feats = base, Sbar, Svar, coefs, bins, feats
+        self.interp = interp
+        self._log_bins = np.log(np.asarray(bins, dtype=np.float64))
 
     def predict(self, q):
-        k = int(np.argmin(np.abs(np.log(self.bins) - np.log(len(q)))))
-        return float(self.feats(q, self.Sbar, self.Svar) @ self.coefs[k])
+        f = self.feats(q, self.Sbar, self.Svar)
+        lm = np.log(len(q))
+        if not self.interp or len(self.bins) == 1:
+            k = int(np.argmin(np.abs(self._log_bins - lm)))
+            return float(f @ self.coefs[k])
+        vals = self.coefs @ f
+        return float(np.interp(lm, self._log_bins, vals))
 
     def search(self, q):
         h = self.base.search(q)
         if len(h) == 0:
             return h
         h = h.copy()
-        h["score"][0] -= self.predict(q)
-        h["score"][1:] = -1e9  # only the best hit is on the adjusted scale
+        h["score"] -= self.predict(q)
         return h

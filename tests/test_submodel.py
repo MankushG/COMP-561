@@ -43,6 +43,9 @@ def test_cpg_boost_only_at_cpg_columns():
     other = [i for i in range(10) if i not in cpg]
     assert np.allclose(P0[other], P1[other]) and np.allclose(P1.sum(1), 1)
     assert P1[2, 3] > 4 * P0[2, 3] and P1[3, 0] > 4 * P0[3, 0] and P1[2, 1] < P0[2, 1]
+    # High mu + high CpG factor must stay a valid strictly positive probability distribution
+    P_hi = submodel.column_likelihood(s, c, submodel.k2p_matrix(0.4, 2.0), cpg_factor=6.0)
+    assert (P_hi > 0).all() and np.allclose(P_hi.sum(1), 1) and np.isfinite(submodel.pssm_evo(s, c, submodel.k2p_matrix(0.4, 2.0), 6.0)).all()
 
 
 def test_evolve_rates():

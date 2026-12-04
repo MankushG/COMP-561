@@ -35,7 +35,7 @@ PYTHONPATH=.. ../.env/bin/python n11_ablation.py   # component ablations
 PYTHONPATH=.. ../.env/bin/python n12_v7_checks.py  # ceiling, FPR, and timing checks
 ```
 
-To call the final aligner (`v7`) directly in Python:
+To call the final aligner (`v9`) directly in Python:
 
 ```python
 import sys
@@ -43,7 +43,9 @@ sys.path.insert(0, "scripts")
 import v6
 from probalign import genome
 
-aligner = v6.build("marginal", margin=0.0, prune=0.3)
+aligner = v6.build("marginal", margin=0.0, prune=0.3, clean=True,
+                   bins=v6.BINS_FULL, interp=True, drop_logm=True,
+                   clip=(12.0, 4.0), use_banded=True)
 q = genome.encode("ACGTACGTACGTACGTACGTACGTACGTAC")
 hits = aligner.search(q)
 ```

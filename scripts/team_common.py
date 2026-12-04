@@ -21,11 +21,20 @@ def evo3():
     return f"evo:kappa={round(d['kappa'], 2)},cpg={round(d['cpg_factor'], 2)}"
 
 
+def burst_alpha(fname):
+    f = RES / "team" / "burst_alpha.json"
+    if not f.exists():
+        return 0.0
+    d = json.loads(f.read_text())
+    a = float(d.get(fname, {}).get("alpha_hat", 0.0))
+    return round(a, 2) if a >= 0.05 else 0.0
+
+
 def families():
-    return {"orig": dict(name="orig", sets=("dev", "devval"), train="train1", scheme="marginal"),
-            "real": dict(name="real", sets=("dev2", "devval2"), train="train2", scheme=EVO2),
-            "sim3": dict(name="sim3", sets=("dev3", "devval3"), train="train3", scheme=evo3()),
-            "chim": dict(name="chim", sets=("devchim", "devvalchim"), train="trainchim", scheme="marginal")}
+    return {"orig": dict(name="orig", sets=("dev", "devval"), train="train1", scheme="marginal", burst_alpha=burst_alpha("orig")),
+            "real": dict(name="real", sets=("dev2", "devval2"), train="train2", scheme=EVO2, burst_alpha=burst_alpha("real")),
+            "sim3": dict(name="sim3", sets=("dev3", "devval3"), train="train3", scheme=evo3(), burst_alpha=burst_alpha("sim3")),
+            "chim": dict(name="chim", sets=("devchim", "devvalchim"), train="trainchim", scheme="marginal", burst_alpha=0.0)}
 
 
 @lru_cache(maxsize=None)
@@ -161,10 +170,35 @@ def breakdown(sens, s, by=("length", "mu")):
 
 # reference methods (clean versions)
 def v7(fam, **kw):
-    """Current baseline of the phase: v7-fast with the null model fitted on clean segments."""
+    """Previous baseline: v7-fast with the null model fitted on clean segments."""
     import v6
     a = dict(margin=0.0, prune=0.3, clean=True)
     a.update(kw)
+    scheme = a.pop("scheme", fam["scheme"])
+    return v6.build(scheme, **a).search
+
+
+def v8(fam, **kw):
+    """v7-fast + length-interpolated null fix (EXT-1) + flat soft-clipped glocal DP (clip=14, EXT-2)."""
+    import v6
+    a = dict(margin=0.0, prune=0.3, rescore="glocal", clean=True, bins=v6.BINS_FULL, interp=True, drop_logm=True, clip=14.0)
+    a.update(kw)
+    if a["rescore"] is None:
+        a["clip"] = None
+    scheme = a.pop("scheme", fam["scheme"])
+    return v6.build(scheme, **a).search
+
+
+def v9(fam, **kw):
+    """Final method: v7-fast + length-interpolated null (EXT-1) + Bayesian length-scaled soft-clipping C(m)=12+4*log2(m/50)
+    (EXT-5) + self-estimated 2-state Markov burst-error DP (EXT-6) + banded Gotoh (EXT-8)."""
+    import v6
+    a = dict(margin=0.0, prune=0.3, rescore="glocal", clean=True, bins=v6.BINS_FULL, interp=True, drop_logm=True,
+             clip=(12.0, 4.0), burst_alpha=fam.get("burst_alpha", 0.0), use_banded=True)
+    a.update(kw)
+    if a["rescore"] is None:
+        a["clip"] = None
+        a["burst_alpha"] = 0.0
     scheme = a.pop("scheme", fam["scheme"])
     return v6.build(scheme, **a).search
 

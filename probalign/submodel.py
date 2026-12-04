@@ -57,7 +57,8 @@ def column_likelihood(seq, conf, M, cpg_factor=1.0):
         cpg[1:] |= (seq[1:] == 2) & (seq[:-1] == 1)
         w = np.nonzero(cpg)[0]
         ts = TS[seq[w]]
-        boosted = np.minimum(Mb[w, ts] * cpg_factor, 0.9)
+        max_ts = np.minimum(0.9, Mb[w, seq[w]] + Mb[w, ts] - 1e-6)
+        boosted = np.minimum(Mb[w, ts] * cpg_factor, max_ts)
         Mb[w, seq[w]] -= boosted - Mb[w, ts]
         Mb[w, ts] = boosted
     tot = M.sum(0)[None, :] - M[seq]  # sum over the three other ancestral bases
@@ -67,3 +68,23 @@ def column_likelihood(seq, conf, M, cpg_factor=1.0):
 def pssm_evo(seq, conf, M, cpg_factor=1.0):
     """log2(P(y | column i) / 0.25) as float32 (bits)."""
     return np.log2(column_likelihood(seq, conf, M, cpg_factor) / 0.25).astype(np.float32)
+
+
+def split_pssms(seq, conf, M, cpg_factor=1.0):
+    """Return (S0, S1) float32[L, 4] bit-score matrices conditioned on the ancestral column being
+    correct (Z_i = 0: predicted base b_i) vs wrong (Z_i = 1: uniform over the 3 other bases).
+    Used by the Markov burst-error DP (glocal_burst_window)."""
+    L = len(seq)
+    Mb = M[seq].copy()
+    if cpg_factor != 1.0:
+        cpg = np.zeros(L, dtype=bool)
+        cpg[:-1] |= (seq[:-1] == 1) & (seq[1:] == 2)
+        cpg[1:] |= (seq[1:] == 2) & (seq[:-1] == 1)
+        w = np.nonzero(cpg)[0]
+        ts = TS[seq[w]]
+        max_ts = np.minimum(0.9, Mb[w, seq[w]] + Mb[w, ts] - 1e-6)
+        boosted = np.minimum(Mb[w, ts] * cpg_factor, max_ts)
+        Mb[w, seq[w]] -= boosted - Mb[w, ts]
+        Mb[w, ts] = boosted
+    P1 = (M.sum(0)[None, :] - M[seq]) / 3.0
+    return np.log2(Mb / 0.25).astype(np.float32), np.log2(P1 / 0.25).astype(np.float32)

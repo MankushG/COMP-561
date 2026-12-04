@@ -56,3 +56,25 @@ def test_qio_matches_frozen_loader(tmp_path):
             assert all((x == y).all() and y.base is None for x, y in zip(a[k], b[k]))
         elif k != "meta":
             assert (a[k] == b[k]).all()
+
+
+def test_v9_wiring():
+    import team_common as tc, final_method as fm
+    f_orig, f_sim3 = tc.families()["orig"], tc.families()["sim3"]
+    assert f_orig["burst_alpha"] == 0.0 and f_sim3["burst_alpha"] > 0.5
+    # Verify FINAL uses the cached length-interpolated null models + Bayesian clip + Markov burst DP + banded Gotoh
+    fn = fm.FINAL(f_orig)
+    na = fn.__self__
+    assert na.interp is True and len(na.bins) == 8
+    se50, se200 = na.base.pick(50), na.base.pick(200)
+    assert callable(se50.rescore_clip) and abs(se50.rescore_clip(50) - 12.0) < 1e-6 and abs(se200.rescore_clip(200) - 20.0) < 1e-6
+    assert se50.burst is None and se200.use_banded is True
+    fn3 = fm.FINAL(f_sim3)
+    assert fn3.__self__.base.pick(50).burst is not None and abs(fn3.__self__.base.pick(50).burst[3] - f_sim3["burst_alpha"]) < 1e-6
+    # Verify ablation wiring (nulladj=False avoids refitting uncached null models during unit tests)
+    se_noclip = tc.v9(f_orig, clip=None, nulladj=False).__self__
+    assert se_noclip.pick(50).rescore_clip is None
+    se_noburst = tc.v9(f_sim3, burst_alpha=0.0, nulladj=False).__self__
+    assert se_noburst.pick(50).burst is None
+    se_loc = tc.v9(f_sim3, rescore=None, nulladj=False).__self__
+    assert se_loc.pick(50).rescore is None and se_loc.pick(50).rescore_clip is None and se_loc.pick(50).burst is None

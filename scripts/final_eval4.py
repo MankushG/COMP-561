@@ -41,7 +41,9 @@ for name, (factory, batch) in METHODS.items():
     for f, fam in FAMS.items():
         if "evolutionary" in name and fam["scheme"] == "marginal":
             continue  # ablation undefined for JC families
-        nk = "blast" if batch else None
+        if "Markov burst" in name and fam.get("burst_alpha", 0.0) == 0.0:
+            continue  # ablation undefined when alpha_hat == 0
+        nk = "blast" if batch else ("fixed" if any(k in name for k in ("uncertainty", "v3", "control")) else None)
         Ls, th, runner = tc.calibrate(name, factory, fam, owner="final4_dry" if dry else "final4", batch=batch, null_key=nk)
         runner = runner or tc._runner(factory, fam, batch)
         qs = sets[f]
