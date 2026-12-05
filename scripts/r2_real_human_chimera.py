@@ -56,7 +56,7 @@ def get_syntenic_anchors(seq, hseq_str):
     return syn
 
 
-def junction_query_set():
+def junction_query_set(min_ancestor=300000, max_ancestor=None):
     seq, conf = load()
     L_anc = len(seq)
     hdata = json.loads((ROOT / "data" / "real_chr22" / "hg19_chr22.json").read_text())
@@ -65,16 +65,15 @@ def junction_query_set():
     syn = get_syntenic_anchors(seq, hseq_str)
     print(f"Syntenic anchors: {len(syn)}", flush=True)
 
-    # 1. Find real primate-specific insertion junctions in the held-out half (anc >= 300 kb)
+    # Find insertion junctions in the selected ancestral coordinate range.
     # Use the same real-human parameters estimated on anc < 300 kb in R1 (mu=0.0843, kappa=3.13, cpg=2.30)
     S_ref = model.pssm_marginal(seq, conf, 0.1)
     rng = np.random.default_rng(20261205)
-    SPLIT = 300000
     junctions = []
     for a, b in zip(syn[:-1], syn[1:]):
         p1, g01, g11, q01, q11, _ = a
         p2, g02, g12, q02, q12, _ = b
-        if g11 < SPLIT:
+        if g11 < min_ancestor or (max_ancestor is not None and max(g11, g02) + 120 >= max_ancestor):
             continue
         h_end = p1 + q11
         h_start = p2 + q02
@@ -115,7 +114,7 @@ def junction_query_set():
         if not dedup or j[1] - dedup[-1][1] >= 50 or j[0] != dedup[-1][0]:
             dedup.append(j)
     junctions = dedup
-    print(f"Found {len(junctions)} clean primate-specific insertion junctions in anc >= 300 kb "
+    print(f"Found {len(junctions)} clean primate-specific insertion junctions in the selected ancestral region "
           f"(median ins len = {np.median([x[3] for x in junctions]):.0f} bp)", flush=True)
 
     # Extract real contiguous human chimeric queries across each junction

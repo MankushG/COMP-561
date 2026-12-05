@@ -1324,3 +1324,18 @@ Saved pilot outputs include the human comparison and both flank constructions. F
 ## Clean-clone reproduction of frozen v9 (2026-12-04)
 
 Cloned branch `maaluv-work` at `2f379af` from GitHub on the same Mac and created both Conda environments from the README. The fresh installation used Python 3.12.16, NumPy 2.5.5, Numba 0.68.1, SciPy 1.18.1 and BLAST 2.17.0+. All 106 tests passed. Using the committed calibration files, the human benchmark regenerated all four per-query CSVs byte for byte, including 2,136/2,204 intact and 326.5/808 junction placement credits for v9 at its original thresholds. Repeating timing seed 5613213 reproduced all 1,000 accepted hit sets and every non-timing field. Median latency went from 15.29 to 13.02 ms (14.8% lower) with the 50-base sim3 fast path. This check covered the pushed v9 implementation and its benchmarks; the speech pilot was developed subsequently. [Setup](../README.md) · [Reference timing records](../results/team/postfreeze_sim3/timing_5613213.csv)
+
+## Reranking and end-view search on chr22
+
+Ran `PYTHONPATH=.:scripts .env/bin/python scripts/pilot_rank_fusion.py` and the same command with `--other-region`. Both variants retain the frozen human v9 accept/reject decision. Fusion ranks accepted candidates by the mean of their v9 and first-order filler scores when the winning local alignment spans less than 80% of the query. An ablation applied fusion to every accepted query. The vision-inspired variant searches the first and last 32 bases of a partially covered query of at least 80 bases, switching to a unique crop hit only if its length-adjusted margin exceeds the full-query margin by more than one bit.
+
+| Query set | Queries | Frozen v9 credit | Partial-only fusion | End crops |
+|---|---:|---:|---:|---:|
+| Human intact, original region | 2,204 | 2,136 | 2,136 | 2,136 |
+| Human junction, original region | 808 | 326.5 | 335.5 | 327.5 |
+| Human intact, parameter-estimation region | 2,221 | 2,160 | 2,160 | 2,160 |
+| Human junction, parameter-estimation region | 1,092 | 469.5 | 481.5 | 475.5 |
+| Fresh simulated intact, seed 5613251 | 1,600 | 1,555 | 1,555 | 1,555 |
+| Fresh simulated partial, uniform flanks | 1,600 | 1,548⅚ | 1,548⅚ | 1,548⅚ |
+
+Fusion gained credit on 13 junction queries and lost credit on four in the original region. In the other region it gained on 16 and lost on four. Paired 95% bootstrap intervals resampling insertion events were +0.12 to +2.18 percentage points (129 events) and +0.28 to +1.94 (170 events). Applying fusion to every accepted query gave the same per-query placement credits in these tests. The unchanged reporting gate implies identical query-level null false-hit rates by construction. The original human set motivated the design, and the second region contributed parameter estimates. These are different events on one chromosome. The simulation showed no placement-credit changes. The prototype incurs additional scoring work; production latency has not been measured. [Original-region and simulated results](../results/team/rank_fusion/summary.json) · [Other chr22 region](../results/team/rank_fusion/other_region/summary.json)
