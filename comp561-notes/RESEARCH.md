@@ -109,3 +109,9 @@ before this phase; they were not used for any decision below.
 | N4 | Variation-graph baseline with an off-the-shelf graph aligner | pangenomics; follow-up item 3 | baseline, not a method | tested (G1) |
 | N5 | Confidence re-calibration: fit a monotone map c → true accuracy from aligned queries (the stated confidences may be mis-calibrated in real data) | E6 robustness result (gain grows when confidences are over-stated) | not searched | to test on mis-calibrated queries |
 | N6 | X-drop / banded gapped stage for speed (secondary score) | BLAST | standard | untried |
+
+## A filler model from speech keyword spotting
+
+A keyword spotter must locate a short stretch of target speech inside a longer utterance. A filler model assigns likelihood to the surrounding speech. At an insertion junction, the analogous target is the ancestral segment within a longer human query. The pilot compared the evidence for matching each query base against its probability under a first-order DNA background. Specifically, it added log₂[0.25 / P(current base | previous base)] to each aligned column’s v9 score, using the marginal base frequency at the start of the oriented query. Predictable transitions then contribute less evidence for homology. Candidate generation, gap costs and end-clipping penalties came from v9. [Speech keyword-spotting source](https://www.isca-archive.org/interspeech_2005/szoke05_interspeech.pdf) · [Pilot implementation](../scripts/pilot_speech_background.py)
+
+At equal observed reversed-control false hits, the fitted background gained 16 real junction credits over v9 and lost 45 intact credits. The experiment establishes a tradeoff on these queries. The mechanism behind individual gains, and transfer to a different chromosome, remain open. [Pilot results](../results/team/diag/pilot_speech_background.json)

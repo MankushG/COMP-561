@@ -709,3 +709,18 @@ Use v9 on a query: `import team_common as tc; search = tc.v9(tc.families()["orig
   maximum.
 - **Original / realistic simulator:** uniform substitutions (`simulate.py`) vs Kimura + CpG (`simulate2.py`).
 - **dev / validation / held-out:** working set (1,920), fresh-seed check set (4,800), one-shot final set (12,800).
+
+### Discussion evidence from the completed comparisons
+
+The human junction benchmark has 808 queries from 202 junctions. Use the following table when discussing the speech transfer. The comparison fixes the observed reversed-control count at 46/3,012, so v9 uses a tighter threshold than in the primary R1/R2 results.
+
+| Human chr22 outcome | v9 at matched threshold | Selective X10 | Speech-inspired background |
+|---|---:|---:|---:|
+| Junction placement credit / 808 | 323.5 | 317.5 | 339.5 |
+| Intact placement credit / 2,204 | 2,106 | 2,136 | 2,061 |
+| Reversed false hits / 3,012 | 46 | 46 | 46 |
+| Shuffled false hits / 3,012 | 5 | 39 | 22 |
+
+The speech-inspired model gained 1.98 percentage points of junction credit and lost 2.04 points on intact queries versus matched v9. On fresh simulated queries with fixed human thresholds, the corresponding differences were +2.5/800 with uniform flanks and −5/800 on intact queries. With a genuine second genomic locus as the flank, both methods recovered the designated core only 4/800 times. Present the human comparison as exploratory: thresholds were matched on the observed reversed controls, and the pilot reused the human benchmark that motivated it. [Human comparison](../results/team/diag/pilot_speech_background.json) · [Simulation](../results/team/diag/pilot_speech_uniform.json) · [Two-locus stress test](../results/team/diag/pilot_speech_confirmation.json)
+
+For reproducibility, cite commit `2f379af`: 106 tests passed in a fresh environment, and the human benchmark regenerated four identical CSVs using committed calibration. For runtime, the clean clone reproduced a 14.8% median latency reduction on the same Mac and the same 1,000 50-base sim3 queries. [Experiment log](EXPERIMENTS.md)

@@ -1,0 +1,15 @@
+{
+  "v9": {
+    "partial": 767.5,
+    "intact": 764.0,
+    "reversed": 8.0,
+    "shuffled": 6.0
+  },
+  "filler": {
+    "partial": 770.0,
+    "intact": 759.0,
+    "reversed": 7.0,
+    "shuffled": 7.0
+  },
+  "n_per_group": 800
+}

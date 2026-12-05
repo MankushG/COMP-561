@@ -248,3 +248,10 @@ simulator, partly homologous queries, timing. `heldout3/` is spent; the design i
 - Bug fixed: R3's autocorrelation skipped the last gap-free run of each anchor. Re-run: uncertain-site lag-1..5 r = +0.063..+0.090.
 - X10 FPR re-measured and saved (`results/team/diag/a1_x10_fpr.json`): reversed-null FPR cut is 23–28% (3.02–3.38% -> 2.32–2.42%), not ~30%.
 - U1 is not a valid bound for v9 either (v9 exceeds it at 30 bp, mu >= 0.05); figures relabelled, the X12 panel removed (A1 items 11).
+
+## Follow-up decisions and verification · 2026-12-04
+
+- **Retain frozen v9 as the primary method.** Selective clipping reduced false hits on reversed human controls from 100 to 46 out of 3,012. It preserved intact credit but lost nine net junction credits. Seven of the twelve losses fell below the reporting threshold. Five still produced a passing hit, and three other queries gained credit.
+- **Joint burst + Forward scoring did not sustain its initial sensitivity gain.** At 29 reversed-control false hits per 3,000 for each method, joint scoring gained 16 difficult placements on the first draw and lost six on confirmation. [Confirmation](../results/team/postfreeze_sim3/confirmation/sensitivity.json)
+- **The speech-inspired background favored junctions.** At 46 reversed-control false hits, it gained 16 junction credits and lost 45 intact credits versus matched v9. The gain on simulated uniform-flank queries was 2.5 credits out of 800. [Human comparison](../results/team/diag/pilot_speech_background.json) · [Simulated comparison](../results/team/diag/pilot_speech_uniform.json)
+- **The optional fast path and original human results reproduced in a clean clone.** All 106 tests passed, all four human CSVs matched byte for byte, and the 50-base sim3 optimization reduced median latency by 14.8% with identical accepted hits on 1,000 queries. [Experiment log](EXPERIMENTS.md)

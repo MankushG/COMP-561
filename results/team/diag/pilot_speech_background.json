@@ -1,0 +1,28 @@
+{
+  "reversed": {
+    "filler": 46.0,
+    "selective": 46.0,
+    "n": 3012,
+    "v9": 46.0
+  },
+  "shuffled": {
+    "filler": 22.0,
+    "selective": 39.0,
+    "n": 3012,
+    "v9": 5.0
+  },
+  "intact": {
+    "filler": 2061.0,
+    "selective": 2136.0,
+    "n": 2204,
+    "v9": 2106.0
+  },
+  "junction": {
+    "filler": 339.5,
+    "selective": 317.5,
+    "n": 808,
+    "v9": 323.5
+  },
+  "margin_cutoff": 3.0106322764799387,
+  "v9_margin_cutoff": 2.3914029532978276
+}
