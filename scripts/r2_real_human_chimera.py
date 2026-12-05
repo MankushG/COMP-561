@@ -56,7 +56,7 @@ def get_syntenic_anchors(seq, hseq_str):
     return syn
 
 
-def junction_query_set(min_ancestor=300000, max_ancestor=None):
+def junction_query_set(min_ancestor=300000, max_ancestor=None, configs=None):
     seq, conf = load()
     L_anc = len(seq)
     hdata = json.loads((ROOT / "data" / "real_chr22" / "hg19_chr22.json").read_text())
@@ -119,7 +119,8 @@ def junction_query_set(min_ancestor=300000, max_ancestor=None):
 
     # Extract real contiguous human chimeric queries across each junction
     # Conditions: (core_bp, flank_bp) -> flank_frac = flank / (core + flank)
-    configs = [(50, 50), (40, 60), (40, 100), (60, 100)]
+    if configs is None:
+        configs = [(50, 50), (40, 60), (40, 100), (60, 100)]
     P = {k: [] for k in ("queries", "start", "end", "strand", "length", "core", "flank", "event", "junction")}
     for side, jh, ja, h_gap, a_gap, event in junctions:
         for core, flank in configs:

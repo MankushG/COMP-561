@@ -55,10 +55,11 @@ def build():
     return score
 
 
-def fresh_draw():
+def fresh_draw(seed=5613251, iv=None):
     seq, conf = tc.load()
-    iv = [(max(a,300000), b) for a,b in tc.allowed_intervals() if b > 300000]
-    rng = np.random.default_rng(5613251)
+    if iv is None:
+        iv = [(max(a,300000), b) for a,b in tc.allowed_intervals() if b > 300000]
+    rng = np.random.default_rng(seed)
     datasets = {}
     for kind in ("sim_intact", "sim_partial"):
         qs, truths = [], []

@@ -68,3 +68,17 @@ For the frozen sim3 configuration, `team_common.v9(team_common.families()["sim3"
 enables probability-domain burst rescoring on 50-base queries. The option precomputes
 two float64 odds tables (about 37 MiB for this reference). Other query lengths use the
 standard scorer. Candidate scores can differ slightly from the log-domain approximation.
+
+For accepted placements on the calibrated human chr22 benchmark, construct
+`place = team_common.v9_human_placements()` once and call `place(q)` on each
+encoded query. It returns all tied top hits, or an empty hit array. Frozen v9
+sets the acceptance threshold; partially covered winners trigger fusion on the
+existing candidate windows. Use `method="v9"` for v9-only placement. The
+returned fusion score ranks loci within an accepted query.
+
+Use `team_common.v9_human_placements(method="junction")` for the experimental
+mixed-domain junction ranker. Its saved coefficients combine alignment evidence
+with reference confidence and 11-mer abundance around each competing locus.
+It uses the same v9 reporting gate. See the
+[paired evaluation](results/team/junction_ranker/summary.json) for intact,
+junction and simulated performance before choosing a mode.

@@ -1,0 +1,18 @@
+{
+  "v9_bits": 0.035437963662404766,
+  "filler_bits": 0.045531855445305115,
+  "local_bits_per_base": 1.8623033203602748,
+  "query_coverage": -1.9163424630106396,
+  "distance_to_query_end": -7.381716586753769,
+  "ancestral_confidence": 22.74245980059816,
+  "core_copy_number": -1.2676926449306436,
+  "flanking_copy_number": -0.8599612207982703,
+  "end_novelty_x_v9_bits": 0.042899042489722386,
+  "end_novelty_x_filler_bits": 0.055648094547879,
+  "end_novelty_x_local_bits_per_base": -3.6130204367405496,
+  "end_novelty_x_query_coverage": 2.4874484633207388,
+  "end_novelty_x_distance_to_query_end": -7.961226839873665,
+  "end_novelty_x_ancestral_confidence": -7.3551920325321385,
+  "end_novelty_x_core_copy_number": -0.3956247370497332,
+  "end_novelty_x_flanking_copy_number": 0.09819658481425299
+}

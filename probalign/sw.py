@@ -82,159 +82,78 @@ def sw_scan_batch(S, qcat, off, go, ge, thr, cap):
 
 
 @njit(cache=True)
-def sw_align(S, q, go, ge):
-    """Full local alignment with traceback inside window S (W x 4).
-    Returns (score, gstart, gend, qstart, qend), half-open, window coordinates."""
-    W, m = S.shape[0], len(q)
-    H = np.zeros((W + 1, m + 1), dtype=np.float32)
-    E = np.full((W + 1, m + 1), NEG, dtype=np.float32)
-    F = np.full((W + 1, m + 1), NEG, dtype=np.float32)
-    pH = np.zeros((W + 1, m + 1), dtype=np.uint8)  # 0 stop, 1 diag, 2 E, 3 F
-    pE = np.zeros((W + 1, m + 1), dtype=np.uint8)  # 1 = extend
-    pF = np.zeros((W + 1, m + 1), dtype=np.uint8)
-    goe = np.float32(go + ge)
-    ge = np.float32(ge)
-    best = np.float32(0.0)
-    bi = 0
-    bj = 0
-    for i in range(1, W + 1):
-        for j in range(1, m + 1):
-            a = H[i - 1, j] - goe
-            b = E[i - 1, j] - ge
-            if b > a:
-                E[i, j] = b
-                pE[i, j] = 1
-            else:
-                E[i, j] = a
-            a = H[i, j - 1] - goe
-            b = F[i, j - 1] - ge
-            if b > a:
-                F[i, j] = b
-                pF[i, j] = 1
-            else:
-                F[i, j] = a
-            h = H[i - 1, j - 1] + S[i - 1, q[j - 1]]
-            p = 1
-            if E[i, j] > h:
-                h = E[i, j]
-                p = 2
-            if F[i, j] > h:
-                h = F[i, j]
-                p = 3
+def _local_trace(S, q, go, ge, diagonal, width):
+    """Affine local DP with rolling scores and one traceback byte per visited cell."""
+    n, m = len(S), len(q)
+    stride = m if width < 0 else min(m, 2 * width + 1)
+    trace = np.empty((n, stride), dtype=np.uint8)
+    scores = np.zeros(m + 1, dtype=np.float32)
+    vertical = np.full(m + 1, NEG, dtype=np.float32)
+    opening, extension = np.float32(go + ge), np.float32(ge)
+    best = np.float32(0)
+    end_i, end_j = 0, 0
+    for i in range(1, n + 1):
+        lo = 1 if width < 0 else max(1, i - diagonal - width)
+        hi = m if width < 0 else min(m, i - diagonal + width)
+        if hi < lo:
+            continue
+        diag = scores[lo - 1]
+        left = np.float32(0)
+        horizontal = NEG
+        for j in range(lo, hi + 1):
+            up = scores[j]
+            open_v, extend_v = up - opening, vertical[j] - extension
+            open_h, extend_h = left - opening, horizontal - extension
+            v = max(open_v, extend_v)
+            horizontal = max(open_h, extend_h)
+            h = diag + S[i - 1, q[j - 1]]
+            direction = 1
+            if v > h:
+                h, direction = v, 2
+            if horizontal > h:
+                h, direction = horizontal, 3
             if h <= 0:
-                h = np.float32(0.0)
-                p = 0
-            H[i, j] = h
-            pH[i, j] = p
+                h, direction = np.float32(0), 0
+            trace[i - 1, j - lo] = direction | (int(extend_v > open_v) << 2) | (int(extend_h > open_h) << 3)
+            scores[j], vertical[j] = h, v
+            diag, left = up, h
             if h > best:
-                best = h
-                bi = i
-                bj = j
-    i, j, state = bi, bj, 0
+                best, end_i, end_j = h, i, j
+
+    i, j, state = end_i, end_j, 0
     while i > 0 and j > 0:
+        lo = 1 if width < 0 else max(1, i - diagonal - width)
+        if j < lo or (width >= 0 and j > i - diagonal + width):
+            break
+        flags = trace[i - 1, j - lo]
         if state == 0:
-            p = pH[i, j]
-            if p == 0:
+            step = flags & 3
+            if step == 0:
                 break
-            if p == 1:
+            if step == 1:
                 i -= 1
                 j -= 1
             else:
-                state = p - 1  # 1 = in E, 2 = in F
-        elif state == 1:
-            if pE[i, j] == 0:
-                state = 0
+                state = step
+        elif state == 2:
+            state = 2 if flags & 4 else 0
             i -= 1
         else:
-            if pF[i, j] == 0:
-                state = 0
+            state = 3 if flags & 8 else 0
             j -= 1
-    return best, i, bi, j, bj
+    return best, i, end_i, j, end_j
+
+
+@njit(cache=True)
+def sw_align(S, q, go, ge):
+    """Return the best local score and half-open reference and query coordinates."""
+    return _local_trace(S, q, go, ge, 0, -1)
 
 
 @njit(cache=True)
 def sw_align_banded(S, q, go, ge, d0, bw):
-    """Diagonal-banded local Gotoh alignment around diagonal d0 = g - q with half-width bw.
-    Exact for any optimal local alignment whose cells satisfy |(i - j) - d0| <= bw;
-    uses compact O(W * bw) memory for speed on longer queries."""
-    W, m = S.shape[0], len(q)
-    B = 2 * bw + 3  # index k = (j - (i - d0)) + bw + 1 in [1 .. 2*bw + 1]; 0 and B-1 are sentinels
-    H = np.zeros((W + 1, B), dtype=np.float32)
-    E = np.full((W + 1, B), NEG, dtype=np.float32)
-    F = np.full((W + 1, B), NEG, dtype=np.float32)
-    pH = np.zeros((W + 1, B), dtype=np.uint8)
-    pE = np.zeros((W + 1, B), dtype=np.uint8)
-    pF = np.zeros((W + 1, B), dtype=np.uint8)
-    goe = np.float32(go + ge)
-    gef = np.float32(ge)
-    best = np.float32(0.0)
-    bi = 0
-    bj = 0
-    for i in range(1, W + 1):
-        jlo = i - d0 - bw
-        if jlo < 1:
-            jlo = 1
-        jhi = i - d0 + bw
-        if jhi > m:
-            jhi = m
-        for j in range(jlo, jhi + 1):
-            k = j - (i - d0) + bw + 1
-            # Up cell (i-1, j) has offset k + 1 in row i-1; Left cell (i, j-1) has offset k - 1 in row i;
-            # Diag cell (i-1, j-1) has offset k in row i-1.
-            a = H[i - 1, k + 1] - goe
-            b = E[i - 1, k + 1] - gef
-            if b > a:
-                E[i, k] = b
-                pE[i, k] = 1
-            else:
-                E[i, k] = a
-            a = H[i, k - 1] - goe
-            b = F[i, k - 1] - gef
-            if b > a:
-                F[i, k] = b
-                pF[i, k] = 1
-            else:
-                F[i, k] = a
-            h = H[i - 1, k] + S[i - 1, q[j - 1]]
-            p = 1
-            if E[i, k] > h:
-                h = E[i, k]
-                p = 2
-            if F[i, k] > h:
-                h = F[i, k]
-                p = 3
-            if h <= 0:
-                h = np.float32(0.0)
-                p = 0
-            H[i, k] = h
-            pH[i, k] = p
-            if h > best:
-                best = h
-                bi = i
-                bj = j
-    i, j, state = bi, bj, 0
-    while i > 0 and j > 0:
-        k = j - (i - d0) + bw + 1
-        if k <= 0 or k >= B - 1:
-            break
-        if state == 0:
-            p = pH[i, k]
-            if p == 0:
-                break
-            if p == 1:
-                i -= 1
-                j -= 1
-            else:
-                state = p - 1
-        elif state == 1:
-            if pE[i, k] == 0:
-                state = 0
-            i -= 1
-        else:
-            if pF[i, k] == 0:
-                state = 0
-            j -= 1
-    return best, i, bi, j, bj
+    """Local alignment restricted to cells with |(i - j) - d0| <= bw."""
+    return _local_trace(S, q, go, ge, d0, bw)
 
 
 @njit(cache=True)

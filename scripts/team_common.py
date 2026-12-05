@@ -211,5 +211,41 @@ def v9(fam, *, fast_sim3=False, **kw):
     return model.search
 
 
+def v9_human_placements(method="fusion"):
+    """Return all top placements of accepted queries using the chr22 human calibration."""
+    if method == "junction":
+        from junction_ranker import placement_search
+        return placement_search()
+    if method not in ("v9", "fusion"):
+        raise ValueError("method must be v9, fusion, or junction")
+    from pilot_speech_background import background_correction, filler_candidate_scores, human_family
+
+    family = human_family()
+    model = v9(family).__self__
+    lengths, thresholds, _ = calibrate("v9 (real-estimated)", v9, family, owner="real_human")
+    if method == "fusion":
+        filler_scores = np.tile(model.base.pick(50).S, (1, 5)) + background_correction()
+
+    def place(q):
+        q = np.ascontiguousarray(q, dtype=np.uint8)
+        engine = model.base.pick(len(q))
+        hits = engine.search(q)
+        if not len(hits):
+            return hits
+        adjustment = model.predict(q)
+        hits["score"] -= adjustment
+        best = hits["score"].max()
+        if best <= metric.threshold_for(len(q), lengths, thresholds):
+            return hits[:0]
+        top = hits[hits["score"] >= best - 1e-9]
+        if method == "v9" or np.max(top["qend"] - top["qstart"]) >= .8 * len(q):
+            return top
+        peer = filler_candidate_scores(q, hits, engine, filler_scores, adjustment)
+        hits["score"] = .5 * (hits["score"] + peer)
+        return hits[hits["score"] >= hits["score"].max() - 1e-9]
+
+    return place
+
+
 def load_result(name, s, owner="lead"):
     return np.load(RES / "team" / owner / f"{_tag(name)}__{s}.npz")["sens"]

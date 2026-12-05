@@ -39,25 +39,30 @@ def human_family():
     return dict(scheme=scheme, burst_alpha=0.0)
 
 
+def filler_candidate_scores(q, hits, engine, scores, adjustment):
+    """Score the supplied candidate windows in their input order."""
+    forward, reverse = context_codes(q), context_codes(genome.revcomp(q))
+    result = np.empty(len(hits))
+    clip = engine.rescore_clip(len(q))
+    for i, h in enumerate(hits):
+        pad = len(q) - h["qend"] + h["qstart"] + engine.rescore_pad
+        window = scores[max(0, h["gstart"] - pad):min(len(scores), h["gend"] + pad)]
+        codes = forward if h["strand"] == 1 else reverse
+        result[i] = sw.glocal_clip_window(window, codes, engine.rescore_go, engine.ge, clip) - adjustment
+    return result
+
+
 def filler_search(family):
     model = tc.v9(family).__self__
     base = model.base
     scores = np.tile(base.pick(50).S, (1, 5)) + background_correction()
-    # Use the identical local candidates that v9 sends to glocal rescoring.
     for _, searcher in base.table:
         searcher.rescore = None
 
     def search(q):
         engine = base.pick(len(q))
         hits = engine.search(q)[:engine.rescore_top].copy()
-        forward, reverse = context_codes(q), context_codes(genome.revcomp(q))
-        adjustment = model.predict(q)
-        for h in hits:
-            pad = len(q) - h["qend"] + h["qstart"] + engine.rescore_pad
-            window = scores[max(0, h["gstart"]-pad):min(len(scores), h["gend"]+pad)]
-            codes = forward if h["strand"] == 1 else reverse
-            h["score"] = sw.glocal_clip_window(window, codes, engine.rescore_go,
-                                               engine.ge, engine.rescore_clip(len(q))) - adjustment
+        hits["score"] = filler_candidate_scores(q, hits, engine, scores, model.predict(q))
         return hits
 
     return search

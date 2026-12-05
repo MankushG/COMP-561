@@ -308,3 +308,15 @@ def test_sw_align_banded_matches_full_sw():
         f2 = sw.sw_align(S2, q2, 4.0, 1.0)
         b2 = sw.sw_align_banded(S2, q2, 4.0, 1.0, d0=10, bw=40)
         assert abs(b2[0] - f2[0]) < 1e-3 and b2[1:] == f2[1:]
+
+
+def test_compact_trace_at_band_boundary():
+    # A planted insertion requires horizontal traceback across multiple cells.
+    reference = genome.encode("ACGTAGCTAGCATGCA")
+    query = genome.encode("ACGTAGCTCCCAGCATGCA")
+    scores = np.full((len(reference), 4), -6, dtype=np.float32)
+    scores[np.arange(len(reference)), reference] = 3
+    expected = (len(reference) * 3 - 2 - 3, 0, len(reference), 0, len(query))
+    assert sw.sw_align(scores, query, 2., 1.) == expected
+    assert sw.sw_align_banded(scores, query, 2., 1., -1, 2) == expected
+    assert sw.sw_align_banded(scores, query, 2., 1., 100, 0) == (0., 0, 0, 0, 0)

@@ -1,0 +1,10 @@
+{
+  "v9_bits": 0.04361868948133446,
+  "filler_bits": 0.04831479428346548,
+  "local_bits_per_base": 0.983899918528855,
+  "query_coverage": 0.3464672214511547,
+  "distance_to_query_end": -11.88037755989121,
+  "ancestral_confidence": 17.11892944369149,
+  "core_copy_number": -1.4797971206065332,
+  "flanking_copy_number": -1.0747364118881793
+}
