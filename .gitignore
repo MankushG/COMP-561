@@ -9,3 +9,4 @@ results/blastdb/
 results/graph/
 team/queue/
 results/team/*/*.pkl
+/log.md
