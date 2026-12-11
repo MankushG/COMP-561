@@ -1,0 +1,17 @@
+a_nonull orig dev n=1653 3.2 ms/q -> a_nonull__dev.npz
+a_nonull orig devval n=4215 3.7 ms/q -> a_nonull__devval.npz
+a_nonull orig nullc n=9000 6.4 ms/q -> a_nonull__nullc__1d0580.npz
+a_nonull orig nullval n=6000 7.5 ms/q -> a_nonull__nullval__1d0580.npz
+a_nonull orig nullrev n=6000 7.2 ms/q -> a_nonull__nullrev__1d0580.npz
+a_nonull real dev2 n=1705 3.9 ms/q -> a_nonull__dev2.npz
+a_nonull real devval2 n=4194 3.8 ms/q -> a_nonull__devval2.npz
+a_nonull real nullc n=9000 5.9 ms/q -> a_nonull__nullc__5bf03f.npz
+a_nonull real nullval n=6000 7.5 ms/q -> a_nonull__nullval__5bf03f.npz
+a_nonull real nullrev n=6000 6.5 ms/q -> a_nonull__nullrev__5bf03f.npz
+a_nonull sim3 dev3 n=1920 8.8 ms/q -> a_nonull__dev3.npz
+a_nonull sim3 devval3 n=4800 7.6 ms/q -> a_nonull__devval3.npz
+a_nonull sim3 nullc n=9000 11.0 ms/q -> a_nonull__nullc__8ccf95.npz
+a_nonull sim3 nullval n=6000 10.7 ms/q -> a_nonull__nullval__8ccf95.npz
+a_nonull sim3 nullrev n=6000 12.6 ms/q -> a_nonull__nullrev__8ccf95.npz
+a_nonull chim devchim n=1600 5.4 ms/q -> a_nonull__devchim.npz
+a_nonull chim devvalchim n=3200 4.6 ms/q -> a_nonull__devvalchim.npz

@@ -13,7 +13,8 @@ TARGETS = (0.001, 0.0025, 0.005, 0.01, 0.02, 0.05)
 BLOCK = 3000
 MKEY = {"v9": lambda f: f"{f['scheme']}|ba={f['burst_alpha']}", "v7": lambda f: f["scheme"],
         "control": lambda f: "fixed", "blast": lambda f: "blast",
-        **{n: (lambda f, n=n: n) for n in ("bt2_vsl", "bt2_vsl_l10", "bt2_s1")}}
+        **{n: (lambda f, n=n: n) for n in ("bt2_vsl", "bt2_vsl_l10", "bt2_s1")},
+        **{n: (lambda f: f"{f['scheme']}|ba={f['burst_alpha']}") for n in ("a_noclip", "a_noburst", "a_local", "a_nonull", "a_ml", "a_jc")}}
 
 
 def load(method, fam, s):

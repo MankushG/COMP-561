@@ -1,0 +1,36 @@
+Real human chr22 slice: hg19:42,000,000..43,100,000 (len=1,100,000)
+Syntenic 400-bp anchors: 1167 / 2749 windows (anc span 0..604,032 / 604,466)
+Real human queries extracted: est=2221 (anc<300kb), eval=2204 (anc>=300kb)
+  eval L= 30bp: n=520
+  eval L= 50bp: n=543
+  eval L=100bp: n=563
+  eval L=200bp: n=578
+r1 v9 (real-estimated) 0.9691 matches saved
+r1 v9 - evolutionary (JC) 0.9596 matches saved
+r1 v9 - uncertainty (ML) 0.9471 matches saved
+r1 v9 - glocal (local) 0.9415 matches saved
+r1 v7 (real-estimated) 0.9673 matches saved
+r1 control (ML k=7 local) 0.9006 matches saved
+r1 NCBI blastn word 7 0.8956 matches saved
+r1 v9 vs v9 - evolutionary (JC) {'est_pts': 0.9528130671506263, 'ci': [0.5636316788185058, 1.3889044524129686], 'p_boot': 0.00019998000199980003, 'wins': 21, 'losses': 0, 'n_clusters': 1167}
+r1 v9 vs v9 - uncertainty (ML) {'est_pts': 2.2005444646097994, 'ci': [1.4964693298559788, 2.9369652553749974], 'p_boot': 0.00019998000199980003, 'wins': 58, 'losses': 8, 'n_clusters': 1167}
+r1 v9 vs v9 - glocal (local) {'est_pts': 2.7676950998185013, 'ci': [2.08530695878666, 3.4700387479653716], 'p_boot': 0.00019998000199980003, 'wins': 64, 'losses': 3, 'n_clusters': 1167}
+r1 v9 vs v7 (real-estimated) {'est_pts': 0.1814882032667775, 'ci': [0.0, 0.408914340684781], 'p_boot': 0.12638736126387362, 'wins': 5, 'losses': 1, 'n_clusters': 1167}
+r1 v9 vs control (ML k=7 local) {'est_pts': 6.851179673321228, 'ci': [5.7852874809278205, 7.924882184809437], 'p_boot': 0.00019998000199980003, 'wins': 159, 'losses': 6, 'n_clusters': 1167}
+r1 v9 vs NCBI blastn word 7 {'est_pts': 7.350272232304899, 'ci': [6.241159512312875, 8.476854880140591], 'p_boot': 0.00019998000199980003, 'wins': 172, 'losses': 7, 'n_clusters': 1167}
+Syntenic anchors: 2321
+Found 202 clean primate-specific insertion junctions in the selected ancestral region (median ins len = 427 bp)
+Extracted 808 real human chimeric queries across primate-specific insertion junctions
+  core=50bp + real_ins=50bp (flank=50%): n=202
+  core=40bp + real_ins=60bp (flank=60%): n=202
+  core=40bp + real_ins=100bp (flank=71%): n=202
+  core=60bp + real_ins=100bp (flank=62%): n=202
+r2 v9 (Bayesian clip) 0.4041 matches saved
+r2 v7 (hard glocal) 0.276 matches saved
+r2 v9 - glocal (local) 0.4072 matches saved
+r2 control (ML k=7 local) 0.3651 matches saved
+r2 BLAST-w7 0.3738 matches saved
+r2 v9 vs v7 (hard glocal) {'est_pts': 12.80940594059406, 'ci': [9.405339805825243, 16.230390911932485], 'p_boot': 0.00019998000199980003, 'wins': 124, 'losses': 20, 'n_clusters': 129}
+r2 v9 vs v9 - glocal (local) {'est_pts': -0.30940594059405413, 'ci': [-1.8365364510733204, 1.2620192307692308], 'p_boot': 0.7301269873012699, 'wins': 14, 'losses': 18, 'n_clusters': 129}
+r2 v9 vs control (ML k=7 local) {'est_pts': 3.898514851485152, 'ci': [2.0728643216080402, 5.801488807245385], 'p_boot': 0.00019998000199980003, 'wins': 51, 'losses': 20, 'n_clusters': 129}
+r2 v9 vs BLAST-w7 {'est_pts': 3.0321782178217846, 'ci': [0.6739374103299858, 5.32198635472684], 'p_boot': 0.013998600139986002, 'wins': 62, 'losses': 37, 'n_clusters': 129}

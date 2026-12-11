@@ -1,0 +1,11 @@
+a_jc real dev2 n=1705 4.7 ms/q -> a_jc__dev2.npz
+a_jc real devval2 n=4194 3.6 ms/q -> a_jc__devval2.npz
+a_jc real nullc n=9000 5.8 ms/q -> a_jc__nullc__5bf03f.npz
+a_jc real nullval n=6000 6.2 ms/q -> a_jc__nullval__5bf03f.npz
+a_jc real nullrev n=6000 6.2 ms/q -> a_jc__nullrev__5bf03f.npz
+a_jc sim3 dev3 n=1920 6.2 ms/q -> a_jc__dev3.npz
+a_jc sim3 devval3 n=4800 6.8 ms/q -> a_jc__devval3.npz
+a_jc sim3 nullc n=9000 10.6 ms/q -> a_jc__nullc__8ccf95.npz
+a_jc sim3 nullval n=6000 10.0 ms/q -> a_jc__nullval__8ccf95.npz
+a_jc sim3 nullrev n=6000 10.0 ms/q -> a_jc__nullrev__8ccf95.npz
+CHAIN_A_END

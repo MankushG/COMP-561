@@ -1,0 +1,18 @@
+a_ml orig dev n=1653 3.1 ms/q -> a_ml__dev.npz
+a_ml orig devval n=4215 3.0 ms/q -> a_ml__devval.npz
+a_ml orig nullc n=9000 5.0 ms/q -> a_ml__nullc__1d0580.npz
+a_ml orig nullval n=6000 4.9 ms/q -> a_ml__nullval__1d0580.npz
+a_ml orig nullrev n=6000 5.5 ms/q -> a_ml__nullrev__1d0580.npz
+a_ml real dev2 n=1705 3.6 ms/q -> a_ml__dev2.npz
+a_ml real devval2 n=4194 3.5 ms/q -> a_ml__devval2.npz
+a_ml real nullc n=9000 4.5 ms/q -> a_ml__nullc__5bf03f.npz
+a_ml real nullval n=6000 8.8 ms/q -> a_ml__nullval__5bf03f.npz
+a_ml real nullrev n=6000 7.3 ms/q -> a_ml__nullrev__5bf03f.npz
+a_ml sim3 dev3 n=1920 3.4 ms/q -> a_ml__dev3.npz
+a_ml sim3 devval3 n=4800 4.0 ms/q -> a_ml__devval3.npz
+a_ml sim3 nullc n=9000 4.7 ms/q -> a_ml__nullc__8ccf95.npz
+a_ml sim3 nullval n=6000 4.4 ms/q -> a_ml__nullval__8ccf95.npz
+a_ml sim3 nullrev n=6000 5.0 ms/q -> a_ml__nullrev__8ccf95.npz
+a_ml chim devchim n=1600 3.3 ms/q -> a_ml__devchim.npz
+a_ml chim devvalchim n=3200 3.4 ms/q -> a_ml__devvalchim.npz
+CHAIN_B_END

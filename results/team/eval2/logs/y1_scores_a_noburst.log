@@ -1,0 +1,5 @@
+a_noburst sim3 dev3 n=1920 4.1 ms/q -> a_noburst__dev3.npz
+a_noburst sim3 devval3 n=4800 3.7 ms/q -> a_noburst__devval3.npz
+a_noburst sim3 nullc n=9000 6.0 ms/q -> a_noburst__nullc__8ccf95.npz
+a_noburst sim3 nullval n=6000 8.0 ms/q -> a_noburst__nullval__8ccf95.npz
+a_noburst sim3 nullrev n=6000 10.1 ms/q -> a_noburst__nullrev__8ccf95.npz

@@ -1,0 +1,22 @@
+scoremean: built v9 (burst off) for orig in 186s, mean conf 0.9270
+scoremean orig dev n=1653 3.1 ms/q
+scoremean orig devval n=4215 2.9 ms/q
+scoremean orig nullc n=9000 4.6 ms/q
+scoremean orig nullval n=6000 3.9 ms/q
+scoremean orig nullrev n=6000 3.7 ms/q
+scoremean: built v9 (burst off) for real in 134s, mean conf 0.9270
+scoremean real dev2 n=1705 2.3 ms/q
+scoremean real devval2 n=4194 2.2 ms/q
+scoremean real nullc n=9000 3.1 ms/q
+scoremean real nullval n=6000 3.1 ms/q
+scoremean real nullrev n=6000 3.3 ms/q
+scoremean: built v9 (burst off) for sim3 in 126s, mean conf 0.9270
+scoremean sim3 dev3 n=1920 2.3 ms/q
+scoremean sim3 devval3 n=4800 2.3 ms/q
+scoremean sim3 nullc n=9000 3.1 ms/q
+scoremean sim3 nullval n=6000 3.1 ms/q
+scoremean sim3 nullrev n=6000 3.3 ms/q
+scoremean: built v9 (burst off) for chim in 1s, mean conf 0.9270
+scoremean chim devchim n=1600 2.5 ms/q
+scoremean chim devvalchim n=3200 2.5 ms/q
+Z6_END

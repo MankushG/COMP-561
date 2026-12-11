@@ -1,0 +1,17 @@
+a_local orig dev n=1653 3.3 ms/q -> a_local__dev.npz
+a_local orig devval n=4215 3.3 ms/q -> a_local__devval.npz
+a_local orig nullc n=9000 4.7 ms/q -> a_local__nullc__1d0580.npz
+a_local orig nullval n=6000 5.9 ms/q -> a_local__nullval__1d0580.npz
+a_local orig nullrev n=6000 9.0 ms/q -> a_local__nullrev__1d0580.npz
+a_local real dev2 n=1705 5.2 ms/q -> a_local__dev2.npz
+a_local real devval2 n=4194 5.1 ms/q -> a_local__devval2.npz
+a_local real nullc n=9000 4.5 ms/q -> a_local__nullc__5bf03f.npz
+a_local real nullval n=6000 4.5 ms/q -> a_local__nullval__5bf03f.npz
+a_local real nullrev n=6000 5.0 ms/q -> a_local__nullrev__5bf03f.npz
+a_local sim3 dev3 n=1920 4.1 ms/q -> a_local__dev3.npz
+a_local sim3 devval3 n=4800 4.0 ms/q -> a_local__devval3.npz
+a_local sim3 nullc n=9000 3.8 ms/q -> a_local__nullc__8ccf95.npz
+a_local sim3 nullval n=6000 4.6 ms/q -> a_local__nullval__8ccf95.npz
+a_local sim3 nullrev n=6000 5.8 ms/q -> a_local__nullrev__8ccf95.npz
+a_local chim devchim n=1600 3.5 ms/q -> a_local__devchim.npz
+a_local chim devvalchim n=3200 4.1 ms/q -> a_local__devvalchim.npz

@@ -1,5 +1,5 @@
 """Dump per-query scores and ranked-hit outcomes for positives (dev/val sets) and nulls (nullc, nullval, nullrev).
-usage: y1_scores.py METHOD [--no-null] [family ...]   METHOD in v9, v7, control, blast, bt2_vsl, bt2_vsl_l10, bt2_s1"""
+usage: y1_scores.py METHOD [--no-null] [family ...]   METHOD in v9, v7, control, blast, bt2_vsl, bt2_vsl_l10, bt2_s1, a_* (final_method ablations)"""
 import hashlib, sys, time
 from math import comb
 import numpy as np
@@ -70,7 +70,13 @@ def methods():
             "v7": (tc.v7, False, lambda f: f["scheme"]),
             "control": (refs["control (ML sequence, k=7, local)"], False, lambda f: "fixed"),
             "blast": (fm.blast_runner, True, lambda f: "blast"),
-            **{n: (lambda fam, n=n: bt2_runner(n), True, lambda f, n=n: n) for n in bt.PRESETS}}
+            **{n: (lambda fam, n=n: bt2_runner(n), True, lambda f, n=n: n) for n in bt.PRESETS},
+            **{n: (f, False, lambda fm_: f"{fm_['scheme']}|ba={fm_['burst_alpha']}") for n, f in ABL.items()}}
+
+
+ABL = {"a_noclip": lambda fam: tc.v9(fam, clip=None), "a_noburst": lambda fam: tc.v9(fam, burst_alpha=0.0),
+       "a_local": lambda fam: tc.v9(fam, rescore=None), "a_nonull": lambda fam: tc.v9(fam, nulladj=False),
+       "a_ml": lambda fam: tc.v9(fam, scheme="ml", burst_alpha=0.0), "a_jc": lambda fam: tc.v9(fam, scheme="marginal")}
 
 
 def main():

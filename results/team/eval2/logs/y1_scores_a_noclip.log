@@ -1,0 +1,17 @@
+a_noclip orig dev n=1653 3.1 ms/q -> a_noclip__dev.npz
+a_noclip orig devval n=4215 3.7 ms/q -> a_noclip__devval.npz
+a_noclip orig nullc n=9000 6.0 ms/q -> a_noclip__nullc__1d0580.npz
+a_noclip orig nullval n=6000 7.2 ms/q -> a_noclip__nullval__1d0580.npz
+a_noclip orig nullrev n=6000 7.0 ms/q -> a_noclip__nullrev__1d0580.npz
+a_noclip real dev2 n=1705 4.2 ms/q -> a_noclip__dev2.npz
+a_noclip real devval2 n=4194 3.8 ms/q -> a_noclip__devval2.npz
+a_noclip real nullc n=9000 5.7 ms/q -> a_noclip__nullc__5bf03f.npz
+a_noclip real nullval n=6000 6.5 ms/q -> a_noclip__nullval__5bf03f.npz
+a_noclip real nullrev n=6000 6.9 ms/q -> a_noclip__nullrev__5bf03f.npz
+a_noclip sim3 dev3 n=1920 5.8 ms/q -> a_noclip__dev3.npz
+a_noclip sim3 devval3 n=4800 8.1 ms/q -> a_noclip__devval3.npz
+a_noclip sim3 nullc n=9000 11.3 ms/q -> a_noclip__nullc__8ccf95.npz
+a_noclip sim3 nullval n=6000 10.4 ms/q -> a_noclip__nullval__8ccf95.npz
+a_noclip sim3 nullrev n=6000 12.0 ms/q -> a_noclip__nullrev__8ccf95.npz
+a_noclip chim devchim n=1600 4.8 ms/q -> a_noclip__devchim.npz
+a_noclip chim devvalchim n=3200 6.1 ms/q -> a_noclip__devvalchim.npz
