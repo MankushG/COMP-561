@@ -110,6 +110,12 @@ before this phase; they were not used for any decision below.
 | N5 | Confidence re-calibration: fit a monotone map c → true accuracy from aligned queries (the stated confidences may be mis-calibrated in real data) | E6 robustness result (gain grows when confidences are over-stated) | not searched | to test on mis-calibrated queries |
 | N6 | X-drop / banded gapped stage for speed (secondary score) | BLAST | standard | untried |
 
+## Context for the burst + Forward follow-up · 2026-12-04
+
+Probabilistic alignment with uncertainty and marginal alignment probabilities informed the Forward comparison. The paper studies sequence quality scores; this project models uncertainty in ancestral reference bases. [Probabilistic alignments with quality scores](https://doi.org/10.1093/bioinformatics/btr537)
+
+Arribas-Gil and Matias use a context-dependent pair hidden Markov model for statistical alignment. This provides precedent for modeling dependence along an alignment. Our prototype instead carries v9’s ancestral-error state between adjacent matched reference positions and restarts it after a gap. [A context dependent pair hidden Markov model for statistical alignment](https://doi.org/10.2202/1544-6115.1733)
+
 ## A filler model from speech keyword spotting
 
 A keyword spotter must locate a short stretch of target speech inside a longer utterance. A filler model assigns likelihood to the surrounding speech. At an insertion junction, the analogous target is the ancestral segment within a longer human query. The pilot compared the evidence for matching each query base against its probability under a first-order DNA background. Specifically, it added log₂[0.25 / P(current base | previous base)] to each aligned column’s v9 score, using the marginal base frequency at the start of the oriented query. Predictable transitions then contribute less evidence for homology. Candidate generation, gap costs and end-clipping penalties came from v9. [Speech keyword-spotting source](https://www.isca-archive.org/interspeech_2005/szoke05_interspeech.pdf) · [Pilot implementation](../scripts/pilot_speech_background.py)

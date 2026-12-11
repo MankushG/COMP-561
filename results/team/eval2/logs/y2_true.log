@@ -1,0 +1,20 @@
+true: built v9 for marginal|ba=0.0 in 88s, pssm md5 1f97ccd9
+true orig dev n=1653 3.0 ms/q
+true orig devval n=4215 2.8 ms/q
+true orig nullc n=9000 5.9 ms/q
+true orig nullval n=6000 10.2 ms/q
+true orig nullrev n=6000 6.3 ms/q
+true: built v9 for evo:kappa=2.97,cpg=4.55|ba=0.0 in 214s, pssm md5 9cb23f08
+true real dev2 n=1705 4.2 ms/q
+true real devval2 n=4194 3.8 ms/q
+true real nullc n=9000 6.6 ms/q
+true real nullval n=6000 9.6 ms/q
+true real nullrev n=6000 6.4 ms/q
+true: built v9 for evo:kappa=3.03,cpg=3.84|ba=0.67 in 355s, pssm md5 6a8ecb2d
+true sim3 dev3 n=1920 6.8 ms/q
+true sim3 devval3 n=4800 7.2 ms/q
+true sim3 nullc n=9000 10.6 ms/q
+true sim3 nullval n=6000 10.9 ms/q
+true sim3 nullrev n=6000 10.3 ms/q
+true chim devchim n=1600 4.0 ms/q
+true chim devvalchim n=3200 4.0 ms/q

@@ -1,0 +1,11 @@
+bt2_s1 orig dev n=1653 40.7 ms/q -> bt2_s1__dev.npz
+bt2_s1 orig devval n=4215 53.1 ms/q -> bt2_s1__devval.npz
+bt2_s1 orig nullc n=9000 43.4 ms/q -> bt2_s1__nullc__27b32e.npz
+bt2_s1 orig nullval n=6000 38.5 ms/q -> bt2_s1__nullval__27b32e.npz
+bt2_s1 orig nullrev n=6000 37.1 ms/q -> bt2_s1__nullrev__27b32e.npz
+bt2_s1 real dev2 n=1705 33.5 ms/q -> bt2_s1__dev2.npz
+bt2_s1 real devval2 n=4194 37.0 ms/q -> bt2_s1__devval2.npz
+bt2_s1 sim3 dev3 n=1920 37.3 ms/q -> bt2_s1__dev3.npz
+bt2_s1 sim3 devval3 n=4800 35.9 ms/q -> bt2_s1__devval3.npz
+bt2_s1 chim devchim n=1600 46.0 ms/q -> bt2_s1__devchim.npz
+bt2_s1 chim devvalchim n=3200 42.3 ms/q -> bt2_s1__devvalchim.npz

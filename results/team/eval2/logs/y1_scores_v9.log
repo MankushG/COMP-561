@@ -1,0 +1,17 @@
+v9 orig dev n=1653 2.6 ms/q -> v9__dev.npz
+v9 orig devval n=4215 2.2 ms/q -> v9__devval.npz
+v9 orig nullc n=9000 3.3 ms/q -> v9__nullc__1d0580.npz
+v9 orig nullval n=6000 3.7 ms/q -> v9__nullval__1d0580.npz
+v9 orig nullrev n=6000 4.2 ms/q -> v9__nullrev__1d0580.npz
+v9 real dev2 n=1705 2.4 ms/q -> v9__dev2.npz
+v9 real devval2 n=4194 2.4 ms/q -> v9__devval2.npz
+v9 real nullc n=9000 3.3 ms/q -> v9__nullc__5bf03f.npz
+v9 real nullval n=6000 3.5 ms/q -> v9__nullval__5bf03f.npz
+v9 real nullrev n=6000 4.3 ms/q -> v9__nullrev__5bf03f.npz
+v9 sim3 dev3 n=1920 5.9 ms/q -> v9__dev3.npz
+v9 sim3 devval3 n=4800 4.8 ms/q -> v9__devval3.npz
+v9 sim3 nullc n=9000 7.8 ms/q -> v9__nullc__8ccf95.npz
+v9 sim3 nullval n=6000 7.6 ms/q -> v9__nullval__8ccf95.npz
+v9 sim3 nullrev n=6000 7.8 ms/q -> v9__nullrev__8ccf95.npz
+v9 chim devchim n=1600 3.8 ms/q -> v9__devchim.npz
+v9 chim devvalchim n=3200 3.9 ms/q -> v9__devvalchim.npz

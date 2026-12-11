@@ -1,0 +1,20 @@
+mean: built v9 for marginal|ba=0.0 in 242s, pssm md5 e16e4365
+mean orig dev n=1653 3.4 ms/q
+mean orig devval n=4215 4.0 ms/q
+mean orig nullc n=9000 6.0 ms/q
+mean orig nullval n=6000 6.4 ms/q
+mean orig nullrev n=6000 5.6 ms/q
+mean: built v9 for evo:kappa=2.97,cpg=4.55|ba=0.0 in 254s, pssm md5 7dcf4935
+mean real dev2 n=1705 4.1 ms/q
+mean real devval2 n=4194 3.5 ms/q
+mean real nullc n=9000 4.8 ms/q
+mean real nullval n=6000 5.1 ms/q
+mean real nullrev n=6000 5.7 ms/q
+mean: built v9 for evo:kappa=3.03,cpg=3.84|ba=0.67 in 303s, pssm md5 47c219c2
+mean sim3 dev3 n=1920 6.6 ms/q
+mean sim3 devval3 n=4800 6.1 ms/q
+mean sim3 nullc n=9000 11.4 ms/q
+mean sim3 nullval n=6000 18.1 ms/q
+mean sim3 nullrev n=6000 13.3 ms/q
+mean chim devchim n=1600 5.7 ms/q
+mean chim devvalchim n=3200 5.1 ms/q

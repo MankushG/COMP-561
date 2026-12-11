@@ -9,3 +9,5 @@ results/blastdb/
 results/graph/
 team/queue/
 results/team/*/*.pkl
+results/bt2db/
+.bt2env/

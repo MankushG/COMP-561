@@ -1,0 +1,6 @@
+blast real dev2 n=1705 120.9 ms/q -> blast__dev2.npz
+blast real devval2 n=4194 97.0 ms/q -> blast__devval2.npz
+blast sim3 dev3 n=1920 157.9 ms/q -> blast__dev3.npz
+blast sim3 devval3 n=4800 147.8 ms/q -> blast__devval3.npz
+blast chim devchim n=1600 140.8 ms/q -> blast__devchim.npz
+blast chim devvalchim n=3200 156.8 ms/q -> blast__devvalchim.npz

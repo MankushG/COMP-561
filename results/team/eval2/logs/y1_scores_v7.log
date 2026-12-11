@@ -1,0 +1,17 @@
+v7 orig dev n=1653 5.7 ms/q -> v7__dev.npz
+v7 orig devval n=4215 6.3 ms/q -> v7__devval.npz
+v7 orig nullc n=9000 8.7 ms/q -> v7__nullc__efde90.npz
+v7 orig nullval n=6000 6.9 ms/q -> v7__nullval__efde90.npz
+v7 orig nullrev n=6000 6.7 ms/q -> v7__nullrev__efde90.npz
+v7 real dev2 n=1705 2.8 ms/q -> v7__dev2.npz
+v7 real devval2 n=4194 2.8 ms/q -> v7__devval2.npz
+v7 real nullc n=9000 5.0 ms/q -> v7__nullc__69eabc.npz
+v7 real nullval n=6000 5.6 ms/q -> v7__nullval__69eabc.npz
+v7 real nullrev n=6000 6.2 ms/q -> v7__nullrev__69eabc.npz
+v7 sim3 dev3 n=1920 3.4 ms/q -> v7__dev3.npz
+v7 sim3 devval3 n=4800 3.0 ms/q -> v7__devval3.npz
+v7 sim3 nullc n=9000 5.0 ms/q -> v7__nullc__d4437c.npz
+v7 sim3 nullval n=6000 4.9 ms/q -> v7__nullval__d4437c.npz
+v7 sim3 nullrev n=6000 5.7 ms/q -> v7__nullrev__d4437c.npz
+v7 chim devchim n=1600 3.3 ms/q -> v7__devchim.npz
+v7 chim devvalchim n=3200 3.8 ms/q -> v7__devvalchim.npz

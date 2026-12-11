@@ -1,0 +1,20 @@
+perm0: built v9 for marginal|ba=0.0 in 244s, pssm md5 8c3ff489
+perm0 orig dev n=1653 3.9 ms/q
+perm0 orig devval n=4215 4.3 ms/q
+perm0 orig nullc n=9000 11.0 ms/q
+perm0 orig nullval n=6000 4.8 ms/q
+perm0 orig nullrev n=6000 4.9 ms/q
+perm0: built v9 for evo:kappa=2.97,cpg=4.55|ba=0.0 in 174s, pssm md5 94f0b2ae
+perm0 real dev2 n=1705 3.3 ms/q
+perm0 real devval2 n=4194 3.3 ms/q
+perm0 real nullc n=9000 9.9 ms/q
+perm0 real nullval n=6000 6.9 ms/q
+perm0 real nullrev n=6000 5.1 ms/q
+perm0: built v9 for evo:kappa=3.03,cpg=3.84|ba=0.67 in 348s, pssm md5 840e0d2d
+perm0 sim3 dev3 n=1920 8.5 ms/q
+perm0 sim3 devval3 n=4800 6.1 ms/q
+perm0 sim3 nullc n=9000 10.6 ms/q
+perm0 sim3 nullval n=6000 10.9 ms/q
+perm0 sim3 nullrev n=6000 10.4 ms/q
+perm0 chim devchim n=1600 4.5 ms/q
+perm0 chim devvalchim n=3200 4.3 ms/q

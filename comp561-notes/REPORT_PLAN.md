@@ -710,6 +710,10 @@ Use v9 on a query: `import team_common as tc; search = tc.v9(tc.families()["orig
 - **Original / realistic simulator:** uniform substitutions (`simulate.py`) vs Kimura + CpG (`simulate2.py`).
 - **dev / validation / held-out:** working set (1,920), fresh-seed check set (4,800), one-shot final set (12,800).
 
+## Post-freeze results available for Discussion · 2026-12-04
+
+Use selective X10 as the specificity example and burst + Forward as the sensitivity tradeoff. Identify these as development-region follow-ups. Distinguish separate calibration from matching realized false-positive rates. For a runtime example, the optional 50-base sim3 fast path reproduced accepted placements on 1,000 queries with median time 19.02 → 15.93 ms on one Mac. Keep this comparison separate from the original D3 benchmark. The trained router supplied little incremental benefit over selective X10. Experiment details and per-query records are indexed in EXPERIMENTS.md.
+
 ### Discussion evidence from the completed comparisons
 
 The human junction benchmark has 808 queries from 202 junctions. Use the following table when discussing the speech transfer. The comparison fixes the observed reversed-control count at 46/3,012, so v9 uses a tighter threshold than in the primary R1/R2 results.
@@ -724,3 +728,9 @@ The human junction benchmark has 808 queries from 202 junctions. Use the followi
 The speech-inspired model gained 1.98 percentage points of junction credit and lost 2.04 points on intact queries versus matched v9. On fresh simulated queries with fixed human thresholds, the corresponding differences were +2.5/800 with uniform flanks and −5/800 on intact queries. With a genuine second genomic locus as the flank, both methods recovered the designated core only 4/800 times. Present the human comparison as exploratory: thresholds were matched on the observed reversed controls, and the pilot reused the human benchmark that motivated it. [Human comparison](../results/team/diag/pilot_speech_background.json) · [Simulation](../results/team/diag/pilot_speech_uniform.json) · [Two-locus stress test](../results/team/diag/pilot_speech_confirmation.json)
 
 For reproducibility, cite commit `2f379af`: 106 tests passed in a fresh environment, and the human benchmark regenerated four identical CSVs using committed calibration. For runtime, the clean clone reproduced a 14.8% median latency reduction on the same Mac and the same 1,000 50-base sim3 queries. [Experiment log](EXPERIMENTS.md)
+
+## Pointer · Y1–Y3 extra evaluations (2026-12-10)
+Matched-realised-FPR curves (v9, v7, control, BLAST-w7), confidence controls (true / mean / permuted) and top-k recall on dev/validation sets: EXPERIMENTS.md "Y1–Y3", data in `results/team/eval2/`, figures `report/figures/fig_y1_sens_vs_fpr.{pdf,png}` and `fig_y2_conf_controls.{pdf,png}`.
+
+## Pointer · clustered robustness checks Z1–Z2 (2026-12-11)
+Use for the heldout4 uncertainty in Results: chunk-clustered 95% CIs (24 clusters), chunks favouring v9, leave-one-chunk-out ranges and simultaneous ablation intervals in `results/team/eval2/z1_cluster_h4.json` (EXPERIMENTS.md Z1). The Wilson CIs and McNemar p-values in §1 treat queries as independent; prefer the Z1 intervals. Do not call the burst-model or adaptive-wildcard gains significant. The 4 chunks outside the development partition are a descriptive sensitivity analysis, not external validation (earlier held-out sets came from that region). Y1 block-size check: EXPERIMENTS.md Z2, `results/team/eval2/blocksize/`.
