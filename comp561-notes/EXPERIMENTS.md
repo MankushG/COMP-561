@@ -1307,7 +1307,7 @@ All runs below are exploratory, using new draws from the development region. The
 - **Joint burst + Forward.** Ran `burst_forward/check.py` and `burst_forward/run.py`. The probability-domain kernel passed 40 explicit enumeration checks. Compared the same candidate hits with separate composition fits and thresholds. On 1,500 simulated 50-base queries with one indel and an uncertain reference stretch, v9 / Forward / joint placed 1,418 / 1,421 / 1,425 correctly. Joint vs v9 gained eight and lost one. Intact placements were 789 / 787 / 789 of 800, shuffled false hits 15 / 17 / 18 of 1,800, reversed false hits 30 / 37 / 37 of 1,800. Equal nominal calibration therefore did not establish improvement at equal realized false-positive rate. See `burst_forward/paired.csv`.
 - **Fast v9.** Ran `burst_forward/speedcheck.py`. A warmed, single-process paired benchmark on the Mac alternated timing order over 1,000 50-base queries, evenly split across intact, uncertain-indel, shuffled and reversed conditions. Median search latency fell from 19.02 to 15.93 ms (16.2%). All accepted top-hit sets, including ties, agreed. Maximum candidate-score difference was 0.0003231 bits (rounded up). Scope: sim3 scorer, length 50, one machine. See `burst_forward/speedcheck.csv` and optional wrapper `burst_forward/optimized.py`.
 
-Companion workspace: /Users/Maaluv/Documents/Codex/2026-12-04/im-doing-project-for-561-how
+Companion workspace: a separate local working folder outside this repository.
 
 ## Post-freeze transfer, matched specificity and independent timing (2026-12-04)
 
